@@ -1,8 +1,8 @@
 /* The atlas uses metres in UTM 50N. Three.js axes are east, up and south. */
 (()=>{
 'use strict';
-const T=THREE,meta=NJterrain,sites=NJsites,view=document.querySelector('#view'),stage=document.querySelector('#stage');
-const touchDevice=matchMedia('(pointer:coarse)').matches;
+const T=THREE,meta=NJterrain,sites=NJsites,view=document.querySelector('#view'),stage=document.querySelector('#sceneViewport');
+const touchDevice=window.NJLayout.mobile;
 const renderer=new T.WebGLRenderer({canvas:view,antialias:!touchDevice,alpha:false,powerPreference:'high-performance',logarithmicDepthBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,touchDevice?1.35:1.65));renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.06;renderer.autoClear=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -183,11 +183,22 @@ function back(){
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
 function walk(){if(!inspect)return;keys.clear();visits.walk();if(orbit.walk)view.focus({preventScroll:true});changed()}
 function toggle(){if(S.mode!=='fly')return;S.playing=!S.playing;changed()}
-const pointers=new Map();let pinch=0,midX=0,midY=0;
+const pointers=new Map();let pinch=0,midX=0,midY=0,tappedPin=null,lastTouchRelease=-Infinity;
 function pinchGesture(){const [a,b]=pointers.values();return b?{d:Math.hypot(a[0]-b[0],a[1]-b[1]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}:null}
 function translatePivot(dx,dy){const q=cam.quaternion,s=orbit.range/stage.clientHeight;orbit.center.addScaledVector(new T.Vector3(1,0,0).applyQuaternion(q),-dx*s);orbit.center.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(q),dy*s)}
-view.addEventListener('pointerdown',e=>{view.focus({preventScroll:true});pointers.set(e.pointerId,[e.clientX,e.clientY]);const gesture=pinchGesture();if(gesture){pinch=gesture.d;midX=gesture.x;midY=gesture.y}else pinch=0;drag={x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY};dragged=false;view.setPointerCapture(e.pointerId)});
-view.addEventListener('pointermove',e=>{if(!drag)return;if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const gesture=pinchGesture(),d=gesture.d,dx=gesture.x-midX,dy=gesture.y-midY;
+stage.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch')lastTouchRelease=-Infinity;
+ const pin=e.pointerType==='touch'&&e.target.closest('.scenePin');
+ if(e.target!==view&&!pin)return;
+ view.focus({preventScroll:true});
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ const gesture=pinchGesture();
+ if(gesture){pinch=gesture.d;midX=gesture.x;midY=gesture.y}else pinch=0;
+ drag={x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY};
+ dragged=!!gesture;tappedPin=gesture?null:pin;
+ view.setPointerCapture(e.pointerId);
+});
+view.addEventListener('pointermove',e=>{if(!drag||!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const gesture=pinchGesture(),d=gesture.d,dx=gesture.x-midX,dy=gesture.y-midY;
   if(pinch>0&&d>0){
    if(S.mode==="fly"){S.zoom=Math.max(.48,Math.min(1.65,S.zoom*pinch/d));S.yaw+=dx*.004;S.pitch=T.MathUtils.clamp(S.pitch-dy*.003,-1.4,1.1)}
    else if(orbit.walk){visits.look.zoom+=4*(pinch/d-1);visits.look.lookX+=dx*.005;visits.look.lookY+=dy*.004}
@@ -199,9 +210,28 @@ view.addEventListener('pointermove',e=>{if(!drag)return;if(pointers.has(e.pointe
  else if(orbit.walk){visits.look.lookX+=dx*.005;visits.look.lookY+=dy*.004}
  else if(e.shiftKey){translatePivot(dx,dy)}else{orbit.angle-=dx*.006;orbit.tilt=Math.max(.035,Math.min(1.5,orbit.tilt+dy*.004))}
 });
-view.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);pinch=0;if(pointers.size){const t=[...pointers.values()][0];drag={x:t[0],y:t[1],ox:t[0],oy:t[1]};dragged=true;return}drag=null;if(dragged||S.mode!=='fly')return;const rect=view.getBoundingClientRect();const p=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);ray.setFromCamera(p,cam);ray.far=15000;
- const r=visits.pick(ray);if(r)window.atlasOpen?.(r)});
-view.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);pinch=0;drag=null});
+function finishPointer(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(e.pointerType==='touch'&&e.type==='pointerup')lastTouchRelease=performance.now();
+ pinch=0;
+ const pin=tappedPin;tappedPin=null;
+ if(pointers.size){const [x,y]=pointers.values().next().value;drag={x,y,ox:x,oy:y};dragged=true;return}
+ drag=null;
+ if(e.type!=='pointerup'||dragged)return;
+ if(pin){pin.click();return}
+ if(S.mode!=='fly')return;
+ const rect=view.getBoundingClientRect(),point=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);
+ ray.setFromCamera(point,cam);ray.far=15000;
+ const r=visits.pick(ray);if(r)window.atlasOpen?.(r);
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(type,finishPointer);
+// The pointer handler already activated a tapped label. Some touch browsers then
+// send a compatibility click to the original label even after capture moved.
+stage.addEventListener('click',e=>{
+ if(e.isTrusted&&e.detail>0&&e.target.closest('.scenePin')&&performance.now()-lastTouchRelease<700){
+  e.preventDefault();e.stopPropagation();
+ }
+},true);
 view.addEventListener('wheel',e=>{e.preventDefault();if(S.mode==='fly'){S.zoom=Math.max(.48,Math.min(1.65,S.zoom*Math.exp(e.deltaY*.001)))}else if(orbit.walk){visits.look.zoom+=e.deltaY*.006}else{orbit.range=Math.max(2,Math.min(orbit.radius*9,orbit.range*Math.exp(e.deltaY*.0014))) }},{passive:false});
 const flyKeys=new Set(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','ShiftLeft','ShiftRight','Space']);
 const striding=()=>keys.has('ShiftLeft')||keys.has('ShiftRight')||keys.has('KeyW')||keys.has('ArrowUp')||keys.has('KeyS')||keys.has('ArrowDown');
@@ -215,7 +245,7 @@ function keyCode(e){
 }
 function gameAccepts(e,code){
  if(!code||e.ctrlKey||e.altKey||e.metaKey||e.target.isContentEditable||e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return false;
- if(document.querySelector('dialog[open]')||!document.querySelector('#atlas').hidden)return false;
+ if(document.querySelector('dialog[open]')||!document.querySelector('#atlas').hidden||document.documentElement.dataset.surface==='catalog'&&window.NJLayout.mobile)return false;
  if(!e.target.closest?.('button,a[href]'))return true;
  return orbit.walk&&(code!=='Space'||striding()||e.shiftKey);
 }
@@ -244,7 +274,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseKeyb
 const touchKeys=new Map(),runButton=document.querySelector('[data-key=ShiftLeft]');
 let sprintLocked=false;
 function setSprint(on){sprintLocked=on;runButton.setAttribute('aria-pressed',String(on))}
-function clearTouch(){touchKeys.clear();setSprint(false);document.querySelectorAll('#touchPad .pressed').forEach(b=>b.classList.remove('pressed'))}
+function releaseTouches(){touchKeys.clear();pointers.clear();tappedPin=null;drag=null;pinch=0;document.querySelectorAll('#touchPad .pressed').forEach(b=>b.classList.remove('pressed'))}
+function clearTouch(){releaseTouches();setSprint(false)}
+matchMedia('(orientation:portrait)').addEventListener('change',releaseTouches);
+addEventListener('atlas-surface',()=>{keys.clear();spaceHeld=false;releaseTouches()});
 addEventListener('atlas-change',()=>{if(!orbit.walk)clearTouch()});
 addEventListener('blur',clearTouch);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouch()});
 document.querySelectorAll('[data-key]').forEach(button=>{
@@ -293,13 +326,18 @@ function motion(dt){
  }
  cam.updateProjectionMatrix();cam.updateMatrixWorld();const dome=S.mode==='fly'?sky:visitSky;dome.position.copy(cam.position);dome.scale.setScalar(Math.min(70000,cam.far*.8));
 }
+const portraitLayout=matchMedia('(orientation:portrait)');
 function render(now){
  requestAnimationFrame(render);if(document.hidden)return;let dt=Math.min(.08,Math.max(0,(now-prev)/1000));prev=now;
- if(!document.querySelector('#atlas').hidden||document.querySelector('dialog[open]'))dt=0;sceneTime+=dt;
+ const surface=document.documentElement.dataset.surface;
+ if(window.NJLayout.mobile && S.frame>0 && (surface==='metro'||surface==='map'||(surface==='catalog'&&portraitLayout.matches)))return;
+ if(!document.querySelector('#atlas').hidden||document.querySelector('dialog[open]')||(window.NJLayout.mobile&&surface==='catalog'))dt=0;
+ sceneTime+=dt;
  const width=stage.clientWidth,height=stage.clientHeight;
- if(view.clientWidth&&(!render.width||render.width!==width||render.height!==height)){renderer.setSize(width,height,false);render.width=width;render.height=height;const old=cam.aspect;cam.aspect=birdCam.aspect=width/Math.max(height,1);if(S.mode!=="fly"&&!orbit.walk)orbit.range*=Math.min(1,old)/Math.min(1,cam.aspect);if(bird){const portrait=Math.max(1,.93/cam.aspect);bird.group.position.set(0,-1.07*portrait,-7*portrait)}birdCam.updateProjectionMatrix()}
+ const resized=width>0&&height>0&&(render.width!==width||render.height!==height);
+ if(resized){renderer.setSize(width,height,false);render.width=width;render.height=height;const old=cam.aspect;cam.aspect=birdCam.aspect=width/Math.max(height,1);if(S.mode!=="fly"&&!orbit.walk)orbit.range*=Math.min(1,old)/Math.min(1,cam.aspect);if(bird){const portrait=Math.max(1,.93/cam.aspect);bird.group.position.set(0,-1.07*portrait,-7*portrait)}birdCam.updateProjectionMatrix()}
  motion(dt);if(S.mode==='fly'){flightLand.update(S.x,S.y,sceneTime);metroStream?.(S.x,S.y,S.alt,sceneTime)}if(now-lastStream>380){stream();lastStream=now}
- NJRiverfrontDisplay.frame(S.mode==='fly'?null:inspect);NJWaterClock.value=sceneTime;visits.update(dt,sceneTime,S);renderer.clear();renderer.render(S.mode==='fly'?world:gallery,cam);
+ NJRiverfrontDisplay.frame(S.mode==='fly'?null:inspect);NJWaterClock.value=sceneTime;visits.update(dt,sceneTime,S,resized);renderer.clear();renderer.render(S.mode==='fly'?world:gallery,cam);
  if(S.mode==='fly'&&bird){renderer.clearDepth();renderer.render(birdScene,birdCam)}
  S.frame++;if(now-lastHud>200){window.dispatchEvent(new Event('atlas-hud'));lastHud=now}
 }

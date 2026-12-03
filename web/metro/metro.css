@@ -31,7 +31,6 @@
 
 .m-photo{display:flex;align-items:center;gap:10px;margin:7px 0}.m-photo img{display:block;max-width:150px;max-height:100px;object-fit:contain;border-radius:3px}.m-photo figcaption{font-size:11px;color:#4b6154}
 
-#metroPanel .m-phone{margin-left:auto;padding:7px 8px;border:1px solid var(--line);border-radius:3px;color:var(--ink);background:#f5f5e9}#metroPanel .m-close{margin-left:0;color:var(--ink)}
 
 #metroPanel .m-photo[hidden]{display:none}
 #metroPanel .m-show-photo{font:inherit;font-weight:650;border:0;padding:.1em .3em;border-radius:.3em;background:#e4e9d6;color:#254935;cursor:pointer}

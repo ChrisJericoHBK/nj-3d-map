@@ -311,6 +311,7 @@
   function openAtlas(e){
     opener=e?.currentTarget||document.querySelector("#mapOpen");
     if(!panel.hidden){closeAtlas();return;}
+    window.dispatchEvent(new CustomEvent("atlas-opening",{detail:"map"}));
     panel.hidden=false;resize();districtIndex();schedule();canvas.focus({preventScroll:true});
   }
   function closeAtlas(){

@@ -148,14 +148,21 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
    const p=pt.project(camera),x=(.5+p.x*.5)*w,y=(.5-p.y*.5)*h;
    if(p.z<0||p.z>=1||x<18||x>w-18||y<65||y>h-105)continue;
    if(shown.some(a=>Math.abs(x-a.x)<100&&Math.abs(y-a.y)<35))continue;
-   shown.push({r,x,y,d});if(shown.length>=6)break;
+   shown.push({r,x,y,d});if(shown.length>=(window.NJLayout.mobile?(w<540?3:4):6))break;
   }
   if(shown.map(a=>a.r.key??a.r.placeId??('m'+a.r.stationId)).join('/')!==pins.map(a=>a.r.key??a.r.placeId??('m'+a.r.stationId)).join('/')){
    pinBox.replaceChildren(...shown.map(({r})=>{const b=document.createElement('button');b.type='button';b.className='scenePin';b.textContent=displayName(r);b.title='进入'+displayName(r);b.setAttribute('aria-label',b.title);b.onclick=()=>window.atlasOpen(r);return b}));
   }
-  pins=shown;for(let i=0;i<pins.length;i++){const a=pins[i],b=pinBox.children[i];b.style.left=a.x+'px';b.style.top=a.y+'px'}
+  // Keep complete place names tappable at both edges as the viewport rotates.
+  const insets=window.NJLayout.mobile?Array.from(pinBox.children,b=>Math.ceil(b.offsetWidth/2)+4):null;
+  pins=shown;for(let i=0;i<pins.length;i++){
+   const a=pins[i],b=pinBox.children[i];
+   b.style.left=insets?'clamp('+insets[i]+'px,'+a.x+'px,calc(100% - '+insets[i]+'px))':a.x+'px';
+   b.style.top=a.y+'px';
+  }
  }
- function update(dt,time,S){
+ function update(dt,time,S,viewportChanged=false){
+  if(viewportChanged)lastPin=-Infinity;
   const fly=S.mode==='fly',landPins=!fly&&landscape?.userData.scenic&&!orbit.walk&&orbit.range>320;
   if(pinBox)pinBox.hidden=!(fly||landPins);
   if(fly){traffic.update({x:S.x,y:S.y,time,dt,enabled:(S.alt-height(S.x,S.y))<1500});vessels?.update({x:S.x,y:S.y,time,dt,enabled:true});

@@ -1,11 +1,10 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),E=window.NJengine;
-if(!E){$('#failure').hidden=false;$('#failure').textContent='三维场景需要 WebGL 2。请在启用硬件加速的 Chrome 或 Edge 中打开本文件。';return}
+if(!E){$('#failure').hidden=false;$('#failure').textContent='三维地图需要 WebGL 2。请在支持 3D 图形的浏览器中打开，并启用硬件加速。';return}
 const S=E.state,guide=NJguide,sites=NJsites,locals=NJplaces,area=r=>guide[r.key]?.area||r.area||E.district(r.x,r.y)?.name||'南京市';
 const title=r=>r?.regionTitle||guide[r?.key]?.title||r?.name||'南京市';
-const small=()=>matchMedia('(max-width:700px), (pointer:coarse) and (max-height:600px)').matches;
-const compactScreen=matchMedia('(max-width:700px), (pointer:coarse) and (max-height:600px)');compactScreen.addEventListener('change',e=>setCatalog(!e.matches));
+const small=()=>window.NJLayout.mobile;
 const modal=$('#dialog'),catalog=$('#catalog'),atlas=$('#atlas'),list=$('#list'),query=$('#search');
 const order=['zifeng','sun_yatsen','yangtze_bridge','fuzimiao','nanjing_eye','niushou_palace','zhonghua_gate','olympic','jiming','jiangsu_arts','linggu_pagoda','yuejiang_tower','ming_xiaoling','youth','qixia_sarira','niushou_pagoda'];
 const rank=r=>order.includes(r.key)?order.indexOf(r.key):order.length+sites.indexOf(r);
@@ -22,8 +21,36 @@ let focusKey='';let filter='全目录',shown=40,visible=[],flightTarget=sites[0]
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 function hint(txt){const n=$('#notice');n.textContent=txt;n.className='show';clearTimeout(noteTimer);noteTimer=setTimeout(()=>n.className='',2400)}
 window.addEventListener('atlas-notice',e=>hint(e.detail));
-function setCatalog(on){catalog.classList.toggle('fold',!on);$('#catalogToggle').setAttribute('aria-expanded',String(on))}
-$('#catalogToggle').onclick=()=>setCatalog(catalog.classList.contains('fold'));$('#closeCatalog').onclick=()=>setCatalog(false);
+const navButtons={tour:$('#tourTab'),catalog:$('#catalogToggle'),map:$('#mapOpen'),metro:$('#metroOpen')};
+function syncNavigation(){
+ const phone=small(),catalogOpen=!catalog.classList.contains('fold');
+ const current=$('#metroPanel')?.open?'metro':!atlas.hidden?'map':phone&&catalogOpen?'catalog':'tour';
+ for(const [key,button] of Object.entries(navButtons)){
+  if(key===current)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ }
+ navButtons.catalog.setAttribute('aria-expanded',String(catalogOpen));navButtons.map.setAttribute('aria-expanded',String(!atlas.hidden));
+ const root=document.documentElement;
+ navButtons.metro.setAttribute('aria-expanded',String(current==='metro'));
+ $('#catalogShade').hidden=!(phone&&current==='catalog');
+ for(const elem of [$('#sceneViewport'),$('#flightInfo'),$('#detailInfo')])elem.inert=phone&&current!=='tour';
+ if(root.dataset.surface!==current){root.dataset.surface=current;window.dispatchEvent(new Event('atlas-surface'))}
+}
+function setCatalog(on){catalog.classList.toggle('fold',!on);syncNavigation()}
+function reveal(surface){
+ if(!small())return;
+ if(surface!=='metro'&&$('#metroPanel')?.open)window.NJMetroPanel.close(false);
+ if(surface!=='map'&&!atlas.hidden)$('#mapClose').click();
+ if(surface!=='catalog')setCatalog(false);
+ closeNearby();
+}
+window.addEventListener('atlas-opening',e=>reveal(e.detail));
+window.addEventListener('atlas-navigation',syncNavigation);
+new MutationObserver(syncNavigation).observe(atlas,{attributes:true,attributeFilter:['hidden']});
+$('#catalogToggle').onclick=()=>{const open=catalog.classList.contains('fold');if(open)reveal('catalog');setCatalog(open);if(open&&small())$('#closeCatalog').focus({preventScroll:true})};
+function closeCatalog(){setCatalog(false);if(small())navButtons.catalog.focus({preventScroll:true})}
+$('#closeCatalog').onclick=closeCatalog;$('#catalogShade').onclick=closeCatalog;
+$('#tourTab').onclick=()=>{reveal('tour');syncNavigation();$('#view').focus({preventScroll:true})};
+window.addEventListener('atlas-layout',()=>{setCatalog(!small());setDetails(false);syncTouchText()});
 const resolve=E.visits.resolve;
 function route(r){
  if(r.stationId!==undefined)return '#station='+r.stationId;
@@ -59,11 +86,11 @@ function fromHash(){const h=new URLSearchParams(location.hash.slice(1));
   E.open(r).then(()=>{if(location.hash!==link||E.current!==r||!E.modelReady)return;
    if(h.has('exit')&&/^\d+$/.test(h.get('exit')))E.focusPoint('exit-'+h.get('exit'));
    if(h.get('walk')==='1')E.walk()});return}}
- window.NJMetroPanel?.dismiss();if(h.has('region')){const r=regionEntries.find(x=>x.regionViewKey===h.get('region'));if(r){atlas.hidden=true;E.open(r);return}}if(h.has('site')){const r=sites.find(s=>s.key===h.get('site'));if(r){atlas.hidden=true;if(h.get('start')==='street')streetVisit(r,location.hash);else E.open(r);return}}
+ window.NJMetroPanel?.dismiss();if(small())reveal('tour');if(h.has('region')){const r=regionEntries.find(x=>x.regionViewKey===h.get('region'));if(r){atlas.hidden=true;E.open(r);return}}if(h.has('site')){const r=sites.find(s=>s.key===h.get('site'));if(r){atlas.hidden=true;if(h.get('start')==='street')streetVisit(r,location.hash);else E.open(r);return}}
  if(h.has('place')){const r=allPlaces[Number(h.get('place'))];if(r){atlas.hidden=true;E.open(resolve(r));return}}
  if(S.mode!=='fly')E.back();}
 window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);
-$('#home').onclick=e=>{e.preventDefault();returnFly()};$('#detailBack').onclick=returnFly;
+$('#home').onclick=e=>{e.preventDefault();reveal('tour');returnFly()};$('#detailBack').onclick=returnFly;
 $('#walkToggle').onclick=()=>{E.walk();$('#view').focus({preventScroll:true})};
 const toPlace=el('button','','从此起飞');$('#detailBack').before(toPlace);toPlace.onclick=()=>{if(E.current)atlasFly(E.current)};
 $('#primaryAction').onclick=()=>{E.toggle();$('#view').focus({preventScroll:true})};
@@ -131,13 +158,22 @@ function sync(){
   focus.onchange=()=>focus.value==='opening'?E.open(r):E.focusPoint(focus.value===''?null:(!/^\d+$/.test(focus.value))?focus.value:NJfocus[r.key][Number(focus.value)]);}
  if(flying)focusKey="";hud();highlight();
 }
-window.addEventListener('atlas-change',sync);window.addEventListener('atlas-hud',hud);sync();
+let detailRecord=null;
+function setDetails(open){
+ $('#detailInfo').classList.toggle('expanded',open);$('#detailsToggle').setAttribute('aria-expanded',String(open));
+ $('#detailsToggle').textContent=open?'收起简介':'简介';
+}
+$('#detailsToggle').onclick=()=>setDetails($('#detailsToggle').getAttribute('aria-expanded')!=='true');
+window.addEventListener('atlas-change',()=>{if(detailRecord!==E.current||E.orbit.walk){detailRecord=E.current;setDetails(false)}sync()});
+window.addEventListener('atlas-hud',hud);sync();syncNavigation();
 const help='<h2>游览操作</h2><p><kbd>W</kbd> / <kbd>S</kbd> 前进和后退，<kbd>A</kbd> / <kbd>D</kbd> 转向，<kbd>Q</kbd> / <kbd>E</kbd> 降低和升高。按住 <kbd>Shift</kbd> 快速跨区。空格开始或暂停持续巡航。</p><p>拖动场景环顾，滚动滚轮调节视距。全域地图可直接选择地点起飞，右下角小地图显示当前位置。</p><p>飞到景点附近，点击画面上的地名或地标即可进入。也可通过目录和全域地图选点。双击场景对焦，点“野猪漫游”落地，用 W/S 行走、A/D 转身、按住 Shift 向前奔跑，奔跑中按空格向前跳跃。附近行人看见野猪会转身沿步道跑开。拖动可环顾，滚轮调整跟随距离。手机上轻点「跑」锁定奔跑，再点解除。按住前进并左右滑动可转向，另一只手点「跳」。单指拖动环顾，双指捏合缩放。</p>';
 const cred='<h2>数据与建模</h2><p>南京 11 个区。'+sites.length+' 处重点地标和 '+locals.length+' 条各有独立场景的公开游览记录；部分记录指向同一地标。场景内标注资料依据。道路上的车辆与行人为模拟活动。</p><p>© OpenStreetMap contributors / ODbL；Overture Maps Foundation 及上游贡献者；欧盟 JRC GHSL。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p><p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p><p><a href="sources/资料索引.html" target="_blank" rel="noopener">查看来源、许可及精度说明 ↗</a></p>';
 function showDialog(html){$('#dialogBody').innerHTML=html;modal.showModal()}
-$('#helpOpen').onclick=()=>showDialog(help);$('#credits').onclick=()=>showDialog(cred);
+const touchHelp='<h2>触屏操作</h2><p><strong>飞行</strong>　左手控制方向，右手点「升」「降」调整高度。轻点地点标签可以进入参观。</p><p><strong>参观</strong>　单指拖动环视，双指捏合缩放。使用「观察点」选择地标、街区或地铁出入口。</p><p><strong>野猪漫游</strong>　按住前进，手指左右滑动可以转弯。轻点「跑」切换奔跑，移动中点「跳」即可越障。</p>';
+function syncTouchText(){const g=$('.map-gesture');if(g)g.textContent=small()?'双指缩放 · 拖动平移 · 点选地点':'滚轮缩放 · 拖动平移 · 点击地点进入'}
+syncTouchText();$('#helpOpen').onclick=()=>showDialog(small()?touchHelp:help);$('#credits').onclick=()=>showDialog(cred);
 $('#dialogClose').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!modal.open&&!document.querySelector('#metroPanel[open]')){if(!nearPanel.hidden)closeNearby();else if(!atlas.hidden)atlas.hidden=true;else if(S.mode!=='fly')returnFly();else if(small())setCatalog(false)}});
+window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.defaultPrevented&&!modal.open&&!document.querySelector('#metroPanel[open]')){if(small()&&!catalog.classList.contains('fold'))closeCatalog();else if(!nearPanel.hidden)closeNearby();else if(!atlas.hidden)$('#mapClose').click();else if(S.mode!=='fly')returnFly()}});
 if(location.hash)fromHash();
 })()
 

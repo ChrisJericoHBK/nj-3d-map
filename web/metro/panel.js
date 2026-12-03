@@ -2,7 +2,7 @@
   'use strict';
   const M=window.NJMetro;if(!M)return;
   const panel=document.createElement('dialog');panel.id='metroPanel';panel.setAttribute('aria-labelledby','metroHeading');
-  panel.innerHTML='<header class="m-head"><div><h2 id="metroHeading">南京地铁</h2><p class="m-total"></p></div><button type="button" class="m-phone">手机扫码</button><button type="button" class="m-close" aria-label="关闭地铁地图">关闭 ×</button></header>'+
+  panel.innerHTML='<header class="m-head"><div><h2 id="metroHeading">南京地铁</h2><p class="m-total"></p></div><button type="button" class="m-close" aria-label="关闭地铁地图">关闭 ×</button></header>'+
     '<div class="m-layout"><section class="m-side" aria-label="线路与车站"><div class="m-controls"><select class="m-line" aria-label="选择地铁线路"></select><input type="search" class="m-search" aria-label="搜索全网站名" placeholder="搜索全网站名"></div><p class="m-count" aria-live="polite"></p><ol class="m-stops" aria-label="车站列表"></ol></section>'+
     '<div class="m-main"><div class="m-plot"><canvas aria-label="南京地铁地理线路图，可点击车站或使用车站列表" tabindex="0"></canvas><div class="m-mapcaption" hidden></div><div class="m-maptools"><button class="m-local" aria-pressed="false">站口图</button><button class="m-fit" title="适配当前线路">全线</button><button class="m-in" aria-label="放大线路图">＋</button><button class="m-out" aria-label="缩小线路图">−</button></div></div><section class="m-station" aria-live="polite"></section></div></div>'+
     '<div class="m-foot"><span>© OpenStreetMap 贡献者 · Overture Maps · Copernicus</span><span>地理线路图　/　拖动平移 · 滚轮或双指缩放</span></div>';
@@ -48,7 +48,7 @@
   function enter(walk=false){
     const r=selected,id=gate,hash='#station='+r.stationId+(id>=0?'&exit='+id:'')+(walk?'&walk=1':'');
     dismiss();document.querySelector('#atlas').hidden=true;
-    if(matchMedia('(max-width:700px), (pointer:coarse)').matches)document.querySelector('#catalog')?.classList.add('fold');
+    if(window.NJLayout.mobile)document.querySelector('#catalog')?.classList.add('fold');
     if(location.hash!==hash)history.pushState(null,'',hash);
     window.NJengine.open(r).then(()=>{if(NJengine.current!==r||!NJengine.modelReady||location.hash!==hash)return;
       if(id>=0)NJengine.focusPoint('exit-'+id);if(walk)NJengine.walk();document.querySelector('#view').focus({preventScroll:true})});
@@ -129,8 +129,15 @@
   }
   function openPlan(){
     planMode=true;$('.m-local').setAttribute('aria-pressed','true');
-    const caption=$('.m-mapcaption');caption.hidden=false;caption.textContent=label(selected)+'周边 · 点击站口';
-    const img=new Image();planImage=img;img.onload=()=>{if(planImage===img&&panel.open){draw();schedule()}};img.src=new URL(selected.stationId+'.png',planURL).href;
+    const caption=$('.m-mapcaption'),name=label(selected);caption.hidden=false;caption.textContent=name+' · 正在载入街区图';
+    const img=new Image();planImage=img;
+    img.onload=()=>{
+      if(planImage!==img)return;
+      caption.textContent=name+'周边 · 点击站口';
+      if(panel.open){draw();schedule()}
+    };
+    img.onerror=()=>{if(planImage===img)caption.textContent=name+' · 街区底图未载入，可点选站口'};
+    img.src=new URL(selected.stationId+'.png',planURL).href;
     fitPlan();schedule();
   }
   function drawPlan(){
@@ -206,16 +213,23 @@
   $('.m-local').onclick=()=>{if(planMode)fit();else openPlan()};
   $('.m-in').onclick=()=>zoom(W/2,H/2,1.65);$('.m-out').onclick=()=>zoom(W/2,H/2,1/1.65);$('.m-fit').onclick=fit;
   new ResizeObserver(resize).observe(canvas);
+  function present(){
+    if(window.NJLayout.mobile){panel.setAttribute('aria-modal','false');panel.show()}
+    else{panel.setAttribute('aria-modal','true');panel.showModal()}
+  }
+  function notifyNav(){window.dispatchEvent(new Event('atlas-navigation'))}
   function open(push=true){if(panel.open)return;
+    window.dispatchEvent(new CustomEvent('atlas-opening',{detail:'metro'}));
     if(push){prevHash=location.hash;if(location.hash!=='#metro')history.pushState(null,'','#metro')}
     if(window.NJengine?.current?.stationId!==undefined&&selected!==NJengine.current){selected=NJengine.current;gate=-1;leavePlan()}
-    lineSelect.value=code;renderList();renderStation();panel.showModal();resize();schedule();
+    lineSelect.value=code;renderList();renderStation();present();notifyNav();resize();schedule();
   }
-  function dismiss(){if(panel.open)panel.close()}
-  function close(){dismiss();if(location.hash==='#metro')history.replaceState(null,'',location.pathname+location.search+(prevHash==='#metro'?'':prevHash));document.querySelector('#metroOpen').focus()}
-  $('.m-phone').onclick=()=>{const d=document.querySelector('#phoneDialog');document.querySelector('#phoneFrame').src='web/metro/phone.html';d.showModal()};
-  $('.m-close').onclick=close;panel.addEventListener('cancel',e=>{e.preventDefault();close()});panel.onclick=e=>{if(e.target===panel)close()};
+  function dismiss(){if(panel.open){panel.close();notifyNav()}}
+  function close(restoreFocus=true){dismiss();if(location.hash==='#metro')history.replaceState(null,'',location.pathname+location.search+(prevHash==='#metro'?'':prevHash));if(restoreFocus)document.querySelector('#metroOpen').focus({preventScroll:true})}
+  window.addEventListener('atlas-layout',()=>{if(panel.open){panel.close();present();notifyNav();resize();schedule()}});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&window.NJLayout.mobile&&!document.querySelector('#dialog[open]')){e.preventDefault();close()}});
+  $('.m-close').onclick=()=>close();panel.addEventListener('cancel',e=>{e.preventDefault();close()});panel.onclick=e=>{if(e.target===panel)close()};
   document.querySelector('#metroOpen').onclick=()=>open();
-  window.NJMetroPanel={open,dismiss,drawOverlay,choose,enter,get selected(){return selected}};
+  window.NJMetroPanel={open,dismiss,close,drawOverlay,choose,enter,get selected(){return selected}};
   if(location.hash==='#metro')open(false);
 })();
