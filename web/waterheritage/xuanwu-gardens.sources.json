@@ -1,0 +1,59 @@
+{
+  "origin": [
+    -1600,
+    2900,
+    0
+  ],
+  "vertices": 88058,
+  "triangles": 139288,
+  "stats": {
+    "五洲 · 遥感林地代表树冠": 1585
+  },
+  "sources": [
+    {
+      "group": "岛上实绘游览设施",
+      "id": "n6261279991",
+      "name": "台菱花架",
+      "geometry": "LineString",
+      "lengthM": 8.25,
+      "areaM2": 0.0,
+      "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+    },
+    {
+      "group": "岛上实绘游览设施",
+      "id": "n13621823521",
+      "name": "闻鸡亭",
+      "geometry": "Point",
+      "lengthM": 0.0,
+      "areaM2": 0.0,
+      "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+    },
+    {
+      "group": "岛上实绘游览设施",
+      "id": "n13621823577",
+      "name": "藏春亭",
+      "geometry": "Point",
+      "lengthM": 0.0,
+      "areaM2": 0.0,
+      "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+    },
+    {
+      "group": "岛上实绘游览设施",
+      "id": "w1050092971",
+      "name": "樱州花架走廊",
+      "geometry": "LineString",
+      "lengthM": 349.95,
+      "areaM2": 0.0,
+      "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+    },
+    {
+      "group": "岛上实绘游览设施",
+      "id": "w1050092972",
+      "name": "樱州花架走廊",
+      "geometry": "LineString",
+      "lengthM": 299.67,
+      "areaM2": 0.0,
+      "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+    }
+  ]
+}

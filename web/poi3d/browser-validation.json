@@ -1,0 +1,22 @@
+{
+  "sitesOpened": 836,
+  "isolatedBrowser": "file:// + network offline",
+  "detailedTriangles": 11949260,
+  "exampleRenders": [
+    79,
+    629,
+    636,
+    685,
+    162,
+    172,
+    167,
+    182,
+    596,
+    605,
+    690,
+    622
+  ],
+  "maxSpawnRaycastErrorMetres": 0.011452,
+  "pageErrors": [],
+  "externalRequests": []
+}

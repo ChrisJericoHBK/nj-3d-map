@@ -1,0 +1,45 @@
+[
+ {
+  "name": "市中医院",
+  "url": "https://finance.jschina.com.cn/ywjj/202609/t20260930_s6abcb551e4b0c7c3ee73f189.shtml",
+  "refs": [
+   {
+    "ref": "1",
+    "dest": [
+     "南京市中医院北门"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "中和桥",
+  "url": "https://commons.wikimedia.org/wiki/File:Exit_1_of_Zhongheqiao_Station_(20260824091949).jpg",
+  "refs": [
+   {
+    "ref": "1",
+    "dest": [],
+    "image": "Exit 1 of Zhongheqiao Station (20260824091949).jpg"
+   }
+  ]
+ },
+ {
+  "name": "丁家庄",
+  "url": "https://www.nanjing.gov.cn/xxgkn/jytabljggk/2024njytabl/shirddbjy/202411/t20241114_5009064.html",
+  "refs": [
+   {
+    "ref": "3",
+    "dest": []
+   },
+   {
+    "ref": "4",
+    "dest": []
+   }
+  ]
+ },
+ {
+  "name": "禄口机场",
+  "url": "https://zh.wikipedia.org/wiki/%E7%A6%84%E5%8F%A3%E6%9C%BA%E5%9C%BA%E7%AB%99",
+  "note": "站区连接 T1 和 T2 航站楼，公开资料将航站楼通道记为未编号出入口。",
+  "refs": []
+ }
+]

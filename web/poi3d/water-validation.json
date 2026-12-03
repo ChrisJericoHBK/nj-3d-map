@@ -1,0 +1,7 @@
+{
+  "registeredSites": 836,
+  "sitesContainingBothRenderedLayers": 113,
+  "overlapSampleCount": 0,
+  "sitesWithVisibleOverlays": {},
+  "comparison": "Stream triangle centres intersected with actual water triangles. Visibility threshold 0.05 m above the interpolated water."
+}

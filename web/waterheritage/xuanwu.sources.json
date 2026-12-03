@@ -1,0 +1,2116 @@
+{
+ "region": "xuanwu",
+ "origin": [
+  -1600,
+  2900,
+  0
+ ],
+ "bounds": [
+  [
+   -5874.9697265625,
+   118.226318359375,
+   5.656044960021973
+  ],
+  [
+   2438.39208984375,
+   5656.5400390625,
+   83.48027801513672
+  ]
+ ],
+ "vertices": 326430,
+ "triangles": 414428,
+ "size": 4120081,
+ "stats": {
+  "namedIslands": 5,
+  "waterAreaM2": 3496453.17,
+  "shorelineMetres": 19498.41,
+  "bridgeSegments": 24,
+  "pathMetres": 12909.03,
+  "wallMetres": 16797.29
+ },
+ "observedGates": [
+  {
+   "name": "仪凤门",
+   "id": "w461035550",
+   "x": -5579.81,
+   "y": 5147.79
+  },
+  {
+   "name": "玄武门",
+   "id": "w940335843",
+   "x": -1765.12,
+   "y": 2874.7
+  },
+  {
+   "name": "挹江门",
+   "id": "w995772006",
+   "x": -5639.59,
+   "y": 4590.1
+  },
+  {
+   "name": "解放门",
+   "id": "w1061607219",
+   "x": -894.89,
+   "y": 1946.43
+  },
+  {
+   "name": "解放门",
+   "id": "w1061610836",
+   "x": -877.3,
+   "y": 1967.39
+  },
+  {
+   "name": "太平门",
+   "id": "site",
+   "x": 665.0,
+   "y": 1519.0
+  }
+ ],
+ "sources": [
+  {
+   "group": "湖面",
+   "id": "r2138994",
+   "name": "玄武湖",
+   "geometry": "Polygon",
+   "lengthM": 19498.41,
+   "areaM2": 3496453.17,
+   "basis": "完整OSM玄武湖水面关系，保留全部内环"
+  },
+  {
+   "group": "五洲",
+   "id": "w4969303",
+   "name": "梁洲",
+   "geometry": "Polygon",
+   "lengthM": 1486.12,
+   "areaM2": 93060.34,
+   "basis": "OSM岛屿独立轮廓"
+  },
+  {
+   "group": "五洲",
+   "id": "w76096910",
+   "name": "翠洲",
+   "geometry": "Polygon",
+   "lengthM": 1500.37,
+   "areaM2": 67789.95,
+   "basis": "OSM岛屿独立轮廓"
+  },
+  {
+   "group": "五洲",
+   "id": "w776728664",
+   "name": "环洲",
+   "geometry": "Polygon",
+   "lengthM": 2983.2,
+   "areaM2": 131573.39,
+   "basis": "OSM岛屿独立轮廓"
+  },
+  {
+   "group": "五洲",
+   "id": "w776728665",
+   "name": "菱洲",
+   "geometry": "Polygon",
+   "lengthM": 2605.13,
+   "areaM2": 129099.83,
+   "basis": "OSM岛屿独立轮廓"
+  },
+  {
+   "group": "五洲",
+   "id": "w776728670",
+   "name": "樱洲",
+   "geometry": "Polygon",
+   "lengthM": 1010.21,
+   "areaM2": 68059.39,
+   "basis": "OSM岛屿独立轮廓"
+  },
+  {
+   "group": "桥",
+   "id": "w95918718",
+   "name": "七星旱桥",
+   "geometry": "LineString",
+   "lengthM": 142.33,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w95920081",
+   "name": "翠桥",
+   "geometry": "LineString",
+   "lengthM": 27.56,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w167230194",
+   "name": "旭桥",
+   "geometry": "LineString",
+   "lengthM": 65.63,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280718317",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 646.26,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280730194",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 10.51,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w405950228",
+   "name": "和平桥",
+   "geometry": "LineString",
+   "lengthM": 45.14,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w405950229",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 218.65,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728669",
+   "name": "跨水步桥",
+   "geometry": "LineString",
+   "lengthM": 37.09,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728680",
+   "name": "跨水步桥",
+   "geometry": "LineString",
+   "lengthM": 168.94,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728681",
+   "name": "芳桥",
+   "geometry": "LineString",
+   "lengthM": 60.5,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w89637348",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 3.47,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95918073",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.89,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95918074",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 18.52,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95918709",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 73.23,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95918709",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 6.4,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95919709",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 642.74,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920080",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 219.07,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920080",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 34.18,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920082",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 78.48,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920082",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 225.61,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920083",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 172.12,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920083",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 68.53,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w95920083",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 406.97,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w156237168",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 297.6,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280718323",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 10.5,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280722403",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 270.52,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280722403",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 290.35,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280726814",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 647.84,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280726815",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 19.89,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280730195",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 60.15,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w280730197",
+   "name": "跨水步桥",
+   "geometry": "LineString",
+   "lengthM": 58.75,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280730198",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 153.97,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w280731705",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 11.92,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290146781",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 308.96,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290148744",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 290.35,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290148744",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 29.96,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290148744",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 99.28,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290148744",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 294.02,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290148744",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 182.22,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349216",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 14.27,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349217",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 27.13,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349222",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 7.59,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349222",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 184.3,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349222",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 38.94,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349225",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 15.68,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349230",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 79.67,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w290349234",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 14.33,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w308848602",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 25.65,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w405950230",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 472.06,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w405950232",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 41.82,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w414743563",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 146.12,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w468956233",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.15,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w764871115",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 77.98,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w764871115",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 221.7,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w764871115",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 24.32,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728671",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 117.87,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728672",
+   "name": "月影桥",
+   "geometry": "LineString",
+   "lengthM": 23.19,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728673",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 188.54,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728674",
+   "name": "白桥",
+   "geometry": "LineString",
+   "lengthM": 17.93,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728675",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 31.59,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728675",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.53,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w776728676",
+   "name": "樱桥",
+   "geometry": "LineString",
+   "lengthM": 55.92,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728678",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 11.41,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728678",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 29.19,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728682",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 177.5,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728683",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 19.63,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w776728685",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 81.71,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760111",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 530.44,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760112",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 116.62,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760112",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.48,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760113",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 69.36,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760114",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 55.7,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760115",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 50.66,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760120",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 3.38,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760131",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 4.86,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760133",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 77.76,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760135",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 10.19,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w803760137",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.11,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1050092962",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 356.45,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1050092964",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 39.59,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1050092966",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 47.18,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1050092968",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 38.1,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1226671818",
+   "name": "莲桥",
+   "geometry": "LineString",
+   "lengthM": 67.7,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075228",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 7.08,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075229",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 22.88,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075230",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 43.34,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075231",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 51.67,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075232",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 56.97,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075233",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 27.78,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075234",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 47.14,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075235",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 41.82,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075236",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 55.11,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075237",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 53.77,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075238",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 24.59,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075240",
+   "name": "栈道",
+   "geometry": "LineString",
+   "lengthM": 24.3,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1278075241",
+   "name": "跨水步桥",
+   "geometry": "LineString",
+   "lengthM": 136.36,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075242",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 12.56,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075243",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 122.22,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075244",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 19.48,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075245",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.52,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075246",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 9.86,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1278075247",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 25.86,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279079490",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 21.57,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082213",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 221.89,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082215",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 11.18,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082219",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.93,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082220",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.05,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082221",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.01,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082223",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 139.13,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082430",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.99,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1279082430",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 104.58,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317126301",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.6,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317126969",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 9.23,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317127161",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 6.18,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317128049",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 54.1,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317128808",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.23,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317128809",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.23,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317128810",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 101.68,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317128811",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 15.92,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317129228",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 18.58,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "桥",
+   "id": "w1317129229",
+   "name": "跨水步桥",
+   "geometry": "LineString",
+   "lengthM": 15.79,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317129801",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 18.45,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130219",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 373.11,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130219",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 336.67,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130219",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 26.26,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130219",
+   "name": "环湖路",
+   "geometry": "LineString",
+   "lengthM": 129.08,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130595",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 18.9,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317130596",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 19.25,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133789",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 15.43,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133790",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 15.73,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133791",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.81,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133792",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 12.22,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133793",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 14.62,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1317133795",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.12,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1332131962",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 24.24,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1332131963",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.08,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510100",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 12.78,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510101",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.14,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510103",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 29.93,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510105",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 6.34,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510106",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 26.33,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510106",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 30.77,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510108",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 31.64,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510109",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 11.36,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510114",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.45,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510115",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 19.99,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510116",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 212.99,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510116",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 20.09,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510116",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 49.66,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1428510116",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 22.3,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443660600",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 10.62,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443660604",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 5.01,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443662822",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 31.16,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443662823",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 34.94,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443662824",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 138.11,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443662825",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 88.55,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443667892",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 210.06,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443671108",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 90.57,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443715935",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.97,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839198",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 7.92,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839199",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 27.6,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839200",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 8.72,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839201",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 8.55,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839205",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.21,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443839207",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 38.76,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443840720",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 88.6,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443840723",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 14.31,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1443840724",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 16.35,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485664432",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 7.34,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485668148",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 5.38,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883260",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 12.18,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883261",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 5.55,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883264",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 14.29,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883265",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 12.41,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883265",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 13.31,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883266",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 2.27,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883267",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 7.5,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883268",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 5.94,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "游步道",
+   "id": "w1485883269",
+   "name": "岸边通道",
+   "geometry": "LineString",
+   "lengthM": 3.57,
+   "areaM2": 0.0,
+   "basis": "OSM桥梁/道路中心线；宽度、铺装和上部结构按类型推定"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w239377732",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 21.15,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w239377735",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 21.14,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w239377737",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 29.86,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w239377739",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 21.0,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w836984583",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 46.21,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w836984583",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 67.32,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w840861128",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 400.91,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w1051231489",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 44.47,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w1051231490",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 41.85,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w1051231491",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 43.81,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w1051231492",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 42.48,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "岸边设施",
+   "id": "w1095550204",
+   "name": "pier",
+   "geometry": "LineString",
+   "lengthM": 21.14,
+   "areaM2": 0.0,
+   "basis": "实绘OSM围栏、码头、堤岸或水工设施"
+  },
+  {
+   "group": "城墙",
+   "id": "w30685570",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 99.78,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w30685577",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 14.76,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w30685577",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 1323.0,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w81520515",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 453.54,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w89637327",
+   "name": "台城",
+   "geometry": "LineString",
+   "lengthM": 269.16,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w89637327",
+   "name": "台城",
+   "geometry": "LineString",
+   "lengthM": 16.6,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w95918075",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 2355.81,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w95918075",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 1449.13,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w134497186",
+   "name": "南京明城墙",
+   "geometry": "LineString",
+   "lengthM": 784.32,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w160512348",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 27.19,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w223953633",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 3232.24,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w223953633",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 19.09,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w237044575",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 1312.74,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w437649421",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 157.24,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w437649421",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 160.74,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w552631181",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 208.81,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w625736919",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 1243.74,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w1061610837",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 6.63,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w1103385815",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 17.26,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w1103710305",
+   "name": "南京城墙",
+   "geometry": "LineString",
+   "lengthM": 1485.07,
+   "areaM2": 0.0,
+   "basis": "现存城墙的OSM实体标签"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349672",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 417.32,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349672",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 27.35,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349672",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 110.62,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349672",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 67.82,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349673",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 358.55,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349674",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 551.16,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349675",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 56.48,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349675",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 5.59,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349683",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 102.7,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  },
+  {
+   "group": "城墙",
+   "id": "w1375349684",
+   "name": "",
+   "geometry": "LineString",
+   "lengthM": 462.85,
+   "areaM2": 0.0,
+   "basis": "OSM历史城墙线位，在官方列出的现存段内补充，排除已建墙体近邻"
+  }
+ ],
+ "outerLakeShoreM": 9465.53,
+ "islandShoreM": 10032.88
+}

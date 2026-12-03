@@ -1,0 +1,89 @@
+/* Surveyed waters, islands, paths and extant walls. All input units are metres. */
+(() => {
+  'use strict';
+  const dir = new URL('waterheritage/', document.currentScript.src);
+  const records = new Map(), requests = new Map();
+  const regions = new Set(['qinhuai', 'xuanwu','dashengguan-road']);
+  function kind(name) {
+    if (name.startsWith('城垣')) return 'wall';
+    if (name.startsWith('桥梁')) return 'bridge';
+    if (name.endsWith('· 水面')) return 'water';
+    if (name.endsWith('· 卫星地表')) return 'island';
+    if (name.startsWith('五洲')) return 'vegetation';
+    if (/闻鸡亭|藏春亭|花架/.test(name)) return 'pavilion';
+    if (name.startsWith('河房')) return 'riverhouse';
+    if (name.startsWith('游步道')) return 'path';
+    if (name.includes('围栏') || name.includes('栏岸')) return 'railing';
+    return 'shore';
+  }
+  async function decode(packet) {
+    const input = Uint8Array.from(atob(packet.mesh), c => c.charCodeAt(0));
+    const buffer = await new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const d = new DataView(buffer), nv = d.getUint32(0, true), nf = d.getUint32(4, true), iw = d.getUint8(8);
+    const min = [12, 16, 20].map(k => d.getFloat32(k, true));
+    const unit = [24, 28, 32].map(k => d.getFloat32(k, true));
+    const q = new Uint16Array(buffer, 36, 3 * nv), rgb = new Uint8Array(buffer, 36 + 6 * nv, 3 * nv);
+    const tail = buffer.slice(36 + 9 * nv);
+    const ix = iw === 2 ? new Uint16Array(tail) : new Uint32Array(tail);
+    if (!min.every(Number.isFinite) || !unit.every(Number.isFinite) || ix.length !== nf * 3) throw Error('水域专题几何校验失败');
+    return {min, unit, q, rgb, ix, packet};
+  }
+  function getPacket(key) {
+    if (records.has(key)) return records.get(key);
+    const pending = new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      requests.set(key, {resolve, reject});
+      el.onload = () => el.remove();
+      el.onerror = () => {el.remove(); records.delete(key); requests.delete(key); reject(Error('无法打开水域专题'));};
+      el.src = new URL(key + '.js', dir).href;
+      document.head.append(el);
+    });
+    records.set(key, pending);
+    return pending;
+  }
+  const lut = Array.from({length:256}, (_, i) => {
+    const v=i/255; return Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4));
+  });
+  async function single(T, key) {
+    const {min, unit, q, rgb, ix, packet} = await getPacket(key);
+    const g = new T.Group(), o = packet.origin;
+    g.name = key === 'qinhuai' ? '秦淮河与南城墙' : key === 'dashengguan-road' ? '南京大胜关公路桥' : '玄武湖与北城墙';
+    g.position.set(o[0], o[2], -o[1]);
+    g.userData = {regionKey:key, origin:o.slice(), metreScale:1};
+    for (const [name,first,faces,offset,vertices] of packet.parts) {
+      const xyz = new Float32Array(vertices*3), colors = new Uint8Array(vertices*3);
+      for (let i=0;i<vertices;i++) {
+        const p=3*i, k=3*(offset+i);
+        xyz[p]=min[0]+unit[0]*q[k];xyz[p+1]=min[2]+unit[2]*q[k+2];xyz[p+2]=-min[1]-unit[1]*q[k+1];
+        colors[p]=lut[rgb[k]];colors[p+1]=lut[rgb[k+1]];colors[p+2]=lut[rgb[k+2]];
+      }
+      const index=new (vertices<65536?Uint16Array:Uint32Array)(faces*3);
+      for (let j=0;j<index.length;j++) index[j]=ix[first*3+j]-offset;
+      const mesh = new T.BufferGeometry();
+      mesh.setAttribute('position',new T.BufferAttribute(xyz,3));mesh.setAttribute('color',new T.BufferAttribute(colors,3,true));
+      mesh.setIndex(new T.BufferAttribute(index,1));mesh.computeVertexNormals();mesh.computeBoundingSphere();mesh.computeBoundingBox();
+      const role=key==='dashengguan-road'?'bridge':kind(name), flat=['water','path','island','shore'].includes(role);
+      const material=new T.MeshStandardMaterial({vertexColors:true,roughness:role==='water'?.45:.89,side:T.DoubleSide,flatShading:role!=='water',
+        polygonOffset:flat,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+      const item=new T.Mesh(mesh,material);item.name=name;item.userData={kind:role,regionKey:key,sourceGeometry:true};
+      g.add(item);
+    }
+    return g;
+  }
+  async function load(T, key) {
+    if (!regions.has(key)) throw Error('未知水域专题 '+key);
+    const main=await single(T,key);
+    const additions={'xuanwu':'xuanwu-gardens','qinhuai':'qinhuai-riverfront'};
+    if(additions[key]){
+      const detail=await single(T,additions[key]);
+      for(const obj of [...detail.children])main.add(obj);
+    }
+    return main;
+  }
+  window.NJWaterHeritage = {load,accept(key,packet) {
+    const job=requests.get(key);if (!job) return;requests.delete(key);
+    decode(packet).then(job.resolve,job.reject);
+  }, dispose(g) {
+    g.traverse(item=>{if(item.geometry)item.geometry.dispose();if(item.material)item.material.dispose();});
+  }};
+})();

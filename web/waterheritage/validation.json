@@ -1,0 +1,94 @@
+{
+  "regions": {
+    "qinhuai": {
+      "vertices": 233643,
+      "triangles": 291697,
+      "projectedWaterAreaM2": 745256.7,
+      "waterAreaErrorPct": 0.00447,
+      "stats": {
+        "waterAreaM2": 745290.01,
+        "shorelineMetres": 31839.95,
+        "illustratedPromenadeRailMetres": 59.52,
+        "pathMetres": 8485.22,
+        "bridgeSegments": 55,
+        "wallMetres": 8070.12
+      },
+      "riverhouseVertices": 228498,
+      "riverhouseTriangles": 379607,
+      "riverhouseStats": {
+        "buildings": 21,
+        "roofUnits": 43,
+        "riverfrontFacades": 35,
+        "lanterns": 43,
+        "osmHeightCount": 10
+      }
+    },
+    "xuanwu": {
+      "vertices": 326430,
+      "triangles": 414428,
+      "projectedWaterAreaM2": 3496456.24,
+      "waterAreaErrorPct": 9e-05,
+      "stats": {
+        "namedIslands": 5,
+        "waterAreaM2": 3496453.17,
+        "shorelineMetres": 19498.41,
+        "bridgeSegments": 24,
+        "pathMetres": 12909.03,
+        "wallMetres": 16797.29
+      },
+      "gardenVertices": 88058,
+      "gardenTriangles": 139288,
+      "gardenSources": [
+        {
+          "group": "岛上实绘游览设施",
+          "id": "n6261279991",
+          "name": "台菱花架",
+          "geometry": "LineString",
+          "lengthM": 8.25,
+          "areaM2": 0.0,
+          "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+        },
+        {
+          "group": "岛上实绘游览设施",
+          "id": "n13621823521",
+          "name": "闻鸡亭",
+          "geometry": "Point",
+          "lengthM": 0.0,
+          "areaM2": 0.0,
+          "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+        },
+        {
+          "group": "岛上实绘游览设施",
+          "id": "n13621823577",
+          "name": "藏春亭",
+          "geometry": "Point",
+          "lengthM": 0.0,
+          "areaM2": 0.0,
+          "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+        },
+        {
+          "group": "岛上实绘游览设施",
+          "id": "w1050092971",
+          "name": "樱州花架走廊",
+          "geometry": "LineString",
+          "lengthM": 349.95,
+          "areaM2": 0.0,
+          "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+        },
+        {
+          "group": "岛上实绘游览设施",
+          "id": "w1050092972",
+          "name": "樱州花架走廊",
+          "geometry": "LineString",
+          "lengthM": 299.67,
+          "areaM2": 0.0,
+          "basis": "实绘位置或长度，立柱、顶棚与构件为类型示意"
+        }
+      ]
+    }
+  },
+  "externalRequests": [],
+  "pageErrors": [],
+  "fileMode": true,
+  "renderedViews": 4
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><meta name="theme-color" content="#172b28"><title>金陵飞行图志 · 南京三维地图</title><link rel="stylesheet" href="web/atlas.css"><link rel="stylesheet" href="web/mobile.css"><link rel="stylesheet" href="web/metro/metro.css"></head>
+<body>
+<header><a class="brand" href="#" id="home" aria-label="返回南京飞行地图"><span class="seal">金陵</span><b>南京飞行图志</b><span class="head-en">NANJING FIELD ATLAS</span></a><div class="top-actions"><button id="metroOpen" type="button" aria-haspopup="dialog">地铁</button><button id="phoneOpen" type="button" aria-haspopup="dialog">手机扫码</button><button id="mapOpen"><span class="ic">⌖</span> 全域地图</button><button id="catalogToggle"><span class="ic">▤</span> 景点目录</button><button id="helpOpen" aria-label="查看操作说明">?</button></div></header>
+<main>
+<aside id="catalog"><div class="catalog-head"><div class="eyeline"><span>DESTINATIONS</span><button id="closeCatalog" aria-label="收起目录">×</button></div><h1>景点目录<span id="modelN"></span></h1>
+<label class="search"><span>⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索景点或行政区" aria-label="搜索景点或行政区"></label>
+<div id="filters" class="filters"></div></div><div id="list"></div>
+<footer><button id="credits">数据与建模说明 ↗</button><span>WGS 84</span></footer></aside>
+<section id="stage" aria-label="南京三维游览"><canvas id="view" tabindex="0" aria-label="三维地图，W S 前后，A D 转向，Q E 升降"></canvas>
+<div id="pins" aria-label="视野内可参观景点"></div><div class="view-tools"><span class="live-dot"></span><b id="modeLabel">鹰视飞行</b><span class="sep"></span><span id="viewSub">第三人称</span></div>
+<label id="speedBar">航速 <select id="speedSelect" aria-label="选择漫游速度"><option value="22">慢速观景</option><option value="66" selected>城市巡航</option><option value="650">跨区飞行</option></select></label><label id="focusBar" hidden>观察点 <select id="focusPoint" aria-label="建筑观察点"></select></label><div id="compass"><span>N</span><i></i></div>
+<div id="flightInfo"><div class="eye"><i></i><span id="regionLabel">南京 · 鼓楼区</span></div><h2 id="placeTitle">紫峰大厦</h2><div class="info-actions"><button id="primaryAction">开始飞行 <b>↗</b></button><button id="secondaryAction">单独参观</button><button id="nearbyToggle" aria-expanded="false" aria-controls="nearbyList">附近景点</button></div></div>
+<section id="nearbyList" hidden aria-label="附近可进入的景点"><div><strong>附近景点</strong><button id="nearbyClose" aria-label="收起附近景点">×</button></div><ul></ul></section>
+<div id="detailInfo" hidden><span class="eye" id="detailTag"></span><h2 id="detailName"></h2><p id="detailNote"></p><div id="detailChips"></div><div class="info-actions"><button id="walkToggle">野猪漫游</button><button id="detailBack">返回飞行</button></div></div>
+<button id="miniOpen" aria-label="展开全域地图"><canvas id="mini" width="170" height="136"></canvas><span>全域定位 ↗</span></button>
+<div id="statusbar"><span id="metric">正在展开地形…</span><span id="hint">拖动环顾 · 滚轮调节视距</span></div>
+<div id="touchPad" aria-label="触屏移动控制"><div class="steer"><button data-key="KeyA" aria-label="左转">↶</button><button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyD" aria-label="右转">↷</button><button data-key="KeyS" aria-label="后退">↓</button></div><div class="actions"><button data-key="KeyE" aria-label="飞行升高">升</button><button data-key="KeyQ" aria-label="飞行降低">降</button><button data-key="ShiftLeft" aria-label="野猪奔跑">跑</button><button data-key="Space" aria-label="野猪跳跃">跳</button></div></div>
+<div id="atlas" hidden><div class="map-head"><div><small>NANJING / REGIONAL MAP</small><h2>全域地图</h2></div><button id="mapClose" aria-label="收起全域地图">×</button></div><canvas id="atlasCanvas" aria-label="南京行政区与可参观地标"></canvas><div class="map-foot"><span>● 重点地标　· 可进入的景点</span><span>滚轮缩放 · 拖动平移 · 点击地点进入</span></div></div>
+<div id="notice" role="status"></div><div id="failure" hidden></div>
+</section></main>
+<dialog id="dialog"><button id="dialogClose" aria-label="关闭">×</button><div id="dialogBody"></div></dialog>
+<dialog id="phoneDialog" aria-label="手机扫码游览"><button id="phoneClose" autofocus aria-label="关闭扫码页">关闭 ×</button><iframe id="phoneFrame" title="手机扫码游览"></iframe></dialog>
+<script>
+(() => {
+ const dialog = document.getElementById('phoneDialog');
+ document.getElementById('phoneOpen').onclick = () => {
+   const frame = document.getElementById('phoneFrame');
+   frame.src = location.protocol === 'file:' ? '手机扫码.html' : 'phone';
+   dialog.showModal();
+ };
+ document.getElementById('phoneClose').onclick = () => dialog.close();
+ dialog.onclick = event => { if (event.target === dialog) dialog.close() };
+})();
+</script>
+<script src="web/three.min.js"></script><script src="web/terrain.js"></script><script src="web/districts.js"></script><script src="web/vectors.js"></script><script src="web/sites.js"></script><script src="web/guide.js"></script><script src="web/guide-civic.js"></script><script src="web/guide-regional.js"></script><script src="web/places.js"></script><script src="web/place-extent.js"></script><script src="web/overture/index.js"></script><script src="web/overture/loader.js"></script><script src="web/eagle-avatar.js"></script><script src="web/terrain-patch.js"></script><script src="web/focus.js"></script><script src="web/flight-environment.js"></script><script src="web/poi3d/index.js"></script><script src="web/poi3d/loader.js"></script><script src="web/site-context.js"></script><script src="web/traffic-data/index.js"></script><script src="web/traffic.js"></script><script src="web/boar-avatar.js?v=7035b5a628"></script><script src="web/boar.js?v=7e2172729b"></script><script src="web/mountains/index.js"></script><script src="web/waterheritage.js"></script><script src="web/vessel-models.js"></script><script src="web/vessel-routes.js"></script><script src="web/vessels.js"></script><script src="web/landscape.js?v=cc69abe30b"></script><script src="web/qinhuai-riverfront-mask.js"></script><script src="web/riverfront-display.js"></script><script src="web/surface-detail.js"></script><script src="web/metro/data.js"></script><script src="web/metro/corridor.js"></script><script src="web/metro/fringe.js"></script><script src="web/metro/loader.js"></script><script src="web/visits.js?v=d7bcf92a50"></script><script src="web/engine.js?v=82f1b7f035"></script><script src="web/map.js"></script><script src="web/ui.js?v=d82abde0f0"></script><script src="web/metro/panel.js"></script>
+</body></html>
+
+
+
+
+
+

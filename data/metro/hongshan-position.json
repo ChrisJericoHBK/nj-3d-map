@@ -1,0 +1,10 @@
+{
+  "intersectionWGS84": [
+    118.81249,
+    32.09494
+  ],
+  "note": "车站沿恒嘉路跨大壮观路。站位采用公开交叉口地理坐标在 6 号线正线上的投影，非站台测量点。",
+  "source": "https://www.cctat.cn/index.php/index/shows?catid=52&id=7612",
+  "coordinateSource": "https://zh.wikipedia.org/wiki/红山新城站",
+  "operationSource": "https://www.xwzf.gov.cn/xwzx/jddt/hsjd/202610/t20261010_5923443.html"
+}

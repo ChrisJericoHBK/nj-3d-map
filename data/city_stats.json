@@ -1,0 +1,16 @@
+{
+  "tag_height": 15633,
+  "building_parts": 70558,
+  "estimated_height": 52406,
+  "tag_levels": 2519,
+  "custom_replacements": 32,
+  "construction_excluded": 480,
+  "road_parts": 45769,
+  "custom_bridge_segments": 2,
+  "rail_parts": 2890,
+  "path_parts": 10392,
+  "stream_parts": 2789,
+  "water_parts": 5871,
+  "park_parts": 4107,
+  "landuse_parts": 6281
+}

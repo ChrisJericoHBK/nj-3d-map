@@ -1,0 +1,95 @@
+{
+  "blender": "4.5.9 LTS",
+  "reopened_libraries": [
+    {
+      "district": "玄武区",
+      "objects": 48,
+      "vertices": 175692,
+      "triangles": 281724,
+      "buildings": 17441,
+      "bytes": 5382873
+    },
+    {
+      "district": "鼓楼区",
+      "objects": 31,
+      "vertices": 225104,
+      "triangles": 362148,
+      "buildings": 22035,
+      "bytes": 7117868
+    },
+    {
+      "district": "建邺区",
+      "objects": 42,
+      "vertices": 142160,
+      "triangles": 230008,
+      "buildings": 13599,
+      "bytes": 4362692
+    },
+    {
+      "district": "浦口区",
+      "objects": 412,
+      "vertices": 957936,
+      "triangles": 1506668,
+      "buildings": 102518,
+      "bytes": 27125150
+    },
+    {
+      "district": "秦淮区",
+      "objects": 32,
+      "vertices": 209070,
+      "triangles": 334576,
+      "buildings": 20913,
+      "bytes": 6465113
+    },
+    {
+      "district": "高淳区",
+      "objects": 362,
+      "vertices": 1166376,
+      "triangles": 1802100,
+      "buildings": 132769,
+      "bytes": 31879378
+    },
+    {
+      "district": "溧水区",
+      "objects": 470,
+      "vertices": 1162902,
+      "triangles": 1819176,
+      "buildings": 126863,
+      "bytes": 31822247
+    },
+    {
+      "district": "六合区",
+      "objects": 687,
+      "vertices": 1718576,
+      "triangles": 2702848,
+      "buildings": 184257,
+      "bytes": 47925122
+    },
+    {
+      "district": "栖霞区",
+      "objects": 200,
+      "vertices": 578394,
+      "triangles": 921404,
+      "buildings": 58959,
+      "bytes": 16940182
+    },
+    {
+      "district": "雨花台区",
+      "objects": 77,
+      "vertices": 317774,
+      "triangles": 508472,
+      "buildings": 31869,
+      "bytes": 9610798
+    },
+    {
+      "district": "江宁区",
+      "objects": 727,
+      "vertices": 2281538,
+      "triangles": 3592016,
+      "buildings": 243304,
+      "bytes": 64647335
+    }
+  ],
+  "total_triangles": 14061140,
+  "total_library_bytes": 253278758
+}

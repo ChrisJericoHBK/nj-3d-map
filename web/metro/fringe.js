@@ -1,0 +1,53 @@
+/* Actual elevation and Sentinel imagery for the intercity ends of S2 and S6. */
+(() => {
+  const source=window.NJMetroCorridor;if(!source)return;
+  const {size,n}=source,tiles=new Map();
+  for(const [i,j,heights,mask,img] of source.tiles){
+    const data=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    tiles.set(i+','+j,{i,j,z:new Int16Array(data(heights).buffer),mask:data(mask),img});
+  }
+  const covered=(t,x,y)=>{const k=y*n+x;return Boolean(t.mask[k>>3]&(1<<(k%8)))};
+  function height(x,y){
+    const i=Math.floor(x/size),j=Math.floor(y/size),t=tiles.get(i+','+j);if(!t)return null;
+    const fx=(x/size-i)*n,fy=(y/size-j)*n,ix=Math.min(n-1,Math.floor(fx)),iy=Math.min(n-1,Math.floor(fy));
+    if(!covered(t,ix,iy))return null;
+    const u=fx-ix,v=fy-iy,k=iy*(n+1)+ix,a=t.z[k],b=t.z[k+1],c=t.z[k+n+1],d=t.z[k+n+2];
+    return (v<u?a+(b-a)*u+(d-b)*v:a+(d-c)*u+(c-a)*v)/10;
+  }
+  function attach(T,world){
+    const current=new Map(),sites=new Map(),wanted=new Set();
+    function build(t){
+      const p=[],uv=[],indices=[];
+      for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
+        p.push(x/n*size,t.z[y*(n+1)+x]/10,-y/n*size);uv.push(x/n,y/n);
+        if(x<n&&y<n&&covered(t,x,y)){const k=y*(n+1)+x;indices.push(k,k+1,k+n+2,k,k+n+2,k+n+1)}
+      }
+      const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
+      const tex=new T.TextureLoader().load('data:image/jpeg;base64,'+t.img);tex.colorSpace=T.SRGBColorSpace;
+      const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({map:tex}));mesh.position.set(t.i*size,0,-t.j*size);return mesh;
+    }
+    function dispose(g){g.removeFromParent();const mats=new Set(),geos=new Set();g.traverse(n=>{if(n.geometry)geos.add(n.geometry);if(n.material)mats.add(n.material)});for(const m of mats){m.map?.dispose();m.dispose()}for(const geo of geos)geo.dispose()}
+    let last=-Infinity;
+    return (x,y,alt,time)=>{
+      if(time-last<.75&&time>=last)return;last=time;
+      for(const [key,t] of tiles){const d=Math.hypot((t.i+.5)*size-x,(t.j+.5)*size-y);
+        if(d<6800&&!current.has(key)){const g=build(t);world.add(g);current.set(key,g)}
+        if(d>8500&&current.has(key)){dispose(current.get(key));current.delete(key)}
+      }
+      wanted.clear();
+      for(const s of NJMetro.stations){if(Math.hypot(s.x-x,s.y-y)<850&&alt-s.z<520)wanted.add(s.stationId)}
+      for(const [id,m] of sites){if(!wanted.has(id)&&m){dispose(m);sites.delete(id)}}
+      for(const id of wanted){
+        if(sites.has(id))continue;sites.set(id,null);const s=NJMetro.stations[id];
+        NJMetro.load(T,s).then(g=>{
+          if(!wanted.has(id)){dispose(g);sites.delete(id);return}
+          const outside=s.area==='马鞍山市'||s.area==='句容市';
+          for(const child of g.children){child.visible=outside?child.userData.kind!=='base':
+            /号口|站口|高架站厅/.test(child.name)||child.userData.gateIndex!==undefined}
+          g.position.set(s.x,s.z+(outside?.16:0),-s.y);g.name=s.name+'站区';world.add(g);sites.set(id,g);
+        }).catch(()=>sites.delete(id));
+      }
+    };
+  }
+  window.NJMetroFringe={height,attach};
+})();
