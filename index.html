@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><meta name="theme-color" content="#172b28"><title>金陵飞行图志 · 南京三维地图</title><script src="web/layout.js?v=79d108af0d"></script><link rel="stylesheet" href="web/atlas.css?v=3a7abeb984"><link rel="stylesheet" href="web/metro/metro.css?v=817eb40888"><link rel="stylesheet" href="web/mobile.css?v=bfca8e80d3"></head>
+<html lang="zh-CN" data-boot="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><meta name="theme-color" content="#172b28"><title>金陵飞行图志 · 南京三维地图</title><script src="web/layout.js?v=79d108af0d"></script><link rel="stylesheet" href="web/atlas.css?v=ff8f41d104"><link rel="stylesheet" href="web/metro/metro.css?v=817eb40888"><link rel="stylesheet" href="web/mobile.css?v=bfca8e80d3"></head>
 <body>
 <header id="masthead">
 <a class="brand" href="#" id="home" aria-label="返回南京飞行地图"><span class="seal">金陵</span><b>南京飞行图志</b><span class="head-en">NANJING FIELD ATLAS</span></a>
@@ -12,7 +12,7 @@
 <button id="helpOpen" type="button" aria-label="查看操作说明">?</button>
 </header>
 <main>
-<aside id="catalog"><div class="catalog-head"><div class="eyeline"><span>DESTINATIONS</span><button id="closeCatalog" aria-label="收起目录">×</button></div><h1>景点目录<span id="modelN"></span></h1>
+<aside id="catalog" class="fold"><div class="catalog-head"><div class="eyeline"><span>DESTINATIONS</span><button id="closeCatalog" aria-label="收起目录">×</button></div><h1>景点目录<span id="modelN"></span></h1>
 <label class="search"><span>⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索景点或行政区" aria-label="搜索景点或行政区"></label>
 <div id="filters" class="filters"></div></div><div id="list"></div>
 <footer><button id="credits">数据与建模说明 ↗</button><span>WGS 84</span></footer></aside>
@@ -28,9 +28,123 @@
 <div id="detailInfo" hidden><span class="eye" id="detailTag"></span><h2 id="detailName"></h2><button id="detailsToggle" type="button" aria-expanded="false" aria-controls="detailExtra">简介</button><div id="detailExtra"><p id="detailNote"></p><div id="detailChips"></div></div><div class="info-actions"><button id="walkToggle">野猪漫游</button><button id="detailBack">返回飞行</button></div></div>
 <section id="nearbyList" hidden aria-label="附近可进入的景点"><div><strong>附近景点</strong><button id="nearbyClose" aria-label="收起附近景点">×</button></div><ul></ul></section>
 <div id="atlas" hidden><div class="map-head"><div><small>NANJING / REGIONAL MAP</small><h2>全域地图</h2></div><button id="mapClose" aria-label="收起全域地图">×</button></div><canvas id="atlasCanvas" aria-label="南京行政区与可参观地标"></canvas><div class="map-foot"><span>● 重点地标　· 可进入的景点</span><span class="map-gesture">滚轮缩放 · 拖动平移 · 点击地点进入</span></div></div>
-<div id="notice" role="status"></div><div id="failure" hidden></div>
+<div id="notice" role="status"></div><section id="startupPanel" aria-live="polite" aria-atomic="true"><strong id="bootTitle">正在载入南京地图</strong><p id="bootNote">正在读取景点目录和地图资料。</p><button id="bootRetry" type="button" onclick="location.reload()" hidden>重新载入</button><noscript>请允许此网页使用 JavaScript 后重新载入。</noscript></section>
 </section></main>
 <dialog id="dialog"><button id="dialogClose" aria-label="关闭">×</button><div id="dialogBody"></div></dialog>
 
-<script src="web/three.min.js"></script><script src="web/terrain.js"></script><script src="web/districts.js"></script><script src="web/vectors.js"></script><script src="web/sites.js"></script><script src="web/guide.js"></script><script src="web/guide-civic.js"></script><script src="web/guide-regional.js"></script><script src="web/places.js"></script><script src="web/place-extent.js"></script><script src="web/overture/index.js"></script><script src="web/overture/loader.js"></script><script src="web/eagle-avatar.js"></script><script src="web/terrain-patch.js"></script><script src="web/focus.js"></script><script src="web/flight-environment.js"></script><script src="web/poi3d/index.js"></script><script src="web/poi3d/loader.js"></script><script src="web/site-context.js"></script><script src="web/traffic-data/index.js"></script><script src="web/traffic.js"></script><script src="web/boar-avatar.js?v=7035b5a628"></script><script src="web/boar.js?v=7e2172729b"></script><script src="web/mountains/index.js"></script><script src="web/waterheritage.js"></script><script src="web/vessel-models.js"></script><script src="web/vessel-routes.js"></script><script src="web/vessels.js"></script><script src="web/landscape.js?v=cc69abe30b"></script><script src="web/qinhuai-riverfront-mask.js"></script><script src="web/riverfront-display.js"></script><script src="web/surface-detail.js"></script><script src="web/metro/data.js"></script><script src="web/metro/corridor.js"></script><script src="web/metro/fringe.js"></script><script src="web/metro/loader.js"></script><script src="web/visits.js?v=dd00e60061"></script><script src="web/engine.js?v=6f38598092"></script><script src="web/map.js?v=1ef4fc58a9"></script><script src="web/ui.js?v=1e007ba8b6"></script><script src="web/metro/panel.js?v=3c4727e22b"></script>
+<script>
+/* Bind the atlas shell while the data and WebGL engine are still downloading. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const title = document.getElementById('bootTitle');
+  const note = document.getElementById('bootNote');
+  const retry = document.getElementById('bootRetry');
+  const tabs = {tourTab:'游览', catalogToggle:'景点目录', mapOpen:'全域地图', metroOpen:'地铁', helpOpen:'操作说明'};
+  let pendingTab = '', destination = '', firstError = '';
+
+  function progress() {
+    if (root.dataset.boot === 'ready') return;
+    if (firstError) {
+      title.textContent = '三维地图未能启动';
+      note.textContent = firstError;
+      retry.hidden = false;
+    } else {
+      title.textContent = pendingTab ? '正在打开'+tabs[pendingTab] : destination ? '正在准备'+destination : '正在载入南京地图';
+      note.textContent = root.dataset.catalogReady ? '景点目录已就绪，可以先选地点。' : '正在读取景点目录和地图资料。';
+    }
+  }
+  function fail(message) {
+    if (!firstError) firstError = message;
+    root.dataset.boot = 'error';
+    progress();
+  }
+  function moduleReady() {
+    const button = pendingTab && document.getElementById(pendingTab);
+    if (button && typeof button.onclick === 'function') {
+      pendingTab = '';
+      button.click();
+    }
+    progress();
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest && event.target.closest('button');
+    if (!button || !Object.prototype.hasOwnProperty.call(tabs, button.id)) return;
+    pendingTab = '';
+    if (typeof button.onclick === 'function') return;
+    if (root.dataset.boot === 'ready') {
+      window.dispatchEvent(new CustomEvent('atlas-notice',{detail:tabs[button.id]+'未能载入，请刷新后重试。'}));
+      return;
+    }
+    pendingTab = button.id;
+    progress();
+  }, true);
+  window.addEventListener('error', event => {
+    if (root.dataset.boot === 'ready') return;
+    const script = event.target instanceof HTMLScriptElement ? event.target : null;
+    if (script && script.src && script.defer) {
+      fail('地图文件下载失败（'+new URL(script.src).pathname.split('/').pop()+'）。请重新载入。');
+    } else if (event.filename && event.message && event.filename.startsWith(new URL('web/',document.baseURI).href)) {
+      fail('浏览器未能运行地图组件（'+event.filename.split('/').pop().split('?')[0]+'）。可以重新载入，或用系统浏览器打开。');
+    }
+  }, true);
+  const timeout = setTimeout(() => {
+    if (root.dataset.boot !== 'ready') retry.hidden = false;
+  }, 12000);
+
+  window.NJStartup = {
+    moduleReady, fail,
+    destination(name) { destination = name || ''; progress(); },
+    ready() {
+      if (!root.dataset.catalogReady) return;
+      clearTimeout(timeout);
+      firstError = '';
+      root.dataset.boot = 'ready';
+      moduleReady();
+    }
+  };
+})();
+</script>
+<script defer fetchpriority="high" src="web/sites.js"></script>
+<script defer fetchpriority="high" src="web/guide.js"></script>
+<script defer fetchpriority="high" src="web/guide-civic.js"></script>
+<script defer fetchpriority="high" src="web/guide-regional.js"></script>
+<script defer fetchpriority="high" src="web/places.js"></script>
+<script defer fetchpriority="high" src="web/place-extent.js"></script>
+<script defer fetchpriority="high" src="web/mountains/index.js"></script>
+<script defer fetchpriority="high" src="web/visits.js?v=4a8246dfa0"></script>
+<script defer fetchpriority="high" src="web/ui.js?v=0dc0a90bb7"></script>
+<script defer src="web/terrain.js"></script>
+<script defer src="web/districts.js"></script>
+<script defer src="web/poi3d/index.js"></script>
+<script defer src="web/map.js?v=832d6d777c"></script>
+<script defer src="web/metro/data.js"></script>
+<script defer src="web/metro/loader.js"></script>
+<script defer src="web/metro/panel.js?v=a5efb3acb3"></script>
+<script defer src="web/three.min.js"></script>
+<script defer src="web/vectors.js"></script>
+<script defer src="web/overture/index.js"></script>
+<script defer src="web/overture/loader.js"></script>
+<script defer src="web/eagle-avatar.js"></script>
+<script defer src="web/terrain-patch.js"></script>
+<script defer src="web/focus.js"></script>
+<script defer src="web/flight-environment.js"></script>
+<script defer src="web/poi3d/loader.js"></script>
+<script defer src="web/site-context.js"></script>
+<script defer src="web/traffic-data/index.js"></script>
+<script defer src="web/traffic.js"></script>
+<script defer src="web/boar-avatar.js?v=7035b5a628"></script>
+<script defer src="web/boar.js?v=7e2172729b"></script>
+<script defer src="web/waterheritage.js"></script>
+<script defer src="web/vessel-models.js"></script>
+<script defer src="web/vessel-routes.js"></script>
+<script defer src="web/vessels.js"></script>
+<script defer src="web/landscape.js?v=cc69abe30b"></script>
+<script defer src="web/qinhuai-riverfront-mask.js"></script>
+<script defer src="web/riverfront-display.js"></script>
+<script defer src="web/surface-detail.js"></script>
+<script defer src="web/metro/corridor-base.js?v=38d40e379e"></script>
+<script defer src="web/metro/fringe.js?v=651755a9c4"></script>
+<script defer src="web/engine.js?v=8cc5b86db5"></script>
 </body></html>

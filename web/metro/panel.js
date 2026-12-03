@@ -50,6 +50,7 @@
     dismiss();document.querySelector('#atlas').hidden=true;
     if(window.NJLayout.mobile)document.querySelector('#catalog')?.classList.add('fold');
     if(location.hash!==hash)history.pushState(null,'',hash);
+    if(!window.NJengine){window.NJStartup?.destination(label(r));return}
     window.NJengine.open(r).then(()=>{if(NJengine.current!==r||!NJengine.modelReady||location.hash!==hash)return;
       if(id>=0)NJengine.focusPoint('exit-'+id);if(walk)NJengine.walk();document.querySelector('#view').focus({preventScroll:true})});
   }
@@ -225,11 +226,12 @@
     lineSelect.value=code;renderList();renderStation();present();notifyNav();resize();schedule();
   }
   function dismiss(){if(panel.open){panel.close();notifyNav()}}
-  function close(restoreFocus=true){dismiss();if(location.hash==='#metro')history.replaceState(null,'',location.pathname+location.search+(prevHash==='#metro'?'':prevHash));if(restoreFocus)document.querySelector('#metroOpen').focus({preventScroll:true})}
+  function close(restoreFocus=true){if(location.hash==='#metro')history.replaceState(null,'',location.pathname+location.search+(prevHash==='#metro'?'':prevHash));dismiss();if(restoreFocus)document.querySelector('#metroOpen').focus({preventScroll:true})}
   window.addEventListener('atlas-layout',()=>{if(panel.open){panel.close();present();notifyNav();resize();schedule()}});
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&window.NJLayout.mobile&&!document.querySelector('#dialog[open]')){e.preventDefault();close()}});
   $('.m-close').onclick=()=>close();panel.addEventListener('cancel',e=>{e.preventDefault();close()});panel.onclick=e=>{if(e.target===panel)close()};
   document.querySelector('#metroOpen').onclick=()=>open();
-  window.NJMetroPanel={open,dismiss,close,drawOverlay,choose,enter,get selected(){return selected}};
+  window.NJMetroPanel={open,dismiss,close,drawOverlay,choose,enter,get returnHash(){return prevHash},get selected(){return selected}};
   if(location.hash==='#metro')open(false);
+  document.documentElement.dataset.metroReady='true';window.NJStartup?.moduleReady();
 })();

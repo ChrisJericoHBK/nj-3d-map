@@ -1,10 +1,27 @@
 /* Actual elevation and Sentinel imagery for the intercity ends of S2 and S6. */
 (() => {
-  const source=window.NJMetroCorridor;if(!source)return;
+  const source=window.NJMetroCorridorBase||window.NJMetroCorridor;if(!source)return;
+  const imageryURL=new URL('corridor.js',document.currentScript.src);
   const {size,n}=source,tiles=new Map();
   for(const [i,j,heights,mask,img] of source.tiles){
     const data=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
     tiles.set(i+','+j,{i,j,z:new Int16Array(data(heights).buffer),mask:data(mask),img});
+  }
+  // Terrain heights are available immediately, including for an intercity deep link.
+  // Download the original satellite imagery when a flight reaches these tiles.
+  let loading=false,nextRetry=0;
+  function requestImagery(){
+    if(loading||performance.now()<nextRetry)return;
+    loading=true;
+    const script=document.createElement('script');script.src=imageryURL.href;
+    script.onload=()=>{
+      for(const [i,j,,,img] of window.NJMetroCorridor?.tiles||[]){
+        const tile=tiles.get(i+','+j);if(tile)tile.img=img;
+      }
+      loading=false;script.remove();
+    };
+    script.onerror=()=>{loading=false;nextRetry=performance.now()+10000;script.remove()};
+    document.head.append(script);
   }
   const covered=(t,x,y)=>{const k=y*n+x;return Boolean(t.mask[k>>3]&(1<<(k%8)))};
   function height(x,y){
@@ -23,15 +40,22 @@
         if(x<n&&y<n&&covered(t,x,y)){const k=y*(n+1)+x;indices.push(k,k+1,k+n+2,k,k+n+2,k+n+1)}
       }
       const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
-      const tex=new T.TextureLoader().load('data:image/jpeg;base64,'+t.img);tex.colorSpace=T.SRGBColorSpace;
-      const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({map:tex}));mesh.position.set(t.i*size,0,-t.j*size);return mesh;
+      const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({color:0x98a78b}));mesh.position.set(t.i*size,0,-t.j*size);return mesh;
     }
     function dispose(g){g.removeFromParent();const mats=new Set(),geos=new Set();g.traverse(n=>{if(n.geometry)geos.add(n.geometry);if(n.material)mats.add(n.material)});for(const m of mats){m.map?.dispose();m.dispose()}for(const geo of geos)geo.dispose()}
     let last=-Infinity;
     return (x,y,alt,time)=>{
       if(time-last<.75&&time>=last)return;last=time;
       for(const [key,t] of tiles){const d=Math.hypot((t.i+.5)*size-x,(t.j+.5)*size-y);
-        if(d<6800&&!current.has(key)){const g=build(t);world.add(g);current.set(key,g)}
+        if(d<6800){
+          if(!current.has(key)){const g=build(t);world.add(g);current.set(key,g)}
+          const material=current.get(key).material;
+          if(!t.img){requestImagery()}
+          else if(!material.map){
+            const texture=new T.TextureLoader().load('data:image/jpeg;base64,'+t.img);
+            texture.colorSpace=T.SRGBColorSpace;material.map=texture;material.color.set(0xffffff);material.needsUpdate=true;
+          }
+        }
         if(d>8500&&current.has(key)){dispose(current.get(key));current.delete(key)}
       }
       wanted.clear();

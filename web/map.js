@@ -10,8 +10,8 @@
   const regions = window.NJdistricts;
   const terrain = window.NJterrain;
   const guide = window.NJguide || {};
-  const records = [...window.NJsites, ...window.NJengine.visits.catalogue.map(r=>{
-    const [x,y]=NJengine.visits.positionFor(r);return {...r,x,y,navRecord:true};
+  const records = [...window.NJsites, ...window.NJAtlasPlaces.catalogue.map(r=>{
+    const [x,y]=NJAtlasPlaces.positionFor(r);return {...r,x,y,navRecord:true};
   })];
   const photo = new Image();
   const pointers = new Map();
@@ -381,4 +381,5 @@
   addEventListener("atlas-hud",()=>{minimap();});
   addEventListener("resize",()=>{resize();minimap(true);});
   minimap(true);
+  document.documentElement.dataset.mapReady='true';window.NJStartup?.moduleReady();
 })();

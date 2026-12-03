@@ -3,7 +3,16 @@
 'use strict';
 const T=THREE,meta=NJterrain,sites=NJsites,view=document.querySelector('#view'),stage=document.querySelector('#sceneViewport');
 const touchDevice=window.NJLayout.mobile;
-const renderer=new T.WebGLRenderer({canvas:view,antialias:!touchDevice,alpha:false,powerPreference:'high-performance',logarithmicDepthBuffer:true});
+let renderer;
+try{
+ renderer=new T.WebGLRenderer({canvas:view,antialias:!touchDevice,alpha:false,powerPreference:'high-performance',logarithmicDepthBuffer:true});
+}catch(error){
+ window.NJStartup?.fail('浏览器未能开启 WebGL 2。景点目录、全域地图和地铁仍可使用。');
+ return;
+}
+let firstFrame=true;
+view.addEventListener('webglcontextlost',e=>{e.preventDefault();window.NJStartup?.fail('三维画面已中断。可以重新载入，或继续浏览地图和地铁。')});
+view.addEventListener('webglcontextrestored',()=>{firstFrame=true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,touchDevice?1.35:1.65));renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.06;renderer.autoClear=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 const world=new T.Scene(), gallery=new T.Scene(), birdScene=new T.Scene();
@@ -339,6 +348,7 @@ function render(now){
  motion(dt);if(S.mode==='fly'){flightLand.update(S.x,S.y,sceneTime);metroStream?.(S.x,S.y,S.alt,sceneTime)}if(now-lastStream>380){stream();lastStream=now}
  NJRiverfrontDisplay.frame(S.mode==='fly'?null:inspect);NJWaterClock.value=sceneTime;visits.update(dt,sceneTime,S,resized);renderer.clear();renderer.render(S.mode==='fly'?world:gallery,cam);
  if(S.mode==='fly'&&bird){renderer.clearDepth();renderer.render(birdScene,birdCam)}
+ if(firstFrame){firstFrame=false;window.NJStartup?.ready()}
  S.frame++;if(now-lastHud>200){window.dispatchEvent(new Event('atlas-hud'));lastHud=now}
 }
 function focusPoint(p){if(!inspect)return;if(orbit.walk)walk();
@@ -346,7 +356,7 @@ function focusPoint(p){if(!inspect)return;if(orbit.walk)walk();
  else{orbit.center.set(p.center[0],p.center[2],-p.center[1]);orbit.range=Math.max(3,p.radius*2.55/Math.min(1,cam.aspect))}changed()}
 view.addEventListener('dblclick',e=>{if(S.mode==='fly'||!visits.model||orbit.walk)return;const r=view.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);ray.far=12000;const hit=ray.intersectObject(visits.model,true)[0];if(hit){orbit.center.copy(hit.point);orbit.range=Math.max(2,orbit.range*.36);notify('已对焦所点位置');changed()}});
 window.NJengine={metroLayer,state:S,focusPoint,orbit,sites,open,back,walk,toggle,flyTo,height,district,renderer,cam,siteNodes,tileMap,extraNodes,visits,flightLand,getCenter,get current(){return inspect},get modelReady(){return visits.ready}};
-flyTo(sites.find(o=>o.key==='zifeng'));S.ready=true;requestAnimationFrame(render);
+flyTo(sites.find(o=>o.key==='zifeng'));S.ready=true;window.dispatchEvent(new Event('atlas-engine-ready'));requestAnimationFrame(render);
 })()
 
 

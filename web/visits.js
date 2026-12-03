@@ -1,6 +1,14 @@
 /* Georeferenced outdoor visits, in metres in the current exhibit's local frame. */
+// The directory and the 2D atlas can run before a WebGL context exists.
+window.NJAtlasPlaces={
+ catalogue:NJplaces.map((p,i)=>({...p,placeId:i,extent:NJplaceExtents[i].radius})),
+ positionFor(r){
+  const focus=r.placeId===undefined?null:window.NJPoi3D?.meta[r.placeId]?.focus?.center;
+  return focus?[r.x+focus[0],r.y-focus[2]]:[r.x,r.y];
+ }
+};
 window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer,sun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify}){
- const catalogue=NJplaces.map((p,i)=>({...p,placeId:i,extent:NJplaceExtents[i].radius}));
+ const {catalogue,positionFor}=window.NJAtlasPlaces;
  const surface=createNanjingSurfaceDetail(T);
  const metro=window.NJMetro;
  const entries=[...NJsites,...catalogue,...(metro?.stations||[])],pinBox=document.getElementById('pins');
@@ -126,7 +134,6 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
  function move(dt,forward,turn,run){if(!boar||!orbit.walk)return;
   camera.fov=58;camera.near=.08;camera.far=16000;boar.update(dt,{forward,turn,run,...look});look.lookX=look.lookY=look.zoom=0;orbit.free.copy(boar.position);orbit.yaw=-boar.heading;
  }
- function positionFor(r){if(r.stationId!==undefined)return [r.x,r.y];const f=poiMeta(r)?.focus?.center;return f?[r.x+f[0],r.y-f[2]]:[r.x,r.y]}
  function nearby(x,y){const range=4500;return entries.map(r=>{const p=positionFor(r);return [r,Math.hypot(x-p[0],y-p[1])]}).filter(a=>a[1]<range).sort((a,b)=>a[1]-b[1])}
  function anchor(r){
   const m=poiMeta(r);const ground=r.z??m?.groundZ??height(r.x,r.y);

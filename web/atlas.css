@@ -25,3 +25,10 @@ main{height:calc(100dvh - 65px);display:flex}aside{width:315px;max-width:40vw;ba
 #nearbyList ul{list-style:none;margin:0;padding:0;max-height:min(39dvh,300px);overflow-y:auto}#nearbyList li button{display:flex;justify-content:space-between;gap:8px;font-size:13px;text-align:left;padding:8px 3px;width:100%;border-bottom:1px solid #dadfd3}
 #nearbyList small{font-family:Consolas,monospace;color:#687667;white-space:nowrap}
 @media(max-width:700px){#flightInfo .info-actions{gap:4px}#flightInfo .info-actions button{padding:7px 8px;font-size:11px}#nearbyList{left:14px;bottom:88px}}
+
+#startupPanel{position:absolute;z-index:2;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(340px,86%);padding:18px 20px;border:1px solid #aab6a1;border-radius:8px;background:#f5f4e9;color:#284738;box-shadow:0 5px 22px #203a3020}
+#bootTitle{font:600 20px/1.4 "Songti SC","SimSun",serif}
+#bootNote{margin:7px 0 0;font-size:13px;line-height:1.6}
+#bootRetry{margin-top:10px;min-height:44px;padding:0 15px;border:1px solid #71886f;border-radius:5px;background:#e6eddf}
+html[data-boot=ready] #startupPanel{display:none}
+html[data-boot]:not([data-boot=ready]) #sceneViewport,html[data-boot]:not([data-boot=ready]) #flightInfo,html[data-boot]:not([data-boot=ready]) #detailInfo{visibility:hidden;pointer-events:none}
