@@ -62,18 +62,18 @@
   return node;
  }
  app.decode=unpack;
- app.accept=(i,packet)=>{const job=jobs.get(i);if(job)unpack(job.T,i,packet).then(job.resolve,job.reject)};
- app.load=(T,i)=>{
+ app.accept=(i,packet)=>jobs.get(i)?.resolve(packet);
+ app.load=(T,i,priority='high')=>{
   if(!Number.isInteger(i)||!app.meta[i])return Promise.reject(new Error('未知景点编号'));
-  const existing=jobs.get(i);if(existing)return existing.promise.then(g=>{
-   const copy=g.clone(true);copy.userData={...g.userData};
-   copy.traverse(o=>{if(o.geometry)o.geometry=o.geometry.clone();if(o.material){o.material=o.material.clone();if(o.material.map)o.material.map=o.material.map.clone()}});
-   return copy;
-  });
-  let resolve,reject;const el=document.createElement('script');
-  const promise=new Promise((yes,no)=>{resolve=yes;reject=no}).finally(()=>{el.remove();jobs.delete(i)});
-  jobs.set(i,{T,resolve,reject,promise});el.src=new URL(i+'.js',root).href;
-  el.onerror=()=>reject(new Error('无法打开景点几何 '+i));document.head.append(el);return promise;
+  let job=jobs.get(i);
+  if(!job){
+   let resolve,reject;const el=document.createElement('script');
+   const promise=new Promise((yes,no)=>{resolve=yes;reject=no}).finally(()=>{el.remove();jobs.delete(i)});
+   job={resolve,promise,el};jobs.set(i,job);el.fetchPriority=priority;el.src=new URL(i+'.js',root).href;
+   el.onerror=()=>reject(new Error('无法打开景点几何 '+i));document.head.append(el);
+  }else if(priority==='high')job.el.fetchPriority='high';
+  // A background landmark can extract its core meshes while the visitor opens the same complete scene.
+  return job.promise.then(packet=>unpack(T,i,packet));
  };
  app.low=(T,i)=>{
   const node=new T.Group(),encoded=app.lowData[i];if(!encoded)return node;

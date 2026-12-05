@@ -63,12 +63,12 @@ function route(r){
 window.atlasOpen=r=>{
  queuedFlight=null;deferredRoute='';r=resolve(r);atlas.hidden=true;if(small())setCatalog(false);const path=route(r);
  if(path&&location.hash!==path)history.pushState(null,'',path);
- if(E){E.open(r);highlight();$('#view').focus({preventScroll:true})}else window.NJStartup?.destination(title(r));
+ if(E){E.open(r);highlight();$('#view').focus({preventScroll:true})}else{NJAtlasPlaces.prioritize(r);window.NJStartup?.destination(title(r))}
 };
 window.atlasFly=r=>{atlas.hidden=true;if(small())setCatalog(false);try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''};flightTarget=r;deferredRoute='';if(E){E.flyTo(r);$('#view').focus({preventScroll:true})}else{queuedFlight=r;window.NJStartup?.destination(title(r))}};
 function returnFly(){
  if(!atlas.hidden){atlas.hidden=true;return}
- queuedFlight=null;deferredRoute='';window.NJStartup?.destination('');if(E&&S.mode!=='fly')E.back();
+ queuedFlight=null;deferredRoute='';NJAtlasPlaces.prioritize(null);window.NJStartup?.destination('');if(E&&S.mode!=='fly')E.back();
  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''}}
  $('#view').focus({preventScroll:true});
 }
@@ -79,31 +79,29 @@ async function streetVisit(r,link){
   await new Promise(done=>setTimeout(done,100));
  }
 }
-function preloadVisit(h){
- if(location.protocol==='file:'||document.documentElement.dataset.surface!=='tour')return;
- const region=regionEntries.find(r=>r.regionViewKey===h.get('region'));
- const site=region||sites.find(r=>r.key===h.get('site'));if(!site)return;
- const terrain=region?(region.regionViewKey==='walls'?'qinhuai':region.regionViewKey):NJregions.find(d=>d.sites.includes(site.key))?.key;
- const paths=site.key?['web/sites/'+site.key+'.js','web/site-context/'+site.key+'.js']:[];
- if(terrain)paths.push('web/mountains/'+terrain+'.js');
- for(const path of paths){
-  if(document.head.querySelector('link[rel="preload"][href="'+path+'"]'))continue;
-  const link=document.createElement('link');link.rel='preload';link.as='script';link.fetchPriority='high';link.href=path;document.head.append(link);
- }
+function destination(h){
+ const station=h.get('station'),place=h.get('place');
+ return (/^\d+$/.test(station)&&window.NJMetro?.stations[Number(station)])||
+  regionEntries.find(r=>r.regionViewKey===h.get('region'))||sites.find(r=>r.key===h.get('site'))||
+  (/^\d+$/.test(place)&&allPlaces[Number(place)])||null;
 }
 function fromHash(){deferredRoute='';const h=new URLSearchParams(location.hash.slice(1));
- const metro=window.NJMetro;
  if(h.has('metro')){if(window.NJMetroPanel)NJMetroPanel.open(false);return}
- if(!E){queuedFlight=null;preloadVisit(h);return}
- if(h.has('station')&&metro){const id=h.get('station'),r=/^\d+$/.test(id)?metro.stations[Number(id)]:null;if(r){
-  window.NJMetroPanel?.dismiss();atlas.hidden=true;if(small())setCatalog(false);const link=location.hash;
+ const r=destination(h);
+ if(!E){queuedFlight=null;if(document.documentElement.dataset.surface==='tour')NJAtlasPlaces.prioritize(r);return}
+ window.NJMetroPanel?.dismiss();if(small())reveal('tour');
+ if(r){atlas.hidden=true;const link=location.hash;
+  if(r.stationId!==undefined){
   E.open(r).then(()=>{if(location.hash!==link||E.current!==r||!E.modelReady)return;
    if(h.has('exit')&&/^\d+$/.test(h.get('exit')))E.focusPoint('exit-'+h.get('exit'));
-   if(h.get('walk')==='1')E.walk()});return}}
- window.NJMetroPanel?.dismiss();if(small())reveal('tour');if(h.has('region')){const r=regionEntries.find(x=>x.regionViewKey===h.get('region'));if(r){atlas.hidden=true;E.open(r);return}}if(h.has('site')){const r=sites.find(s=>s.key===h.get('site'));if(r){atlas.hidden=true;if(h.get('start')==='street')streetVisit(r,location.hash);else E.open(r);return}}
- if(h.has('place')){const r=allPlaces[Number(h.get('place'))];if(r){atlas.hidden=true;E.open(resolve(r));return}}
+   if(h.get('walk')==='1')E.walk()});
+  }else if(h.has('site')&&h.get('start')==='street')streetVisit(r,link);
+  else E.open(resolve(r));
+  return;
+ }
  if(S.mode!=='fly')E.back();}
-window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);
+window.addEventListener('hashchange',fromHash);
+window.addEventListener('atlas-stations-ready',()=>{if(!E&&new URLSearchParams(location.hash.slice(1)).has('station'))fromHash()},{once:true});
 $('#home').onclick=e=>{e.preventDefault();reveal('tour');returnFly()};$('#detailBack').onclick=returnFly;
 $('#walkToggle').onclick=()=>{E.walk();$('#view').focus({preventScroll:true})};
 const toPlace=el('button','','从此起飞');$('#detailBack').before(toPlace);toPlace.onclick=()=>{if(E.current)atlasFly(E.current)};
@@ -161,17 +159,20 @@ function sync(){
  $('#hint').textContent=flying?'W/S 前后　A/D 转向　Q/E 升降　Shift 加速':E.orbit.walk?'W/S 行走　A/D 转向　按住 Shift 向前跑　空格跳跃':'拖动旋转　滚轮缩放　双击构件对焦';
  if(!flying&&r){const g=guide[r.key],m=window.NJPoi3D?.meta[r.placeId];$('#detailTag').textContent=area(r)+'　/　'+(g?.tag||r.tag||'片区实景');
  $('#detailName').textContent=title(r);$('#detailNote').textContent=r.stationId!==undefined?(r.streets.slice(0,3).join(' · ')||r.area)+'　｜　'+(r.exits.length?r.exits.length+' 处实绘站口':'站口位置见资料标注'):r.regionViewKey?'拖动观察地形与水岸，点击地名继续游览，或切换野猪到地面行走。':g?.note||[m?.basis,m?.disclosure].filter(Boolean).join(' ');
+ if(E.modelReady&&E.visits.landscape?.userData.loadingDetails)$('#detailNote').append('　周边景观载入中…');
  $('#detailChips').replaceChildren(...(r.stationId!==undefined?r.lines.map(c=>c+'号线'):g?.details||[m?.label,m?.sourceGeometry==='area'?'登记范围':'登记位置'].filter(Boolean)).map(t=>el('span','',t)));$('#walkToggle').disabled=!E.modelReady;$('#walkToggle').textContent=E.orbit.walk?'返回环绕':E.modelReady?'野猪漫游':S.loadError?'载入失败':'正在载入…';
  }
  const focus=document.querySelector("#focusPoint"),bar=document.querySelector("#focusBar");bar.hidden=flying||!r||E.orbit.walk;
  const land=E.visits.landscape?.userData;const focusID=(r?.regionViewKey||r?.key||(r?.stationId!==undefined?'m'+r.stationId:'p'+r?.placeId))+(land?.name||'')+E.modelReady;
- if(!bar.hidden&&focusKey!==focusID){focusKey=focusID;focus.replaceChildren(new Option(r.stationId!==undefined?'车站街区':r.key?'地标全貌':'景点主体',''));
+ if(!bar.hidden&&focusKey!==focusID){focusKey=focusID;delete focus.dataset.surroundings;focus.replaceChildren(new Option(r.stationId!==undefined?'车站街区':r.key?'地标全貌':'景点主体',''));
   if(r.stationId!==undefined){for(const [i,e] of NJMetro.gates(r).entries())focus.add(new Option(NJMetro.gateTitle(e)+' · '+NJMetro.gateNote(e),'exit-'+i));focus.add(new Option('附近的行人','pedestrians'));focus.add(new Option('整个街区','all'))}
   else if(r.key){for(const [i,p] of (NJfocus[r.key]||[]).entries())focus.add(new Option(p.name,i))}
   else focus.add(new Option('整个场地','all'));
   if(land){focus.add(new Option(land.name+'全景','landscape'));if(land.scenic){const opt=new Option('建筑与山水','opening');focus.add(opt,0);focus.value='opening';}}
-  if(land&&E.modelReady){for(const p of E.visits.interesting())focus.add(new Option(p.name,p.id))}
   focus.onchange=()=>focus.value==='opening'?E.open(r):E.focusPoint(focus.value===''?null:(!/^\d+$/.test(focus.value))?focus.value:NJfocus[r.key][Number(focus.value)]);}
+ if(!bar.hidden&&land&&E.modelReady&&!land.loadingDetails&&!focus.dataset.surroundings){
+  for(const p of E.visits.interesting())focus.add(new Option(p.name,p.id));focus.dataset.surroundings='ready';
+ }
  if(flying)focusKey="";hud();highlight();
 }
 let detailRecord=null;

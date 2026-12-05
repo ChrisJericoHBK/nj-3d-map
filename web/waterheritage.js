@@ -28,24 +28,31 @@
     if (!min.every(Number.isFinite) || !unit.every(Number.isFinite) || ix.length !== nf * 3) throw Error('水域专题几何校验失败');
     return {min, unit, q, rgb, ix, packet};
   }
-  function getPacket(key) {
-    if (records.has(key)) return records.get(key);
+  function prioritize(key){
+    const request=requests.get(key);if(request)request.el.fetchPriority='high';
+  }
+  function getPacket(key, priority) {
+    if (records.has(key)) {
+      if(priority==='high')prioritize(key);
+      return records.get(key);
+    }
     const pending = new Promise((resolve, reject) => {
       const el = document.createElement('script');
-      requests.set(key, {resolve, reject});
+      requests.set(key, {resolve, reject,el});el.fetchPriority=priority;
       el.onload = () => el.remove();
-      el.onerror = () => {el.remove(); records.delete(key); requests.delete(key); reject(Error('无法打开水域专题'));};
+      el.onerror = () => {el.remove(); requests.delete(key); reject(Error('无法打开水域专题'));};
       el.src = new URL(key + '.js', dir).href;
       document.head.append(el);
     });
     records.set(key, pending);
+    pending.catch(()=>{if(records.get(key)===pending)records.delete(key)});
     return pending;
   }
   const lut = Array.from({length:256}, (_, i) => {
     const v=i/255; return Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4));
   });
-  async function single(T, key) {
-    const {min, unit, q, rgb, ix, packet} = await getPacket(key);
+  async function single(T, key, priority='low') {
+    const {min, unit, q, rgb, ix, packet} = await getPacket(key, priority);
     const g = new T.Group(), o = packet.origin;
     g.name = key === 'qinhuai' ? '秦淮河与南城墙' : key === 'dashengguan-road' ? '南京大胜关公路桥' : '玄武湖与北城墙';
     g.position.set(o[0], o[2], -o[1]);
@@ -70,17 +77,17 @@
     }
     return g;
   }
+  const additions={xuanwu:'xuanwu-gardens',qinhuai:'qinhuai-riverfront'};
+  function parts(key){
+    if(!regions.has(key))throw Error('未知水域专题 '+key);
+    return additions[key]?[key,additions[key]]:[key];
+  }
   async function load(T, key) {
-    if (!regions.has(key)) throw Error('未知水域专题 '+key);
-    const main=await single(T,key);
-    const additions={'xuanwu':'xuanwu-gardens','qinhuai':'qinhuai-riverfront'};
-    if(additions[key]){
-      const detail=await single(T,additions[key]);
-      for(const obj of [...detail.children])main.add(obj);
-    }
+    const [main,...details]=await Promise.all(parts(key).map(part=>single(T,part)));
+    for(const detail of details)for(const obj of [...detail.children])main.add(obj);
     return main;
   }
-  window.NJWaterHeritage = {load,accept(key,packet) {
+  window.NJWaterHeritage = {load,parts,loadPart:single,prioritize,accept(key,packet) {
     const job=requests.get(key);if (!job) return;requests.delete(key);
     decode(packet).then(job.resolve,job.reject);
   }, dispose(g) {

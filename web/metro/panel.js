@@ -50,7 +50,7 @@
     dismiss();document.querySelector('#atlas').hidden=true;
     if(window.NJLayout.mobile)document.querySelector('#catalog')?.classList.add('fold');
     if(location.hash!==hash)history.pushState(null,'',hash);
-    if(!window.NJengine){window.NJStartup?.destination(label(r));return}
+    if(!window.NJengine){window.NJAtlasPlaces.prioritize(r);window.NJStartup?.destination(label(r));return}
     window.NJengine.open(r).then(()=>{if(NJengine.current!==r||!NJengine.modelReady||location.hash!==hash)return;
       if(id>=0)NJengine.focusPoint('exit-'+id);if(walk)NJengine.walk();document.querySelector('#view').focus({preventScroll:true})});
   }

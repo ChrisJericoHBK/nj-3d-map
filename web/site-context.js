@@ -7,7 +7,7 @@
     if(inflight.has(key))return inflight.get(key).promise;
     let ok,no;const promise=new Promise((a,b)=>{ok=a;no=b;});
     inflight.set(key,{ok,no,promise});
-    const script=document.createElement("script");script.src="web/site-context/"+key+".js";
+    const script=document.createElement("script");script.fetchPriority='high';script.src="web/site-context/"+key+".js";
     script.onerror=()=>{script.remove();no(new Error("未能读取地标周边 "+key));};
     script.onload=()=>script.remove();document.head.appendChild(script);
     promise.then(()=>inflight.delete(key),()=>inflight.delete(key));return promise;

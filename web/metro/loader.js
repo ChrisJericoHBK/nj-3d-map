@@ -32,7 +32,7 @@
       const el=document.createElement('script');let resolve,reject;
       const promise=new Promise((a,b)=>{resolve=a;reject=b}).finally(()=>{el.remove();waiting.delete(s.stationId)});
       work={promise,resolve,reject};waiting.set(s.stationId,work);
-      el.src=new URL(s.stationId+'.js',root).href;el.onerror=()=>reject(new Error('站区模型没有载入：'+s.name));document.head.append(el);
+      el.fetchPriority='high';el.src=new URL(s.stationId+'.js',root).href;el.onerror=()=>reject(new Error('站区模型没有载入：'+s.name));document.head.append(el);
     }
     // Decode per consumer so a stale load cannot dispose geometry used by the next visit.
     return work.promise.then(async packet=>{
@@ -68,4 +68,5 @@
   }
   window.NJMetro={...data,linesByCode:lines,gates,gateTitle,gateNote,load,addFlight,
     accept(id,packet){waiting.get(id)?.resolve(packet)}};
+  window.dispatchEvent(new Event('atlas-stations-ready'));
 })();

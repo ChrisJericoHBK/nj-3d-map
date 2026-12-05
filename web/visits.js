@@ -2,12 +2,46 @@
 // The directory and the 2D atlas can run before a WebGL context exists.
 window.NJAtlasPlaces={
  catalogue:NJplaces.map((p,i)=>({...p,placeId:i,extent:NJplaceExtents[i].radius})),
+ regionFor(r){
+  const byKey=key=>NJregions.find(a=>a.key===key);
+  if(r.regionViewKey)return byKey(r.regionViewKey==='walls'?'qinhuai':r.regionViewKey);
+  const key=r.key||window.NJPoi3D?.meta[r.placeId]?.landmarkKey,name=r.name;
+  if(/大胜关大桥/.test(name))return byKey('yangtze_south');
+  if(/玄武湖|梁洲|环洲|樱洲|翠洲|菱洲|解放门|台城/.test(name))return byKey('xuanwu');
+  if(/夫子庙|钞库街|内秦淮|中华门|贡院|秦淮河|文德桥|泮池/.test(name))return byKey('qinhuai');
+  const matched=NJregions.find(a=>a.sites.includes(key));if(matched)return matched;
+  return NJregions.map(a=>[a,Math.hypot(r.x-a.cx,r.y-a.cy)/a.radius]).filter(([,d])=>d<.84).sort((a,b)=>a[1]-b[1])[0]?.[0];
+ },
+ waterFor(r){
+  if(r.regionViewKey==='walls')return ['qinhuai','xuanwu'];
+  if(['xuanwu','qinhuai'].includes(r.regionViewKey))return [r.regionViewKey];
+  if(r.placeId!==undefined&&r.name==='玄武湖公园')return ['xuanwu'];
+  return [];
+ },
+ prioritize(r){
+  if(!/^https?:$/.test(location.protocol))return;
+  const paths=new Set();
+  if(r?.stationId!==undefined)paths.add('web/metro/stations/'+r.stationId+'.js');
+  else if(r){
+   if(r.key){paths.add('web/sites/'+r.key+'.js');paths.add('web/site-context/'+r.key+'.js')}
+   else if(r.placeId!==undefined)paths.add('web/poi3d/tiles/'+r.placeId+'.js');
+   const region=this.regionFor(r);if(region)paths.add('web/mountains/'+region.key+'.js');
+   for(const key of this.waterFor(r))paths.add('web/waterheritage/'+key+'.js');
+  }
+  for(const link of document.head.querySelectorAll('link[data-visit-preload]')){
+   if(!paths.delete(link.getAttribute('href')))link.remove();
+  }
+  for(const path of paths){
+   const link=document.createElement('link');link.rel='preload';link.as='script';link.fetchPriority='high';
+   link.href=path;link.dataset.visitPreload='';document.head.append(link);
+  }
+ },
  positionFor(r){
   const focus=r.placeId===undefined?null:window.NJPoi3D?.meta[r.placeId]?.focus?.center;
   return focus?[r.x+focus[0],r.y-focus[2]]:[r.x,r.y];
  }
 };
-window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer,sun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify}){
+window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer,sun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify,changed}){
  const {catalogue,positionFor}=window.NJAtlasPlaces;
  const surface=createNanjingSurfaceDetail(T);
  const metro=window.NJMetro;
@@ -46,11 +80,13 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   gallery.fog.density=Math.max(landscape?.userData.regionKey?.startsWith('yangtze')?.000105:.000085,.019/Math.max(65,a));
  }
  function includeSolids(group){
+  const previousWater=water.length;
   group?.traverse(o=>{if(!o.isMesh)return;const k=o.userData.kind;
    if(k==='water')water.push(o);
    if(k==='road'&&o.userData.collision!==false)walkSurfaces.push(o);
    if(!['ground','water','base','vegetation','road','other'].includes(k)&&o.userData.collision!==false)solids.push(o);
   });
+  if(previousWater!==water.length)waterCache.clear();
  }
  function fitBounds(r,m){
   if(m)return {minX:-m.radiusXY,maxX:m.radiusXY,minZ:-m.radiusXY,maxZ:m.radiusXY};
@@ -64,7 +100,7 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   }:()=>0;
  }
  async function mountSubject(rec,m,id){
-  const models=rec.key?Promise.all([getSite(rec.key),window.NJSiteContext?.load(T,rec).catch(e=>{notify(e.message);return null})]):null;
+  const models=rec.key?Promise.all([getSite(rec.key,'high'),window.NJSiteContext?.load(T,rec).catch(e=>{if(id===token)notify(e.message);return null})]):null;
   const data=models?await models:rec.stationId!==undefined?await metro.load(T,rec):await NJPoi3D.load(T,rec.placeId);
   if(id!==token){dispose(models?data[1]:data);return false}
   if(models){model=data[0].children[0].clone();context=data[1];if(context)gallery.add(context)}
@@ -86,12 +122,14 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   else{const a=rec.min,b=rec.max;focus={center:[(a[0]+b[0])/2,(a[2]+b[2])/2,-(a[1]+b[1])/2],radius:Math.hypot(...b.map((x,i)=>x-a[i]))/2};frame(focus.center,focus.radius)}
   lights();
   const region=rec.stationId===undefined?NJLandscape.choose(rec):null;
-  const [mounted,terrain]=await Promise.all([mountSubject(rec,m,id),NJLandscape.get(region)]);
+  const [mounted,terrain]=await Promise.all([mountSubject(rec,m,id),NJLandscape.get(region,'high')]);
   if(!mounted||id!==token)return false;
   const ground=context||model;
   if(rec.stationId!==undefined){trafficSite.routePacket=ground.userData.routePacket;ready=true;lights();return true}
   const regional=await NJLandscape.create({r:rec,reg:region,d:terrain,localBounds:box,localGround:groundAt,height,atlasTex,getSite,sourceModel:ground,siteZ:baseZ,tileMap,extraNodes,addCollider:g=>{if(token===id){surface.hydro(g);includeSolids(g)}}});
-  regional.userData.ready.catch(e=>{if(id===token&&ready)notify(e.message)});
+  regional.userData.ready.catch(e=>{if(id===token&&ready)notify(e.message)}).then(()=>{
+   if(id===token&&ready){lights();changed?.()}
+  });
   if(id!==token){dispose(regional);return false}landscape=regional;gallery.add(landscape);landscape.updateWorldMatrix(true,true);
   box=regional.userData.bounds;groundAt=regional.userData.ground;
   if(regional.userData.scenic){const view=regional.userData.overview(!!rec.regionViewKey);frame(view.center,view.radius,view.tilt);orbit.angle=view.angle}
@@ -121,7 +159,7 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   if(!hit)return null;return {x,z,y:hit.point.y+.05,heading:key==='yangtze_bridge'?-Math.PI/2-a+angle:-a+angle-.85};
  }
  function walk(){
-  if(!model)return false;
+  if(!ready||!model)return false;
   if(orbit.walk){orbit.walk=false;boar.group.visible=false;look.lookX=look.lookY=look.zoom=0;return true}
   if(!boar){boar=createNanjingBoarController(T,{camera});gallery.add(boar.group)}
   const env={camera,bounds:box,ground:groundAt,colliders:()=>solids,walkSurfaces:()=>walkSurfaces,passable:(x,z,y)=>!overWater(x,z,y)};boar.setEnvironment(env);

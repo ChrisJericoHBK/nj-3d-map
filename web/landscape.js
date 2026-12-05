@@ -8,27 +8,27 @@ diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(.28,.37,.40),ref
 window.NJLandscape=(()=>{
  const catalogue=window.NJregions||[],pending=new Map(),cache=new Map();
  const T=THREE,heritage=new Map(),features=new Map();
- async function waterLayer(key){
-  if(!heritage.has(key))heritage.set(key,NJWaterHeritage.load(T,key).catch(e=>{heritage.delete(key);throw e}));
+ // Share background bandwidth across visits. A new subject never waits for one of these slots.
+ const backgroundSlots=Array.from({length:window.NJLayout.mobile?2:3},()=>Promise.resolve());
+ async function waterPart(key,priority='low'){
+  if(!heritage.has(key))heritage.set(key,NJWaterHeritage.loadPart(T,key,priority).catch(e=>{heritage.delete(key);throw e}));
+  else if(priority==='high')NJWaterHeritage.prioritize(key);
   const template=await heritage.get(key);const clone=template.clone(true);clone.userData.dispose=()=>clone.removeFromParent();return clone;
  }
+ async function waterLayer(key){
+  const [main,...details]=await Promise.all(NJWaterHeritage.parts(key).map(part=>waterPart(part)));
+  for(const detail of details)for(const mesh of [...detail.children])main.add(mesh);
+  return main;
+ }
  async function singleFeature(i){
-  if(!features.has(i))features.set(i,NJPoi3D.load(T,i).then(full=>{
+  if(!features.has(i))features.set(i,NJPoi3D.load(T,i,'low').then(full=>{
    const m=NJPoi3D.meta[i],g=new T.Group();
    for(const o of [...full.children])if(o.userData.kind==='core'&&o.name!=='实际登记线位'){g.add(o)}
    NJPoi3D.dispose(full);const r=NJplaces[i];g.position.set(r.x,m.groundZ,-r.y);g.name=r.name;g.userData.placeId=i;return g;
   }).catch(e=>{features.delete(i);throw e}));
   return (await features.get(i)).clone(true);
  }
- function choose(r){
-  if(r.regionViewKey)return catalogue.find(a=>a.key===(r.regionViewKey==='walls'?'qinhuai':r.regionViewKey));
-  const m=window.NJPoi3D?.meta[r.placeId],key=r.key||m?.landmarkKey,name=r.name;
-  if(/大胜关大桥/.test(name))return catalogue.find(a=>a.key==='yangtze_south');
-  if(/玄武湖|梁洲|环洲|樱洲|翠洲|菱洲|解放门|台城/.test(name))return catalogue.find(a=>a.key==='xuanwu');
-  if(/夫子庙|钞库街|内秦淮|中华门|贡院|秦淮河|文德桥|泮池/.test(name))return catalogue.find(a=>a.key==='qinhuai');
-  const matched=catalogue.find(a=>a.sites.includes(key));if(matched)return matched;
-  return catalogue.map(a=>[a,Math.hypot(r.x-a.cx,r.y-a.cy)/a.radius]).filter(([a,d])=>d<.84).sort((x,y)=>x[1]-y[1])[0]?.[0];
- }
+ const choose=NJAtlasPlaces.regionFor;
  const gzip=async(s,Type)=>new Type(await new Response(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  window.NJMountainTile=async d=>{
   const p=pending.get(d.key);if(!p)return;
@@ -38,11 +38,12 @@ window.NJLandscape=(()=>{
    const result={...d,z,cover,wet,img,wetTex,routes};cache.set(d.key,result);p.resolve(result);
   }catch(e){p.reject(e)}
  };
- function get(region){
+ function get(region,priority='low'){
   if(!region)return Promise.resolve(null);
-  if(cache.has(region.key))return Promise.resolve(cache.get(region.key));if(pending.has(region.key))return pending.get(region.key).promise;
+  if(cache.has(region.key))return Promise.resolve(cache.get(region.key));
+  if(pending.has(region.key)){const job=pending.get(region.key);if(priority==='high')job.script.fetchPriority='high';return job.promise}
   let resolve,reject;const script=document.createElement('script');let promise=new Promise((a,b)=>{resolve=a;reject=b}).finally(()=>{pending.delete(region.key);script.remove()});
-  pending.set(region.key,{promise,resolve,reject});script.src='web/mountains/'+region.key+'.js';script.onerror=()=>reject(new Error('山水地形未能载入 '+region.name));document.head.append(script);return promise;
+  pending.set(region.key,{promise,resolve,reject,script});script.fetchPriority=priority;script.src='web/mountains/'+region.key+'.js';script.onerror=()=>reject(new Error('山水地形未能载入 '+region.name));document.head.append(script);return promise;
  }
  function heightAt(d,x,y,fallback){
   if(!d||Math.abs(x-d.cx)>d.radius||Math.abs(y-d.cy)>d.radius)return fallback(x,y);
@@ -107,7 +108,7 @@ window.NJLandscape=(()=>{
     sh.vertexShader='attribute vec2 regionalUv;varying vec2 vReg;varying vec3 waterPos;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvReg=regionalUv;waterPos=(modelMatrix*vec4(position,1.)).xyz;');
     sh.fragmentShader='uniform sampler2D localSatellite;uniform sampler2D waterMap;uniform float tFlow;varying vec2 vReg;varying vec3 waterPos;\n'+sh.fragmentShader.replace('#include <map_fragment>',`vec4 colorMap=texture2D(map,vMapUv);vec2 rim=min(vReg,1.-vReg);float interior=smoothstep(0.,.013,min(rim.x,rim.y));diffuseColor*=mix(colorMap,texture2D(localSatellite,clamp(vReg,0.,1.)),interior);float waterCoverage=interior*texture2D(waterMap,clamp(vReg,0.,1.)).r;`+NJWaterSurfaceGLSL);};mat.customProgramCacheKey=()=>'regionalSatelliteV2'}
   const groundMesh=new T.Mesh(geo,mat);groundMesh.name='连续山体、水面与两岸地形';groundMesh.userData.kind='ground';groundMesh.receiveShadow=true;root.add(groundMesh);
-  const held=[geo],materials=[mat],shown=[],ownership=[],tasks=[];
+  const held=[geo],materials=[mat],ownership=[];
   if(d){
    const pos=[],col=[],idx=[],palette=['','#a59e8a','#6e8e94','#85888a','#747b7e'].map(v=>new T.Color(v||'#888888'));
    for(const {k,pts} of d.routes){
@@ -182,26 +183,54 @@ window.NJLandscape=(()=>{
   syncCity(0);
   let alive=true;
   const self=r.key||window.NJPoi3D?.meta[r.placeId]?.landmarkKey;
-  const peers=NJsites.filter(other=>other.key!==self&&Math.hypot(other.x-r.x,other.y-r.y)<Math.min(R*.96,r.regionViewKey==='walls'?11100:6400));
-  for(const peer of peers){
-   const near=Math.hypot(peer.x-r.x,peer.y-r.y)<1850||d?.sites.includes(peer.key),key=near?peer.key:peer.key+'_lod';
-   tasks.push(getSite(key).then(node=>{if(!alive)return;const peerNode=node.clone(true);peerNode.visible=true;origin.add(peerNode);
-    peerNode.updateWorldMatrix(true,true);shown.push(peerNode);if(near)addCollider(peerNode);}));
+  const distance=other=>Math.hypot(other.x-r.x,other.y-r.y);
+  const peers=NJsites.filter(other=>other.key!==self&&distance(other)<Math.min(R*.96,r.regionViewKey==='walls'?11100:6400)).sort((a,b)=>distance(a)-distance(b));
+  const installedPeers=[];
+  async function addPeer(peer){
+   const near=distance(peer)<1850||d?.sites.includes(peer.key);
+   const node=await getSite(near?peer.key:peer.key+'_lod','low');if(!alive)return;
+   const copy=node.clone(true);copy.visible=true;origin.add(copy);copy.updateWorldMatrix(true,true);
+   if(near)addCollider(copy);installedPeers.push(peer);
   }
-  const regionPOIs={yangtze_south:[79],zijin:[605],qinhuai:[629,636,648,685],xuanwu:[582],laoshan:[431]};
-  for(const i of regionPOIs[d?.key]||[]){if(i===r.placeId)continue;
-   tasks.push(singleFeature(i).then(ob=>{if(!alive)return;origin.add(ob);ob.updateWorldMatrix(true,true);addCollider(ob)}));
+  async function addFeature(i){
+   const ob=await singleFeature(i);if(!alive)return;
+   origin.add(ob);ob.updateWorldMatrix(true,true);addCollider(ob);
   }
-  const waterKeys=catalogue.filter(q=>['qinhuai','xuanwu'].includes(q.key)&&(r.regionViewKey==='walls'||Math.hypot(q.cx-r.x,q.cy-r.y)<R+1300)).map(q=>q.key);
-  if(d?.key==='yangtze_south')waterKeys.push('dashengguan-road');
-  const landmarks=Promise.all(tasks),mountain=reg?.kind==='mountain';
-  const waters=window.NJWaterHeritage?waterKeys.map(async key=>{
-   if(mountain)await landmarks;
-   if(!alive)return;
-   const node=await waterLayer(key);
+  async function addWater(key,priority){
+   const node=await waterPart(key,priority);
    if(!alive){node.userData.dispose();return}
    origin.add(node);ownership.push(node);node.updateWorldMatrix(true,true);addCollider(node);
-  }):[];
+  }
+  const regionPOIs={yangtze_south:[79],zijin:[605],qinhuai:[629,636,648,685],xuanwu:[582],laoshan:[431]};
+  const waterKeys=catalogue.filter(q=>['qinhuai','xuanwu'].includes(q.key)&&(r.regionViewKey==='walls'||Math.hypot(q.cx-r.x,q.cy-r.y)<R+1300)).map(q=>q.key);
+  if(d?.key==='yangtze_south')waterKeys.push('dashengguan-road');
+  const required=new Set(window.NJWaterHeritage?NJAtlasPlaces.waterFor(r):[]);
+  const walkable=Promise.all([...required].map(key=>addWater(key,'high')));
+  const localWater=[],distantWater=[];
+  if(window.NJWaterHeritage)for(const key of new Set([...required,...waterKeys])){
+   const list=key===d?.key||required.has(key)?localWater:distantWater;
+   for(const part of NJWaterHeritage.parts(key))if(!required.has(part))list.push(()=>addWater(part,'low'));
+  }
+  const nearbyJobs=peers.map(peer=>({distance:distance(peer),load:()=>addPeer(peer)}));
+  for(const i of regionPOIs[d?.key]||[])if(i!==r.placeId)nearbyJobs.push({distance:distance(NJplaces[i]),load:()=>addFeature(i)});
+  nearbyJobs.sort((a,b)=>a.distance-b.distance);
+  const jobs=[...localWater,...nearbyJobs.map(job=>job.load),...distantWater];
+  async function loadSurroundings(){
+   await walkable;
+   await new Promise(done=>setTimeout(done,0));
+   let next=0,firstError;
+   async function worker(){
+    while(alive&&next<jobs.length){
+     try{await jobs[next++]()}catch(error){firstError??=error}
+    }
+   }
+   if(!alive)return;
+   const workers=backgroundSlots.slice(0,jobs.length).map((previous,i)=>{
+    const work=previous.then(worker);backgroundSlots[i]=work;return work;
+   });
+   await Promise.all(workers);
+   if(firstError)throw firstError;
+  }
   const scenic=!!r.regionViewKey||!!d&&((r.key&&d.sites.includes(r.key))||['hill','water','quarry','basalt'].includes(window.NJPoi3D?.meta[r.placeId]?.code)||/江大桥|大胜关|玄武湖|城墙|秦淮河/.test(r.name));
   const center=d?local(d.cx,d.cy):[0,0];
   const isWater=d?.kind==='river'||d?.kind==='lake'||d?.kind==='heritage';
@@ -215,20 +244,20 @@ window.NJLandscape=(()=>{
    return {center:[x,(ground(x,z)||0)+radius*(isWater?.024:.054),z],radius,angle:isWater?(self==='yangtze_bridge'?.83:.68):d?.key==='niushou'?-1.31:.13,tilt:wide?.42:isWater?.34:d?.key==='niushou'?.167:.075};
   }
   const bounds={minX:-R+3,maxX:R-3,minZ:-R+3,maxZ:R-3};
-  const ready=Promise.all([landmarks,...waters]).finally(()=>{group.userData.loadingDetails=false});
-  group.userData={name:reg?.name||'周边山水',regionKey:reg?.key,innerBounds:{...B},syncCity,bounds,ready,walkable:mountain?landmarks:ready,loadingDetails:true,ground,overview,scenic,origin,peers,
+  const ready=loadSurroundings().finally(()=>{group.userData.loadingDetails=false});
+  group.userData={name:reg?.name||'周边山水',regionKey:reg?.key,innerBounds:{...B},syncCity,bounds,ready,walkable,loadingDetails:true,ground,overview,scenic,origin,peers:installedPeers,
     isWater:(lx,lz)=>{if(!d?.wet||inside(lx,lz))return false;const x=east(lx,lz),y=north(lx,lz),i=Math.round((x-d.cx+d.radius)/d.step),j=Math.round((y-d.cy+d.radius)/d.step);if(i<0||i>=d.n||j<0||j>=d.n)return false;const k=j*d.n+i;return !!(d.wet[k>>3]&(1<<(k%8)))},
     waterHeight:(x,y)=>{const p=local(x,y);return ground(p[0],p[1])+siteZ+.09},
     dispose(){alive=false;group.removeFromParent();for(const g of held)g.dispose();for(const m of materials)m.dispose();for(const o of ownership){if(o.isInstancedMesh)o.dispose();else o.userData.dispose?.()}root.clear();}};
   return group;
  }
- return {create,choose,get,heightAt,waterLayer};
+ return {create,choose,get,heightAt,waterPart,waterLayer};
 })();
 
 /* On approach the city terrain yields to the same measured relief used on foot. */
 window.createNanjingFlightLandscape=function(T,{world,baseline,atlasTex}){
  const uniform={value:new T.Vector4(0,0,-1,0)};let key=null,view=null,serial=0,current=null,last=-1;
- const groups=new Map(),jobs=new Set();
+ const groups=new Map();let pendingPart=null;
  function mask(m){
   const prior=m.onBeforeCompile.bind(m);m.onBeforeCompile=sh=>{prior(sh);sh.uniforms.ridgeArea=uniform;
    sh.vertexShader='varying vec2 vCityPlane;\n'+sh.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvCityPlane=(modelMatrix*vec4(transformed,1.)).xz;');
@@ -257,10 +286,17 @@ window.createNanjingFlightLandscape=function(T,{world,baseline,atlasTex}){
   const r=NJLandscape.choose({x,y,name:''});if((r?.key||null)!==(key||null))change(r).catch(console.error);
   const important=window.NJWaterHeritage;
   if(!important)return;
-  for(const k of ['qinhuai','xuanwu','dashengguan-road']){
-   const a=NJregions.find(r=>r.key===(k==='dashengguan-road'?'yangtze_south':k)),near=Math.hypot(x-a.cx,y-a.cy)<10800;
-   if(groups.has(k)){groups.get(k).visible=near;continue}
-   if(near&&!jobs.has(k)){jobs.add(k);NJLandscape.waterLayer(k).then(g=>{world.add(g);groups.set(k,g)}).catch(console.error).finally(()=>jobs.delete(k))}
+  let next=null,nearest=Infinity;
+  for(const key of ['qinhuai','xuanwu','dashengguan-road']){
+   const a=NJregions.find(r=>r.key===(key==='dashengguan-road'?'yangtze_south':key)),dist=Math.hypot(x-a.cx,y-a.cy);
+   for(const part of important.parts(key)){
+    if(groups.has(part))groups.get(part).visible=dist<10800;
+    else if(dist<10800&&dist<nearest){nearest=dist;next=part}
+   }
+  }
+  if(next&&!pendingPart){
+   pendingPart=next;
+   NJLandscape.waterPart(next).then(g=>{world.add(g);groups.set(next,g)}).catch(console.error).finally(()=>{pendingPart=null});
   }
  }
  return {mask,update,height:(x,y)=>NJLandscape.heightAt(current,x,y,baseline),get current(){return current}};
