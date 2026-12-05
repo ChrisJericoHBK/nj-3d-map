@@ -79,10 +79,22 @@ async function streetVisit(r,link){
   await new Promise(done=>setTimeout(done,100));
  }
 }
+function preloadVisit(h){
+ if(location.protocol==='file:'||document.documentElement.dataset.surface!=='tour')return;
+ const region=regionEntries.find(r=>r.regionViewKey===h.get('region'));
+ const site=region||sites.find(r=>r.key===h.get('site'));if(!site)return;
+ const terrain=region?(region.regionViewKey==='walls'?'qinhuai':region.regionViewKey):NJregions.find(d=>d.sites.includes(site.key))?.key;
+ const paths=site.key?['web/sites/'+site.key+'.js','web/site-context/'+site.key+'.js']:[];
+ if(terrain)paths.push('web/mountains/'+terrain+'.js');
+ for(const path of paths){
+  if(document.head.querySelector('link[rel="preload"][href="'+path+'"]'))continue;
+  const link=document.createElement('link');link.rel='preload';link.as='script';link.fetchPriority='high';link.href=path;document.head.append(link);
+ }
+}
 function fromHash(){deferredRoute='';const h=new URLSearchParams(location.hash.slice(1));
  const metro=window.NJMetro;
  if(h.has('metro')){if(window.NJMetroPanel)NJMetroPanel.open(false);return}
- if(!E){queuedFlight=null;return}
+ if(!E){queuedFlight=null;preloadVisit(h);return}
  if(h.has('station')&&metro){const id=h.get('station'),r=/^\d+$/.test(id)?metro.stations[Number(id)]:null;if(r){
   window.NJMetroPanel?.dismiss();atlas.hidden=true;if(small())setCatalog(false);const link=location.hash;
   E.open(r).then(()=>{if(location.hash!==link||E.current!==r||!E.modelReady)return;
@@ -117,7 +129,7 @@ function renderList(reset=true){
  if(!visible.length){list.append(el('p','empty','没有匹配的地点，试试景点名或区名。'));return}
  for(const r of visible.slice(0,shown)){
   const b=el('button','row'+(r.key?'':' local'));b.dataset.id=r.regionViewKey?'region-'+r.regionViewKey:r.key||('p'+r.placeId);b.type='button';
-  {const thumb=el('span','thumb'),img=el('img');img.alt='';img.loading='lazy';img.src=r.regionViewKey?'web/region-plates/'+r.regionViewKey+'.jpg':r.key?'web/plates/'+r.key+'.webp':'web/poi3d/previews/'+r.placeId+'.webp';thumb.append(img);b.append(thumb)}
+  {const thumb=el('span','thumb'),img=el('img');img.alt='';img.loading='lazy';img.fetchPriority='low';img.src=r.regionViewKey?'web/region-plates/'+r.regionViewKey+'.jpg':r.key?'web/plates/'+r.key+'.webp':'web/poi3d/previews/'+r.placeId+'.webp';thumb.append(img);b.append(thumb)}
   const d=el('span','description');d.append(el('strong','',title(r)),el('small','',area(r)+'  /  '+(r.regionViewKey?'山水联景':guide[r.key]?.tag||r.tag||'景点')));b.append(d,el('em','','›'));
   b.setAttribute('aria-label','参观'+title(r));b.onclick=()=>atlasOpen(r);list.append(b);
  }if(visible.length>shown){const more=el('button','row local','继续显示 · '+(visible.length-shown)+' 处');more.onclick=()=>{shown+=80;renderList(false)};list.append(more)}highlight();

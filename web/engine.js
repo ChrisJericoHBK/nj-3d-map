@@ -138,6 +138,8 @@ function getCenter(){return inspect?visits.worldXY(orbit.walk?orbit.free:orbit.c
 const streamBudget=touchDevice?3:5;
 function queue(job){if(active.length<streamBudget){const p=job().catch(e=>{console.error(e);notify(e.message)}).finally(()=>active.splice(active.indexOf(p),1));active.push(p)}}
 function stream(){
+ // The gallery loads its own walkable ground and landmarks. Give those packets the connection first.
+ if(inspect&&(!visits.ready||visits.landscape?.userData.loadingDetails))return;
  const [xx,yy]=getCenter(),near=[...tileMap.values()].map(r=>[Math.hypot((r.ix+.5)*meta.tile-xx,(r.iy+.5)*meta.tile-yy),r]).sort((a,b)=>a[0]-b[0]);
  for(const [dist,r] of near){
   r.wantedTerrain=dist<(touchDevice?12000:17000);r.wantedVector=dist<(touchDevice?6400:8600);
@@ -147,14 +149,16 @@ function stream(){
   if(r.wantedTerrain&&!r.detail&&!pending.has('t'+r.key))queue(()=>transport('t'+r.key,'web/tiles/'+r.key+'_t.js'));
   if(r.wantedVector&&!r.vector&&vecKeys.has(r.key)&&!pending.has('v'+r.key))queue(()=>transport('v'+r.key,'web/tiles/'+r.key+'_v.js'));
  }
- for(const r of sites){
-  const dist=Math.hypot(xx-r.x,yy-r.y),range=Math.max(1000,...r.max.map((a,i)=>2*(a-r.min[i])));
-  const full=dist<range,desired=full?r.key:r.key+'_lod',other=siteNodes.get(full?r.key+'_lod':r.key);
-  const node=siteNodes.get(desired);if(node)node.visible=dist<20000;
-  if(other)other.visible=dist<20000&&!node;
-  if(dist<20000&&!node&&!pending.has('s'+desired))queue(()=>getSite(desired));
+ if(S.mode==='fly'){
+  for(const r of sites){
+   const dist=Math.hypot(xx-r.x,yy-r.y),range=Math.max(1000,...r.max.map((a,i)=>2*(a-r.min[i])));
+   const full=dist<range,desired=full?r.key:r.key+'_lod',other=siteNodes.get(full?r.key+'_lod':r.key);
+   const node=siteNodes.get(desired);if(node)node.visible=dist<20000;
+   if(other)other.visible=dist<20000&&!node;
+   if(dist<20000&&!node&&!pending.has('s'+desired))queue(()=>getSite(desired));
+  }
+  canopy.refresh(xx,yy,S.alt);
  }
- if(S.mode==='fly')canopy.refresh(xx,yy,S.alt);
  const ext=window.NJ_OVERTURE;if(!ext?.load)return;
  const gridSize=ext.size,ix=Math.floor(xx/gridSize),iy=Math.floor(yy/gridSize);
  const candidates=[];
@@ -165,7 +169,11 @@ function stream(){
  }
 }
 const metroLayer=window.NJMetro?.addFlight(T,world,height),metroStream=window.NJMetroFringe?.attach(T,world);
-function flyTo(r){
+function loadFlight(r){
+ if(r.key)getSite(r.key).then(g=>{if(S.mode==='fly')g.visible=true}).catch(e=>notify(e.message));
+ stream();
+}
+function flyTo(r,loadNow=true){
  const actual=visits.positionFor(visits.resolve(r));if(actual[0]!==r.x||actual[1]!==r.y)r={...r,x:actual[0],y:actual[1]};
  gen++;visits.clear()
  inspect=null;saved=null;S.mode='fly';S.selected=r.key||r.name;S.playing=false;orbit.walk=false;
@@ -174,8 +182,8 @@ function flyTo(r){
  const dist=Math.max(120,h*1.62,span*.68);
  S.x=r.mapPoint?r.x:r.x-dist*.60;S.y=r.mapPoint?r.y:r.y-dist*.80;if(!district(S.x,S.y)){S.x=r.x;S.y=r.y}
  S.yaw=Math.atan2(r.x-S.x,r.y-S.y);S.alt=height(r.x,r.y)+Math.max(42,.64*h,span*.25);
- S.pitch=Math.atan2((r.z??height(r.x,r.y))+h*.36-S.alt,dist);S.zoom=1;changed();stream();
- if(r.key)getSite(r.key).then(g=>{if(S.mode==='fly')g.visible=true}).catch(e=>notify(e.message));
+ S.pitch=Math.atan2((r.z??height(r.x,r.y))+h*.36-S.alt,dist);S.zoom=1;changed();
+ if(loadNow)loadFlight(r);
 }
 async function open(input){
  const r=visits.resolve(input);if(!r||(!r.key&&r.placeId===undefined&&r.stationId===undefined))return;
@@ -356,7 +364,10 @@ function focusPoint(p){if(!inspect)return;if(orbit.walk)walk();
  else{orbit.center.set(p.center[0],p.center[2],-p.center[1]);orbit.range=Math.max(3,p.radius*2.55/Math.min(1,cam.aspect))}changed()}
 view.addEventListener('dblclick',e=>{if(S.mode==='fly'||!visits.model||orbit.walk)return;const r=view.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);ray.far=12000;const hit=ray.intersectObject(visits.model,true)[0];if(hit){orbit.center.copy(hit.point);orbit.range=Math.max(2,orbit.range*.36);notify('已对焦所点位置');changed()}});
 window.NJengine={metroLayer,state:S,focusPoint,orbit,sites,open,back,walk,toggle,flyTo,height,district,renderer,cam,siteNodes,tileMap,extraNodes,visits,flightLand,getCenter,get current(){return inspect},get modelReady(){return visits.ready}};
-flyTo(sites.find(o=>o.key==='zifeng'));S.ready=true;window.dispatchEvent(new Event('atlas-engine-ready'));requestAnimationFrame(render);
+const homeSite=sites.find(o=>o.key==='zifeng');
+flyTo(homeSite,false);S.ready=true;window.dispatchEvent(new Event('atlas-engine-ready'));
+if(S.mode==='fly'&&S.selected===homeSite.key)loadFlight(homeSite);
+requestAnimationFrame(render);
 })()
 
 

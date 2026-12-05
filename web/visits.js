@@ -63,13 +63,7 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
    ray.set(v.set(x,3000,z),down);ray.far=6500;return ray.intersectObjects(terrain,false)[0]?.point.y??0;
   }:()=>0;
  }
- async function load(rec){
-  clear();const id=token;current=rec;const m=poiMeta(rec);
-  baseZ=rec.z??m?.groundZ??height(rec.x,rec.y);angle=(rec.heading||0)*Math.PI/180;trafficSite={x:rec.x,y:rec.y,z:baseZ,heading:rec.heading||0};
-  box=fitBounds(rec,m);rad=m?.radiusXY||Math.max(150,Math.hypot(box.maxX-box.minX,box.maxZ-box.minZ)/2);
-  if(m){focus=m.focus;frame(focus.center,focus.radius,.45);if(m.code==='music')orbit.angle=2.83}
-  else{const a=rec.min,b=rec.max;focus={center:[(a[0]+b[0])/2,(a[2]+b[2])/2,-(a[1]+b[1])/2],radius:Math.hypot(...b.map((x,i)=>x-a[i]))/2};frame(focus.center,focus.radius)}
-  lights();
+ async function mountSubject(rec,m,id){
   const models=rec.key?Promise.all([getSite(rec.key),window.NJSiteContext?.load(T,rec).catch(e=>{notify(e.message);return null})]):null;
   const data=models?await models:rec.stationId!==undefined?await metro.load(T,rec):await NJPoi3D.load(T,rec.placeId);
   if(id!==token){dispose(models?data[1]:data);return false}
@@ -82,12 +76,26 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   targetSpawn=ground.userData.spawn||m?.spawn||null;
   includeSolids(model);includeSolids(context);
   if(!rec.key){model.traverse(o=>{if(o.userData.kind==='base')o.visible=false})}
+  return true;
+ }
+ async function load(rec){
+  clear();const id=token;current=rec;const m=poiMeta(rec);
+  baseZ=rec.z??m?.groundZ??height(rec.x,rec.y);angle=(rec.heading||0)*Math.PI/180;trafficSite={x:rec.x,y:rec.y,z:baseZ,heading:rec.heading||0};
+  box=fitBounds(rec,m);rad=m?.radiusXY||Math.max(150,Math.hypot(box.maxX-box.minX,box.maxZ-box.minZ)/2);
+  if(m){focus=m.focus;frame(focus.center,focus.radius,.45);if(m.code==='music')orbit.angle=2.83}
+  else{const a=rec.min,b=rec.max;focus={center:[(a[0]+b[0])/2,(a[2]+b[2])/2,-(a[1]+b[1])/2],radius:Math.hypot(...b.map((x,i)=>x-a[i]))/2};frame(focus.center,focus.radius)}
+  lights();
+  const region=rec.stationId===undefined?NJLandscape.choose(rec):null;
+  const [mounted,terrain]=await Promise.all([mountSubject(rec,m,id),NJLandscape.get(region)]);
+  if(!mounted||id!==token)return false;
+  const ground=context||model;
   if(rec.stationId!==undefined){trafficSite.routePacket=ground.userData.routePacket;ready=true;lights();return true}
-  const regional=await NJLandscape.create({r:rec,localBounds:box,localGround:groundAt,height,atlasTex,getSite,sourceModel:ground,siteZ:baseZ,tileMap,extraNodes,addCollider:g=>{if(token===id){surface.hydro(g);includeSolids(g)}}});
+  const regional=await NJLandscape.create({r:rec,reg:region,d:terrain,localBounds:box,localGround:groundAt,height,atlasTex,getSite,sourceModel:ground,siteZ:baseZ,tileMap,extraNodes,addCollider:g=>{if(token===id){surface.hydro(g);includeSolids(g)}}});
+  regional.userData.ready.catch(e=>{if(id===token&&ready)notify(e.message)});
   if(id!==token){dispose(regional);return false}landscape=regional;gallery.add(landscape);landscape.updateWorldMatrix(true,true);
   box=regional.userData.bounds;groundAt=regional.userData.ground;
   if(regional.userData.scenic){const view=regional.userData.overview(!!rec.regionViewKey);frame(view.center,view.radius,view.tilt);orbit.angle=view.angle}
-  await regional.userData.ready;if(id!==token)return false;ready=true;lights();return true;
+  await (regional.userData.walkable||regional.userData.ready);if(id!==token)return false;ready=true;lights();return true;
  }
  function worldXY(p){
   const c=Math.cos(angle),s=Math.sin(angle);return [current.x+c*p.x+s*p.z,current.y+s*p.x-c*p.z];

@@ -58,8 +58,8 @@ window.NJLandscape=(()=>{
   return {axis,first:lead,last:lead+inner};
  }
  function indexOf(a,x){let l=0,r=a.length-1;while(r-l>1){const m=l+r>>1;if(a[m]<=x)l=m;else r=m}return l}
- async function create({r,localBounds,localGround,height,atlasTex,getSite,addCollider,siteZ,sourceModel,tileMap,extraNodes}){
-  const reg=choose(r),d=await get(reg);
+ async function create({r,reg=choose(r),d,localBounds,localGround,height,atlasTex,getSite,addCollider,siteZ,sourceModel,tileMap,extraNodes}){
+  if(d===undefined)d=await get(reg);
   const group=new T.Group(),root=new T.Group();group.name=reg?.name||'连续地理环境';group.add(root);
   const a=(r.heading||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),B=localBounds;
   const east=(lx,lz)=>r.x+c*lx+s*lz,north=(lx,lz)=>r.y+s*lx-c*lz;
@@ -194,7 +194,14 @@ window.NJLandscape=(()=>{
   }
   const waterKeys=catalogue.filter(q=>['qinhuai','xuanwu'].includes(q.key)&&(r.regionViewKey==='walls'||Math.hypot(q.cx-r.x,q.cy-r.y)<R+1300)).map(q=>q.key);
   if(d?.key==='yangtze_south')waterKeys.push('dashengguan-road');
-  if(window.NJWaterHeritage)for(const key of waterKeys)tasks.push(waterLayer(key).then(node=>{if(!alive){node.userData.dispose();return}origin.add(node);ownership.push(node);node.updateWorldMatrix(true,true);addCollider(node)}));
+  const landmarks=Promise.all(tasks),mountain=reg?.kind==='mountain';
+  const waters=window.NJWaterHeritage?waterKeys.map(async key=>{
+   if(mountain)await landmarks;
+   if(!alive)return;
+   const node=await waterLayer(key);
+   if(!alive){node.userData.dispose();return}
+   origin.add(node);ownership.push(node);node.updateWorldMatrix(true,true);addCollider(node);
+  }):[];
   const scenic=!!r.regionViewKey||!!d&&((r.key&&d.sites.includes(r.key))||['hill','water','quarry','basalt'].includes(window.NJPoi3D?.meta[r.placeId]?.code)||/江大桥|大胜关|玄武湖|城墙|秦淮河/.test(r.name));
   const center=d?local(d.cx,d.cy):[0,0];
   const isWater=d?.kind==='river'||d?.kind==='lake'||d?.kind==='heritage';
@@ -208,8 +215,8 @@ window.NJLandscape=(()=>{
    return {center:[x,(ground(x,z)||0)+radius*(isWater?.024:.054),z],radius,angle:isWater?(self==='yangtze_bridge'?.83:.68):d?.key==='niushou'?-1.31:.13,tilt:wide?.42:isWater?.34:d?.key==='niushou'?.167:.075};
   }
   const bounds={minX:-R+3,maxX:R-3,minZ:-R+3,maxZ:R-3};
-  const ready=Promise.all(tasks);
-  group.userData={name:reg?.name||'周边山水',regionKey:reg?.key,innerBounds:{...B},syncCity,bounds,ready,ground,overview,scenic,origin,peers,
+  const ready=Promise.all([landmarks,...waters]).finally(()=>{group.userData.loadingDetails=false});
+  group.userData={name:reg?.name||'周边山水',regionKey:reg?.key,innerBounds:{...B},syncCity,bounds,ready,walkable:mountain?landmarks:ready,loadingDetails:true,ground,overview,scenic,origin,peers,
     isWater:(lx,lz)=>{if(!d?.wet||inside(lx,lz))return false;const x=east(lx,lz),y=north(lx,lz),i=Math.round((x-d.cx+d.radius)/d.step),j=Math.round((y-d.cy+d.radius)/d.step);if(i<0||i>=d.n||j<0||j>=d.n)return false;const k=j*d.n+i;return !!(d.wet[k>>3]&(1<<(k%8)))},
     waterHeight:(x,y)=>{const p=local(x,y);return ground(p[0],p[1])+siteZ+.09},
     dispose(){alive=false;group.removeFromParent();for(const g of held)g.dispose();for(const m of materials)m.dispose();for(const o of ownership){if(o.isInstancedMesh)o.dispose();else o.userData.dispose?.()}root.clear();}};
