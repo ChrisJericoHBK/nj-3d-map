@@ -238,7 +238,7 @@ async function open(input){
  const reused=siteJob&&!siteJob.controller.signal.aborted?'web/sites/'+r.key+'.js':
   window.NJMetro?.hasFlightPacket?.(r.stationId)?'web/metro/stations/'+r.stationId+'.js':null;
  const reusedWater=flightLand.pendingWater;
- NJAtlasPlaces.prioritize(r,[reused,reusedWater&&'web/waterheritage/'+reusedWater+'.js']);
+ NJAtlasPlaces.prioritize(r,[reused,reusedWater&&NJAtlasPlaces.waterPath?.(reusedWater)]);
  const id=++gen;if(S.mode==='fly')saved={...S};
  inspect=r;S.selected=r.key||r.name;S.playing=false;orbit.walk=false;keys.clear();S.mode=r.key?'model':'place';S.loadError='';
  opening=visits.load(r).then(ok=>{if(ok&&id===gen)changed()}).catch(e=>{

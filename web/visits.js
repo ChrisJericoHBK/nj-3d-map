@@ -18,6 +18,7 @@ window.NJAtlasPlaces={
   if(r.placeId!==undefined&&r.name==='玄武湖公园')return ['xuanwu'];
   return [];
  },
+ waterPath(key){return 'web/waterheritage/packed/'+key+'.js'},
  async readPacket(url,prefix,signal,priority='low'){
   const response=await fetch(url,{signal,priority});if(!response.ok)throw Error('无法读取 '+url);
   const source=(await response.text()).trim();
@@ -32,7 +33,7 @@ window.NJAtlasPlaces={
    if(r.key){paths.add('web/sites/'+r.key+'.js');paths.add('web/site-context/'+r.key+'.js')}
    else if(r.placeId!==undefined)paths.add('web/poi3d/tiles/'+r.placeId+'.js');
    const region=this.regionFor(r);if(region)paths.add('web/mountains/'+region.key+'.js');
-   for(const key of this.waterFor(r))paths.add('web/waterheritage/'+key+'.js');
+   for(const key of this.waterFor(r))paths.add(this.waterPath(key));
   }
   for(const path of inFlightPaths)paths.delete(path);
   for(const link of document.head.querySelectorAll('link[data-visit-preload]')){

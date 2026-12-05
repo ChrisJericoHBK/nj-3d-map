@@ -1,7 +1,7 @@
 /* Surveyed waters, islands, paths and extant walls. All input units are metres. */
 (() => {
   'use strict';
-  const dir = new URL('waterheritage/', document.currentScript.src);
+  const dir = new URL(/^https?:$/.test(location.protocol)?'waterheritage/packed/':'waterheritage/', document.currentScript.src);
   const records = new Map(), requests = new Map();
   const regions = new Set(['qinhuai', 'xuanwu','dashengguan-road']);
   function kind(name) {
@@ -22,10 +22,30 @@
     const d = new DataView(buffer), nv = d.getUint32(0, true), nf = d.getUint32(4, true), iw = d.getUint8(8);
     const min = [12, 16, 20].map(k => d.getFloat32(k, true));
     const unit = [24, 28, 32].map(k => d.getFloat32(k, true));
-    const q = new Uint16Array(buffer, 36, 3 * nv), rgb = new Uint8Array(buffer, 36 + 6 * nv, 3 * nv);
-    const tail = buffer.slice(36 + 9 * nv);
-    const ix = iw === 2 ? new Uint16Array(tail) : new Uint32Array(tail);
-    if (!min.every(Number.isFinite) || !unit.every(Number.isFinite) || ix.length !== nf * 3) throw Error('水域专题几何校验失败');
+    if (!min.every(Number.isFinite) || !unit.every(Number.isFinite) || ![2,4].includes(iw) ||
+        buffer.byteLength !== 36 + 9*nv + 3*nf*iw) throw Error('水域专题几何校验失败');
+    const source = new Uint8Array(buffer);
+    function values(offset, count, components, Type) {
+      const width = Type.BYTES_PER_ELEMENT, length = count*components;
+      if (!packet.encoding) {
+        return offset%width ? new Type(buffer.slice(offset,offset+length*width)) : new Type(buffer,offset,length);
+      }
+      if (packet.encoding !== 'delta-planes-v1') throw Error('未知水域模型编码');
+      const result = new Type(length);
+      for (let component=0;component<components;component++) {
+        const first = offset + component*width*count;
+        let previous = 0;
+        for (let i=0;i<count;i++) {
+          let delta = 0;
+          for (let byte=0;byte<width;byte++) delta |= source[first+byte*count+i] << (8*byte);
+          previous = (previous + delta) | 0;
+          result[i*components+component] = previous;
+        }
+      }
+      return result;
+    }
+    const q = values(36,nv,3,Uint16Array), rgb = values(36+6*nv,nv,3,Uint8Array);
+    const ix = values(36+9*nv,3*nf,1,iw===2?Uint16Array:Uint32Array);
     return {min, unit, q, rgb, ix, packet};
   }
   function prioritize(key){
