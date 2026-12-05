@@ -3,6 +3,7 @@
 (()=>{
  'use strict';
  const app=window.NJPoi3D,root=new URL('tiles/',document.currentScript.src);
+ const previewsURL=new URL(app.flightPreviewFile||'flight-previews.js',document.currentScript.src);
  const jobs=new Map(),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  function kind(label){
   if(label==='卫星纹理地形'||label==='站口地形补片')return 'ground';
@@ -74,6 +75,20 @@
   }else if(priority==='high')job.el.fetchPriority='high';
   // A background landmark can extract its core meshes while the visitor opens the same complete scene.
   return job.promise.then(packet=>unpack(T,i,packet));
+ };
+ app.setFlightPreviews=rows=>{app.lowData=rows};
+ app.loadFlightPreviews=async signal=>{
+  if(app.lowData.length)return;
+  if(/^https?:$/.test(location.protocol)){
+   const rows=await NJAtlasPlaces.readPacket(previewsURL,'window.NJPoi3D.setFlightPreviews(',signal);
+   if(!signal?.aborted)app.setFlightPreviews(rows);
+  }else{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src=previewsURL.href;
+    script.onload=()=>{script.remove();resolve()};script.onerror=()=>{script.remove();reject(Error('无法读取飞行预览模型'))};
+    document.head.append(script);
+   });
+  }
  };
  app.low=(T,i)=>{
   const node=new T.Group(),encoded=app.lowData[i];if(!encoded)return node;

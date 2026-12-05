@@ -10,10 +10,15 @@ window.NJLandscape=(()=>{
  const T=THREE,heritage=new Map(),features=new Map();
  // Share background bandwidth across visits. A new subject never waits for one of these slots.
  const backgroundSlots=Array.from({length:window.NJLayout.mobile?2:3},()=>Promise.resolve());
- async function waterPart(key,priority='low'){
-  if(!heritage.has(key))heritage.set(key,NJWaterHeritage.loadPart(T,key,priority).catch(e=>{heritage.delete(key);throw e}));
-  else if(priority==='high')NJWaterHeritage.prioritize(key);
-  const template=await heritage.get(key);const clone=template.clone(true);clone.userData.dispose=()=>clone.removeFromParent();return clone;
+ async function waterPart(key,priority='low',signal){
+  let job=heritage.get(key);
+  if(!job){
+   job=NJWaterHeritage.loadPart(T,key,priority,signal);heritage.set(key,job);
+   const forget=()=>{if(heritage.get(key)===job)heritage.delete(key)};
+   signal?.addEventListener('abort',forget,{once:true});
+   job.then(()=>{},forget).then(()=>signal?.removeEventListener('abort',forget));
+  }else if(priority==='high')NJWaterHeritage.prioritize(key);
+  const template=await job,clone=template.clone(true);clone.userData.dispose=()=>clone.removeFromParent();return clone;
  }
  async function waterLayer(key){
   const [main,...details]=await Promise.all(NJWaterHeritage.parts(key).map(part=>waterPart(part)));
@@ -181,7 +186,7 @@ window.NJLandscape=(()=>{
    for(const [k,v] of mirrored)if(!needed.has(k)){v.ob.removeFromParent();mirrored.delete(k)}
   }
   syncCity(0);
-  let alive=true;
+  let alive=true;const backgroundWater=new AbortController();
   const self=r.key||window.NJPoi3D?.meta[r.placeId]?.landmarkKey;
   const distance=other=>Math.hypot(other.x-r.x,other.y-r.y);
   const peers=NJsites.filter(other=>other.key!==self&&distance(other)<Math.min(R*.96,r.regionViewKey==='walls'?11100:6400)).sort((a,b)=>distance(a)-distance(b));
@@ -197,7 +202,7 @@ window.NJLandscape=(()=>{
    origin.add(ob);ob.updateWorldMatrix(true,true);addCollider(ob);
   }
   async function addWater(key,priority){
-   const node=await waterPart(key,priority);
+   const node=await waterPart(key,priority,priority==='low'?backgroundWater.signal:undefined);
    if(!alive){node.userData.dispose();return}
    origin.add(node);ownership.push(node);node.updateWorldMatrix(true,true);addCollider(node);
   }
@@ -248,7 +253,7 @@ window.NJLandscape=(()=>{
   group.userData={name:reg?.name||'周边山水',regionKey:reg?.key,innerBounds:{...B},syncCity,bounds,ready,walkable,loadingDetails:true,ground,overview,scenic,origin,peers:installedPeers,
     isWater:(lx,lz)=>{if(!d?.wet||inside(lx,lz))return false;const x=east(lx,lz),y=north(lx,lz),i=Math.round((x-d.cx+d.radius)/d.step),j=Math.round((y-d.cy+d.radius)/d.step);if(i<0||i>=d.n||j<0||j>=d.n)return false;const k=j*d.n+i;return !!(d.wet[k>>3]&(1<<(k%8)))},
     waterHeight:(x,y)=>{const p=local(x,y);return ground(p[0],p[1])+siteZ+.09},
-    dispose(){alive=false;group.removeFromParent();for(const g of held)g.dispose();for(const m of materials)m.dispose();for(const o of ownership){if(o.isInstancedMesh)o.dispose();else o.userData.dispose?.()}root.clear();}};
+    dispose(){alive=false;backgroundWater.abort();group.removeFromParent();for(const g of held)g.dispose();for(const m of materials)m.dispose();for(const o of ownership){if(o.isInstancedMesh)o.dispose();else o.userData.dispose?.()}root.clear();}};
   return group;
  }
  return {create,choose,get,heightAt,waterPart,waterLayer};
@@ -295,9 +300,14 @@ window.createNanjingFlightLandscape=function(T,{world,baseline,atlasTex}){
    }
   }
   if(next&&!pendingPart){
-   pendingPart=next;
-   NJLandscape.waterPart(next).then(g=>{world.add(g);groups.set(next,g)}).catch(console.error).finally(()=>{pendingPart=null});
+   const job={key:next,controller:new AbortController()};pendingPart=job;
+   NJLandscape.waterPart(next,'low',job.controller.signal).then(g=>{
+    if(job.controller.signal.aborted){g.userData.dispose();return}world.add(g);groups.set(next,g);
+   }).catch(e=>{if(!job.controller.signal.aborted)console.error(e)}).finally(()=>{if(pendingPart===job)pendingPart=null});
   }
  }
- return {mask,update,height:(x,y)=>NJLandscape.heightAt(current,x,y,baseline),get current(){return current}};
+ function pause(keep){
+  if(pendingPart&&!(keep&&NJAtlasPlaces.waterFor(keep).includes(pendingPart.key))){pendingPart.controller.abort();pendingPart=null}
+ }
+ return {mask,update,pause,height:(x,y)=>NJLandscape.heightAt(current,x,y,baseline),get current(){return current},get pendingWater(){return pendingPart?.key}};
 };

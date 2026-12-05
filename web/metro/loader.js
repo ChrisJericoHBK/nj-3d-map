@@ -26,16 +26,25 @@
     });
     tex.needsUpdate=true;
   }
-  function load(T,s){
-    let work=waiting.get(s.stationId);
+  function load(T,s,priority='high',wanted){
+    const id=s.stationId,url=new URL(id+'.js',root).href;
+    let work=waiting.get(id);
     if(!work){
-      const el=document.createElement('script');let resolve,reject;
-      const promise=new Promise((a,b)=>{resolve=a;reject=b}).finally(()=>{el.remove();waiting.delete(s.stationId)});
-      work={promise,resolve,reject};waiting.set(s.stationId,work);
-      el.fetchPriority='high';el.src=new URL(s.stationId+'.js',root).href;el.onerror=()=>reject(new Error('站区模型没有载入：'+s.name));document.head.append(el);
-    }
+      if(priority==='low'&&NJAtlasPlaces.readPacket&&/^https?:$/.test(location.protocol)){
+        const controller=new AbortController();
+        work={controller,promise:NJAtlasPlaces.readPacket(url,'window.NJMetro.accept('+id+',',controller.signal)};
+      }else{
+        const el=document.createElement('script');let resolve,reject;
+        const promise=new Promise((a,b)=>{resolve=a;reject=b});
+        work={el,promise,resolve};el.fetchPriority=priority;el.src=url;
+        el.onerror=()=>reject(new Error('站区模型没有载入：'+s.name));document.head.append(el);
+      }
+      waiting.set(id,work);
+      work.promise=work.promise.finally(()=>{work.el?.remove();if(waiting.get(id)===work)waiting.delete(id)});
+    }else if(work.el&&priority==='high')work.el.fetchPriority='high';
     // Decode per consumer so a stale load cannot dispose geometry used by the next visit.
     return work.promise.then(async packet=>{
+      if(wanted&&!wanted())return null;
       const group=await NJPoi3D.decode(T,s.stationId,packet,s);group.userData.stationId=s.stationId;placards(T,group,s);
       const base=group.userData.ground,steps=gates(s).filter(e=>e.stairs).map(e=>({...e,h:base(e.dx,-e.dy),c:Math.cos(e.approach),sn:Math.sin(e.approach)}));
       group.userData.ground=(x,z)=>{for(const e of steps){const dx=x-e.dx,dy=-z-e.dy,u=e.c*dx+e.sn*dy,v=-e.sn*dx+e.c*dy;
@@ -44,6 +53,9 @@
       group.userData.bounds={minX:-s.radiusXY,maxX:s.radiusXY,minZ:-s.radiusXY,maxZ:s.radiusXY};
       return group;
     });
+  }
+  function stopFlight(keepId){
+    for(const [id,work] of waiting)if(work.controller&&id!==keepId){work.controller.abort();waiting.delete(id)}
   }
   function addFlight(T,world,height){
     const group=new T.Group();group.name='南京地铁 · 地表线路叠图';
@@ -66,7 +78,7 @@
     }
     world.add(group);return group;
   }
-  window.NJMetro={...data,linesByCode:lines,gates,gateTitle,gateNote,load,addFlight,
-    accept(id,packet){waiting.get(id)?.resolve(packet)}};
+  window.NJMetro={...data,linesByCode:lines,gates,gateTitle,gateNote,load,addFlight,stopFlight,
+    hasFlightPacket:id=>!!waiting.get(id)?.controller,accept(id,packet){waiting.get(id)?.resolve?.(packet)}};
   window.dispatchEvent(new Event('atlas-stations-ready'));
 })();

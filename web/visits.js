@@ -18,7 +18,13 @@ window.NJAtlasPlaces={
   if(r.placeId!==undefined&&r.name==='玄武湖公园')return ['xuanwu'];
   return [];
  },
- prioritize(r){
+ async readPacket(url,prefix,signal,priority='low'){
+  const response=await fetch(url,{signal,priority});if(!response.ok)throw Error('无法读取 '+url);
+  const source=(await response.text()).trim();
+  if(!source.startsWith(prefix)||!source.endsWith(');'))throw Error('地图数据格式异常 '+url);
+  return JSON.parse(source.slice(prefix.length,-2));
+ },
+ prioritize(r,inFlightPaths=[]){
   if(!/^https?:$/.test(location.protocol))return;
   const paths=new Set();
   if(r?.stationId!==undefined)paths.add('web/metro/stations/'+r.stationId+'.js');
@@ -28,6 +34,7 @@ window.NJAtlasPlaces={
    const region=this.regionFor(r);if(region)paths.add('web/mountains/'+region.key+'.js');
    for(const key of this.waterFor(r))paths.add('web/waterheritage/'+key+'.js');
   }
+  for(const path of inFlightPaths)paths.delete(path);
   for(const link of document.head.querySelectorAll('link[data-visit-preload]')){
    if(!paths.delete(link.getAttribute('href')))link.remove();
   }
@@ -41,7 +48,7 @@ window.NJAtlasPlaces={
   return focus?[r.x+focus[0],r.y-focus[2]]:[r.x,r.y];
  }
 };
-window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer,sun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify,changed}){
+window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer,sun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify,changed,flightSignal}){
  const {catalogue,positionFor}=window.NJAtlasPlaces;
  const surface=createNanjingSurfaceDetail(T);
  const metro=window.NJMetro;
@@ -185,11 +192,21 @@ window.createNanjingVisits=function(T,{world,gallery,camera,orbit,plane,renderer
   const m=poiMeta(r);const ground=r.z??m?.groundZ??height(r.x,r.y);
   const [x,y]=positionFor(r);return v.set(x,ground+(r.key?Math.min(130,r.max[2]*.88+5):Math.min(32,Math.max(4,m?.focus?.center[1]||4))),-y);
  }
+ let previewRequest=null,retryPreviews=0;
  function updateCameos(list){
   const dest=list.filter(([r,d])=>r.placeId!==undefined&&!poiMeta(r)?.landmarkKey&&d<2000).slice(0,18);
   const keep=new Set(dest.map(([r])=>r.placeId));
   for(const [id,node] of cameos)if(!keep.has(id)){dispose(node);cameos.delete(id)}
   if(!window.NJPoi3D?.low)return;
+  if(!NJPoi3D.lowData.length){
+   if(dest.length&&!previewRequest&&performance.now()>=retryPreviews){
+    const signal=flightSignal?.();
+    previewRequest=NJPoi3D.loadFlightPreviews(signal).catch(e=>{
+     if(!signal?.aborted){retryPreviews=performance.now()+10000;notify(e.message)}
+    }).finally(()=>{previewRequest=null});
+   }
+   return;
+  }
   for(const [r] of dest){if(cameos.has(r.placeId))continue;const n=NJPoi3D.low(T,r.placeId);if(!n)continue;n.position.set(r.x,poiMeta(r).groundZ,-r.y);n.userData.placeId=r.placeId;world.add(n);cameos.set(r.placeId,n)}
  }
  function pinsAt(list,localScene=false){

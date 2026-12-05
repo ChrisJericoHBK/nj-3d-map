@@ -43,8 +43,8 @@
       const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({color:0x98a78b}));mesh.position.set(t.i*size,0,-t.j*size);return mesh;
     }
     function dispose(g){g.removeFromParent();const mats=new Set(),geos=new Set();g.traverse(n=>{if(n.geometry)geos.add(n.geometry);if(n.material)mats.add(n.material)});for(const m of mats){m.map?.dispose();m.dispose()}for(const geo of geos)geo.dispose()}
-    let last=-Infinity;
-    return (x,y,alt,time)=>{
+    let last=-Infinity,pendingStation=null;
+    function update(x,y,alt,time){
       if(time-last<.75&&time>=last)return;last=time;
       for(const [key,t] of tiles){const d=Math.hypot((t.i+.5)*size-x,(t.j+.5)*size-y);
         if(d<6800){
@@ -61,17 +61,24 @@
       wanted.clear();
       for(const s of NJMetro.stations){if(Math.hypot(s.x-x,s.y-y)<850&&alt-s.z<520)wanted.add(s.stationId)}
       for(const [id,m] of sites){if(!wanted.has(id)&&m){dispose(m);sites.delete(id)}}
-      for(const id of wanted){
-        if(sites.has(id))continue;sites.set(id,null);const s=NJMetro.stations[id];
-        NJMetro.load(T,s).then(g=>{
+      if(pendingStation!==null)return;
+      const nearest=[...wanted].filter(id=>!sites.has(id)).sort((a,b)=>{
+        const sa=NJMetro.stations[a],sb=NJMetro.stations[b];return Math.hypot(sa.x-x,sa.y-y)-Math.hypot(sb.x-x,sb.y-y);
+      })[0];
+      if(nearest!==undefined){
+        const id=nearest,s=NJMetro.stations[id];pendingStation=id;
+        NJMetro.load(T,s,'low',()=>wanted.has(id)).then(g=>{
+          if(!g)return;
           if(!wanted.has(id)){dispose(g);sites.delete(id);return}
           const outside=s.area==='马鞍山市'||s.area==='句容市';
           for(const child of g.children){child.visible=outside?child.userData.kind!=='base':
             /号口|站口|高架站厅/.test(child.name)||child.userData.gateIndex!==undefined}
           g.position.set(s.x,s.z+(outside?.16:0),-s.y);g.name=s.name+'站区';world.add(g);sites.set(id,g);
-        }).catch(()=>sites.delete(id));
+        }).catch(()=>sites.delete(id)).finally(()=>{pendingStation=null});
       }
-    };
+    }
+    update.pause=keepId=>{wanted.clear();last=-Infinity;NJMetro.stopFlight?.(keepId)};
+    return update;
   }
   window.NJMetroFringe={height,attach};
 })();

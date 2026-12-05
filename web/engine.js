@@ -114,19 +114,21 @@ async function installVector(key,payload,signal){
 window.NJtile=d=>dispatch('t'+d.id,()=>installTerrain(d));
 window.NJvector=(key,payload)=>dispatch('v'+key,()=>installVector(key,payload));
 let cityController=new AbortController();
-function stopCityRequests(){cityController.abort();cityController=new AbortController()}
+const flightSites=new Map();
+function stopBackgroundRequests(keep){
+ cityController.abort();cityController=new AbortController();metroStream?.pause?.(keep?.stationId);flightLand.pause?.(keep);
+ for(const [key,job] of flightSites)if(key!==keep?.key)job.controller.abort();
+}
 function loadCityTile(key,kind){
  const id=kind+key,url='web/tiles/'+key+'_'+kind+'.js';
- if(!/^https?:$/.test(location.protocol))return transport(id,url);
+ if(!NJAtlasPlaces.readPacket||!/^https?:$/.test(location.protocol))return transport(id,url);
  if(pending.has(id))return pending.get(id);
  const signal=cityController.signal;
  // The same generated packets are classic scripts on file:// and cancellable data over HTTP.
  async function read(){
-  const response=await fetch(url,{signal,priority:'low'});if(!response.ok)throw Error('无法读取 '+url);
-  const source=(await response.text()).trim(),prefix=kind==='t'?'NJtile(':'NJvector('+JSON.stringify(key)+',';
+  const prefix=kind==='t'?'NJtile(':'NJvector('+JSON.stringify(key)+',';
+  const payload=await NJAtlasPlaces.readPacket(url,prefix,signal);
   if(signal.aborted)return;
-  if(!source.startsWith(prefix)||!source.endsWith(');'))throw Error('无效的街区数据 '+key);
-  const payload=JSON.parse(source.slice(prefix.length,-2));
   if(kind==='v')return installVector(key,payload,signal);
   if(payload.id!==key)throw Error('地形编号不匹配 '+key);
   return installTerrain(payload,signal);
@@ -134,13 +136,26 @@ function loadCityTile(key,kind){
  const promise=read().catch(error=>{if(!signal.aborted)throw error}).finally(()=>pending.delete(id));
  pending.set(id,promise);return promise;
 }
-window.NJsite=(id,s)=>dispatch('s'+id,async()=>{
+async function installSite(id,s,signal){
  const k=id.replace(/_lod$/,''),r=sites.find(o=>o.key===k);const mesh=await meshPacket(s,r.colors,architecture);mesh.userData.site=k;
+ if(signal?.aborted||siteNodes.has(id)){mesh.geometry.dispose();return siteNodes.get(id)}
  const geo=mesh.geometry;geo.computeBoundingBox();
  const node=new T.Group();node.position.set(r.x,r.z,-r.y);node.rotation.y=r.heading*Math.PI/180;
  node.add(mesh);siteRoot.add(node);node.visible=false;siteNodes.set(id,node);return node;
-});
-const getSite=(key,priority='low')=>siteNodes.has(key)?Promise.resolve(siteNodes.get(key)):transport('s'+key,'web/sites/'+key+'.js',priority);
+}
+window.NJsite=(id,s)=>dispatch('s'+id,()=>installSite(id,s));
+function getSite(key,priority='low',flight=false){
+ if(siteNodes.has(key))return Promise.resolve(siteNodes.get(key));
+ const running=flightSites.get(key);if(running&&!running.controller.signal.aborted)return running.promise;
+ const url='web/sites/'+key+'.js';
+ if(!flight||!NJAtlasPlaces.readPacket||!/^https?:$/.test(location.protocol)||pending.has('s'+key))return transport('s'+key,url,priority);
+ const controller=new AbortController(),signal=controller.signal;
+ const promise=NJAtlasPlaces.readPacket(url,'NJsite('+JSON.stringify(key)+',',signal,priority)
+  .then(payload=>signal.aborted?undefined:installSite(key,payload,signal))
+  .catch(error=>{if(!signal.aborted)throw error})
+  .finally(()=>{if(flightSites.get(key)?.controller===controller)flightSites.delete(key)});
+ flightSites.set(key,{promise,controller});return promise;
+}
 function height(x,y){
  const exterior=window.NJMetroFringe?.height(x,y);if(exterior!=null)return exterior;
  const ix=Math.floor(x/meta.tile),iy=Math.floor(y/meta.tile),r=tileMap.get(ix+'_'+iy);
@@ -162,7 +177,7 @@ const S={mode:'fly',x:0,y:0,alt:300,yaw:0,pitch:-.1,playing:false,cruise:66,sele
 const keys=new Set(),orbit={angle:.68,tilt:.40,range:200,center:new T.Vector3(),free:new T.Vector3(),yaw:0,pitch:0,walk:false};
 let inspect=null,saved=null,opening=null,gen=0,prev=performance.now(),ticks=0,lastStream=-2,lastHud=0,sceneTime=0,drag,dragged=false;
 const notify=msg=>window.dispatchEvent(new CustomEvent('atlas-notice',{detail:msg}));const changed=()=>window.dispatchEvent(new Event('atlas-change'));
-const visits=createNanjingVisits(T,{world,gallery,camera:cam,orbit,plane,renderer,sun:gallerySun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify,changed});
+const visits=createNanjingVisits(T,{world,gallery,camera:cam,orbit,plane,renderer,sun:gallerySun,atlasTex,tileMap,extraNodes,siteNodes,getSite,height,notify,changed,flightSignal:()=>cityController.signal});
 function getCenter(){return inspect?visits.worldXY(orbit.walk?orbit.free:orbit.center):[S.x,S.y]}
 const streamBudget=touchDevice?3:5;
 function queue(job){if(active.length<streamBudget){const p=job().catch(e=>{console.error(e);notify(e.message)}).finally(()=>active.splice(active.indexOf(p),1));active.push(p)}}
@@ -184,7 +199,7 @@ function stream(){
    const full=dist<range,desired=full?r.key:r.key+'_lod',other=siteNodes.get(full?r.key+'_lod':r.key);
    const node=siteNodes.get(desired);if(node)node.visible=dist<20000;
    if(other)other.visible=dist<20000&&!node;
-   if(dist<20000&&!node&&!pending.has('s'+desired))queue(()=>getSite(desired));
+   if(dist<20000&&!node&&!pending.has('s'+desired)&&!flightSites.has(desired))queue(()=>getSite(desired,'low',true));
   }
   canopy.refresh(xx,yy,S.alt);
  }
@@ -199,11 +214,11 @@ function stream(){
 }
 const metroLayer=window.NJMetro?.addFlight(T,world,height),metroStream=window.NJMetroFringe?.attach(T,world);
 function loadFlight(r){
- if(r.key)getSite(r.key,'high').then(g=>{if(S.mode==='fly')g.visible=true}).catch(e=>notify(e.message));
+ if(r.key)getSite(r.key,'high',true).then(g=>{if(g&&S.mode==='fly')g.visible=true}).catch(e=>notify(e.message));
  stream();
 }
 function flyTo(r,loadNow=true){
- opening=null;if(loadNow){stopCityRequests();NJAtlasPlaces.prioritize(null)}
+ opening=null;if(loadNow){stopBackgroundRequests(r);NJAtlasPlaces.prioritize(null)}
  const actual=visits.positionFor(visits.resolve(r));if(actual[0]!==r.x||actual[1]!==r.y)r={...r,x:actual[0],y:actual[1]};
  gen++;visits.clear()
  inspect=null;saved=null;S.mode='fly';S.selected=r.key||r.name;S.playing=false;orbit.walk=false;
@@ -218,7 +233,12 @@ function flyTo(r,loadNow=true){
 async function open(input){
  const r=visits.resolve(input);if(!r||(!r.key&&r.placeId===undefined&&r.stationId===undefined))return;
  if(r===inspect&&opening)return opening;
- stopCityRequests();NJAtlasPlaces.prioritize(r);
+ stopBackgroundRequests(r);
+ const siteJob=flightSites.get(r.key);
+ const reused=siteJob&&!siteJob.controller.signal.aborted?'web/sites/'+r.key+'.js':
+  window.NJMetro?.hasFlightPacket?.(r.stationId)?'web/metro/stations/'+r.stationId+'.js':null;
+ const reusedWater=flightLand.pendingWater;
+ NJAtlasPlaces.prioritize(r,[reused,reusedWater&&'web/waterheritage/'+reusedWater+'.js']);
  const id=++gen;if(S.mode==='fly')saved={...S};
  inspect=r;S.selected=r.key||r.name;S.playing=false;orbit.walk=false;keys.clear();S.mode=r.key?'model':'place';S.loadError='';
  opening=visits.load(r).then(ok=>{if(ok&&id===gen)changed()}).catch(e=>{
@@ -227,7 +247,7 @@ async function open(input){
  changed();return opening;
 }
 function back(){
- stopCityRequests();opening=null;NJAtlasPlaces.prioritize(null);
+ stopBackgroundRequests();opening=null;NJAtlasPlaces.prioritize(null);
  gen++;visits.clear()
  inspect=null;orbit.walk=false;keys.clear();
  if(saved){const s=saved;saved=null;Object.assign(S,s,{mode:'fly',playing:false})}else flyTo(sites[0]);

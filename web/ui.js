@@ -119,15 +119,22 @@ function showNearby(){
 }
 $('#nearbyToggle').onclick=showNearby;$('#nearbyClose').onclick=closeNearby;
 function highlight(){list.querySelectorAll('.row').forEach(b=>b.classList.toggle('sel',b.dataset.id===(E?.current?.regionViewKey?('region-'+E.current.regionViewKey):E?.current?.key||(E?.current?'p'+E.current.placeId:S?.selected))))}
+const previews=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting&&target.isConnected&&target.dataset.src&&list.clientHeight){
+  target.src=target.dataset.src;delete target.dataset.src;previews.unobserve(target);
+ }
+},{root:list,rootMargin:'24px 0px'}):null;
 function renderList(reset=true){
  if(reset){shown=40;list.scrollTop=0}const term=query.value.trim().toLowerCase();
  const wanted=filter==='山水联景'?regionEntries:filter==='全目录'?[...ordered.slice(0,5),...regionEntries.slice(0,6),wallsEntry,...ordered.slice(5),...allPlaces]:filter==='地标'?ordered:[...ordered,...allPlaces].filter(r=>((guide[r.key]?.tag||r.tag||'').includes(filter)));
  visible=wanted.filter(r=>[title(r),r.name,area(r),r.tag,guide[r.key]?.tag].filter(Boolean).join(' ').toLowerCase().includes(term));
- list.replaceChildren();
+ previews?.disconnect();list.replaceChildren();
  if(!visible.length){list.append(el('p','empty','没有匹配的地点，试试景点名或区名。'));return}
  for(const r of visible.slice(0,shown)){
   const b=el('button','row'+(r.key?'':' local'));b.dataset.id=r.regionViewKey?'region-'+r.regionViewKey:r.key||('p'+r.placeId);b.type='button';
-  {const thumb=el('span','thumb'),img=el('img');img.alt='';img.loading='lazy';img.fetchPriority='low';img.src=r.regionViewKey?'web/region-plates/'+r.regionViewKey+'.jpg':r.key?'web/plates/'+r.key+'.webp':'web/poi3d/previews/'+r.placeId+'.webp';thumb.append(img);b.append(thumb)}
+  {const thumb=el('span','thumb'),img=el('img');img.alt='';img.fetchPriority='low';
+   const src=r.regionViewKey?'web/region-plates/'+r.regionViewKey+'.jpg':r.key?'web/plates/'+r.key+'.webp':'web/poi3d/previews/'+r.placeId+'.webp';
+   if(previews){img.dataset.src=src;previews.observe(img)}else{img.loading='lazy';img.src=src}thumb.append(img);b.append(thumb)}
   const d=el('span','description');d.append(el('strong','',title(r)),el('small','',area(r)+'  /  '+(r.regionViewKey?'山水联景':guide[r.key]?.tag||r.tag||'景点')));b.append(d,el('em','','›'));
   b.setAttribute('aria-label','参观'+title(r));b.onclick=()=>atlasOpen(r);list.append(b);
  }if(visible.length>shown){const more=el('button','row local','继续显示 · '+(visible.length-shown)+' 处');more.onclick=()=>{shown+=80;renderList(false)};list.append(more)}highlight();

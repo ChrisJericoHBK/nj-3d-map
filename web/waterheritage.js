@@ -31,28 +31,34 @@
   function prioritize(key){
     const request=requests.get(key);if(request)request.el.fetchPriority='high';
   }
-  function getPacket(key, priority) {
+  function getPacket(key, priority, signal) {
     if (records.has(key)) {
       if(priority==='high')prioritize(key);
       return records.get(key);
     }
-    const pending = new Promise((resolve, reject) => {
+    const url=new URL(key+'.js',dir).href;
+    const cancellable=signal&&/^https?:$/.test(location.protocol)&&window.NJAtlasPlaces?.readPacket;
+    const pending = cancellable
+      ? NJAtlasPlaces.readPacket(url,'window.NJWaterHeritage.accept('+JSON.stringify(key)+',',signal,priority).then(decode)
+      : new Promise((resolve, reject) => {
       const el = document.createElement('script');
       requests.set(key, {resolve, reject,el});el.fetchPriority=priority;
       el.onload = () => el.remove();
       el.onerror = () => {el.remove(); requests.delete(key); reject(Error('无法打开水域专题'));};
-      el.src = new URL(key + '.js', dir).href;
+      el.src = url;
       document.head.append(el);
     });
     records.set(key, pending);
-    pending.catch(()=>{if(records.get(key)===pending)records.delete(key)});
+    const forget=()=>{if(records.get(key)===pending)records.delete(key)};
+    if(cancellable)signal.addEventListener('abort',forget,{once:true});
+    pending.then(()=>{},forget).then(()=>signal?.removeEventListener('abort',forget));
     return pending;
   }
   const lut = Array.from({length:256}, (_, i) => {
     const v=i/255; return Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4));
   });
-  async function single(T, key, priority='low') {
-    const {min, unit, q, rgb, ix, packet} = await getPacket(key, priority);
+  async function single(T, key, priority='low',signal) {
+    const {min, unit, q, rgb, ix, packet} = await getPacket(key, priority,signal);
     const g = new T.Group(), o = packet.origin;
     g.name = key === 'qinhuai' ? '秦淮河与南城墙' : key === 'dashengguan-road' ? '南京大胜关公路桥' : '玄武湖与北城墙';
     g.position.set(o[0], o[2], -o[1]);
