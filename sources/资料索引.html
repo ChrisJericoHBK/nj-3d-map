@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南京飞行图志 · 数据来源</title><style>body{max-width:850px;margin:48px auto;padding:0 22px 80px;background:#f2f1e7;color:#263c32;font:15px/1.8 'Microsoft Yahei',sans-serif}h1,h2,h3,summary{font-family:SimSun,serif}summary{cursor:pointer;font-size:22px;font-weight:bold}details{padding:18px 0;border-bottom:1px solid #bec7b7}a{color:#4b7053}table{border-collapse:collapse;font-size:13px}td{border:1px solid #c4cbbb;padding:3px 7px}p{overflow-wrap:anywhere}h1{font-size:35px}</style><a href="../index.html">← 返回南京飞行图志</a><h1>数据与建模资料</h1><details><summary>金雕、野猪与行人反应</summary><h2>可游玩的金雕与野猪</h2>
+<p>金雕采用成年体羽色、后颈金褐羽、分指状初级飞羽与钩喙。米制模型展翼约2.11米，网页对跟随视角中的金雕做了放大。滑翔、拍翼、转弯、爬升会改变肩、肘、腕和尾羽展开角。几何、羽纹与动画均由本项目绘制。形态参照康奈尔鸟类学实验室的金雕辨识资料。<a href="https://www.allaboutbirds.org/guide/Golden_Eagle/id" rel="noopener">Cornell Lab / Golden Eagle</a></p>
+<p>野猪采用成年雄性欧亚野猪外形，顺躯干铺设鬃毛，鼻盘、耳缘、弯曲犬齿、分趾蹄和悬蹄各自建模。步相由实际移动距离控制，跳跃带有收腿、伸蹄和落地缓冲。角色的速度、跳高与游戏内行人避让距离均为游览交互设定。形态参照 IUCN 野猪专家组。<a href="https://www.iucn-wpsg.org/eurasian-wild-boar-detailed" rel="noopener">IUCN SSC Wild Pig Specialist Group</a></p>
+<p>网页角色为 web/eagle-avatar.js 与 web/boar-avatar.js。项目根目录的「游览动物.blend」提供两个动物场景、动画、骨架与内嵌纹理。行人使用地图步道和人行道，按视线、距离、遮挡与短暂反应时间决定何时跑开，沿原步道减速并恢复步行。车辆与行人均为模拟活动。</p></details><details><summary>山体、河段与地形接合</summary><h2>钟山、牛首山与江河湖城联景</h2>
+<p>中山陵、明孝陵和灵谷塔按原位置放在钟山的同一片地形上。钟山近景数据横跨东西 7.8 公里，包含陵区、山脊、登山步道及头陀岭。牛首山近景横跨 6.24 公里，佛顶宫和佛顶塔同处山地。地形取近似真实的米制高差。官方资料记载紫金山最高处海拔约 448.9 米，本项目钟山网格的最高采样点约 442.8 米。牛首山西峰历史采矿留下的矿坑在建设前后形态不同，佛顶宫前庭采用与模型接合的展示台地。<a href="https://zschina.nanjing.gov.cn/lyzx/202506/t20250618_5588516.html" rel="noopener">中山陵园管理局</a>　<a href="https://tchinese.niushoushan.net/Notify/3172.html" rel="noopener">牛首山文化旅游区</a></p>
+<p>山水区域以 Copernicus GLO-30 地表模型为来源，重投影到间距 24 米的地方坐标网格。城镇区域抑制树冠和屋顶对地面的影响，已建地标在原测高程上与周边地表衔接。2021 年 Sentinel-2 红、绿、蓝反射率为地面着色，河岸和道路位置参考 OSM。区域之外继续显示市域地形和邻近建筑。24 米是输出采样间距。<a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" rel="noopener">Copernicus DEM</a>　<a href="https://esa-worldcover.org/en/data-access" rel="noopener">ESA WorldCover</a></p>
+<p>长江大桥北段与江心洲南段分别覆盖约 12.96 和 12.53 公里见方的实景区域。桥墩、桥面、水面、两岸和岛洲共用投影。玄武湖的五洲、城南秦淮河岸、泮池和南京现存城墙另有近景专题几何。水面表现取场地地形和岸线近似，船舶、车流和行人采用模拟运动。</p>
+<p>在网页的「山水联景」目录中选择目的地。观察点可在全景、建筑近看、同山地标、岛洲、桥面、墙顶或航船之间切换。点击「野猪漫游」进入地面。鼠标和触屏操作见使用说明。资料来自不同时期，精度也随地段及建筑资料而异。</p></details><details><summary>秦淮河、明城墙与玄武湖五洲</summary><h2>秦淮河、玄武湖与南京现存城墙</h2>
+<p>两个专题按工程坐标原位加载。输入采用 2026-12-01 的 OSM 江苏省快照，地面依照城市 Copernicus 地表框架，网格长度在 EPSG:32650 平面计算。每个水面、城墙线、桥段、游步道、实绘岸边设施和五洲单独保留原始 OSM 编号。两份清单含精确裁剪范围、采用原因和测算长度。[秦淮专题清单](../web/waterheritage/qinhuai.sources.json) · [玄武专题清单](../web/waterheritage/xuanwu.sources.json) · <a href="https://www.openstreetmap.org/copyright" rel="noopener">OSM 数据许可</a></p>
+<table>
+<tr><td>指标</td><td>秦淮河及南部城垣</td><td>玄武湖及北部城垣</td></tr>
+<tr><td>实绘水域面积</td><td>0.745 平方公里</td><td>3.496 平方公里</td></tr>
+<tr><td>岸线，含岛岸</td><td>31.840 公里</td><td>19.498 公里</td></tr>
+<tr><td>岸边已绘步道</td><td>8.485 公里</td><td>12.909 公里</td></tr>
+<tr><td>跨水桥梁地图线段</td><td>55</td><td>24</td></tr>
+<tr><td>构建城墙中心线</td><td>8.070 公里</td><td>16.797 公里</td></tr>
+</table>
+<h3>秦淮河</h3>
+<p>按已命名的内、外秦淮河中心线选择相接水面，并裁至东水关、夫子庙、中华门、西水关所在的河网范围。岸线长度计入所选多段水面的两岸和支汊，排除了裁剪框产生的人工边。秦淮区政府介绍的十里秦淮主河段长约五公里，与本表的双岸总长采用不同统计口径。<a href="https://www.njqh.gov.cn/dmqh/yzqh/qhhssylx/" rel="noopener">南京秦淮区政府水上游览线</a> · <a href="https://dfz.nanjing.gov.cn/gzdt/202407/t20240717_4715973.html" rel="noopener">地方志关于内外秦淮、文德桥与镇淮桥的水系说明</a></p>
+<p>文德桥、文源桥、桃叶桥、镇淮桥、武定桥等按各自地图线位建桥，桥与相接街面的方向采用同一投影。文德桥设石栏、望柱与桥面铺装。武定桥三孔券洞参考《南京市志》所载桥史。夫子庙临水街区在已标注步道距离实绘岸线约 5.5 米以内的部分，补绘约 60 米示意栏岸。无高精度测绘图的桥宽、拱高、栏板雕饰和码头断面按种类估算。桥段数量保留双向道路可能分别绘制的情况。<a href="https://dfz.nanjing.gov.cn/gzdt/202604/t20260416_5824879.html" rel="noopener">朱偰笔下的秦淮</a> · <a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/201003/P020210517531284843988.pdf" rel="noopener">南京市城市桥梁记录</a></p>
+<h4>文德桥至桃叶渡的临水河房</h4>
+<p>市地方志描写河房前街后水、临河筑石基的格局，城市建设志记载文德桥至文源桥沿河的河厅、长廊和水阁。依照这些记载，专题仅选泮池、文德桥至文源桥、桃叶渡附近 21 栋有连续实绘建筑外轮廓的临水建筑。10 栋有 15 米的 OSM 高度标签，其余按建筑体量估算。在 35 段实际朝向河岸的外立面上分别建木格扇窗、挑出檐廊、栏杆与托臂，43 个屋顶单元包含瓦楞、垂脊、滴水檐和部分阶梯山墙。带廊的部分建筑设少量悬挂灯笼。每栋的开间、装饰与屋顶分段使用外观推定，也反映近现代仿古商业沿河建筑的特征。单栋商号、原真年代及精确施工尺寸没有据此确认。<a href="https://dfz.nanjing.gov.cn/gzdt/202509/t20250911_5647369.html" rel="noopener">南京地方志关于秦淮河房</a> · <a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517585259435810.pdf" rel="noopener">夫子庙地区沿河建筑及改建记载</a> · <a href="https://www.njqh.gov.cn/dmqh/yzqh/lxjgjclg/" rel="noopener">秦淮区李香君故居介绍</a></p>
+<p>专题用原始 OSM 楼宇边界排除相同地点的普通楼壳。全区掩膜范围为格网东 −1563.575 至 −1045.289 米、格网北 −2890.699 至 −2413.766 米，每栋另外保留多边形外环、内环与边界盒。网页提供 <code>NJQinhuaiRiverfront.matches(osmId)</code> 和 <code>NJQinhuaiRiverfront.contains(east,north)</code> 两种查询。836 处独立景点的数据保持原始冻结版本，实际游览时可在显示层套用逐栋掩膜。[逐栋依据与多边形](../web/waterheritage/qinhuai-riverfront.sources.json) · [临水窗廊与屋顶实渲](../verification/秦淮河房实景.jpg)</p>
+<h3>玄武湖</h3>
+<p>完整保留玄武湖多边形关系 r2138994。外围湖岸实测 9.466 公里，内环岛岸 10.033 公里。环洲 w776728664、樱洲 w776728670、梁洲 w4969303、翠洲 w76096910、菱洲 w776728665 各有独立岛形与卫星地表。水域边界中的七个内环包括五洲以外的小块陆地。按河湖资料的统计时点和水位，公开资料的湖区水面面积与本次 OSM 面积可以有差异。岸边道路、樱桥、白桥、翠桥、莲桥、月影桥及栈道均取实绘中心线。<a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/xw/xmhpslqk_68824/202312/P020250127311492189696.pdf" rel="noopener">玄武湖疏浚与生态修复环评</a> · <a href="https://www.openstreetmap.org/relation/2138994" rel="noopener">玄武湖 OSM 原关系</a></p>
+<p>五洲专题单独重建了已标注的闻鸡亭、藏春亭、台菱花架以及樱洲的两段花架走廊。亭子取独立登记点，花架取实绘线长。进入 2021 年 WorldCover 10 米林地像元、离岛岸至少 3.8 米并且避开已绘步道、建筑和亭廊的区域才生成代表性树冠。单株形态和位置在这些像元内推定。[五洲补件清单](../web/waterheritage/xuanwu-gardens.sources.json) · <a href="https://doi.org/10.5281/zenodo.7254221" rel="noopener">ESA WorldCover</a></p>
+<h3>现存城墙</h3>
+<p>南京市文旅局列出现存南线东水关至集庆门、北线神策门至太平门、东线富贵山至蓝旗街，以及仪凤门至清凉门等段落。模型优先选用 OSM 明确作 <code>barrier=city_wall</code> 的物理线，并在地方公布的现存段内补充近邻没有重复的 <code>historic=citywalls</code> 地图线。没有线位支持的间断地段保留空缺，不连接环城一圈。城门与穿越道路留出缺口。中华门和玄武门由项目已有的独立地标模型表现。<a href="https://www.nanjing.gov.cn/xxgkn/jytabljggk/2025njytabl/shizxta/202512/t20251203_5704712.html" rel="noopener">南京市文化和旅游局现存及开放段说明</a> · <a href="https://wlj.nanjing.gov.cn/ztzl/" rel="noopener">南京城墙开放点位</a></p>
+<p>两专题总计建模约 24.867 公里。墙体含石基、收分墙身、顶道、排水边沟、女墙、垛砖与压顶。少数墙段 OSM 提供 20 米或 25 米高度，其余断面按 12.5 米代表高度、底部约 14.1 米宽建模。局部地形采用墙身两侧采样降低原地表模型受树冠或墙顶回波的影响。已经消失的墙体、现状不开敞的拱道及逐砖文字不能据此识别。</p>
+<h3>模型使用</h3>
+<p>网页通过 <code>NJWaterHeritage.load(THREE, &quot;qinhuai&quot;)</code> 或 <code>&quot;xuanwu&quot;</code> 载入。保存的几何为米制，场景原点在各包的 <code>origin</code> 字段，Blender 加入该偏移即为全市统一坐标。浏览器在载入时转换为 X 朝东、Y 朝上、负 Z 朝北。水面、游步道和码头按城市地形起伏作贴合，不能用作水位勘测。完整重建入口为 <code>scripts/waterheritage.py</code>。</p>
+<p>五洲亭廊与植被由 <code>scripts/waterheritage_gardens.py</code> 构建，河房由 <code>scripts/waterheritage_riverfront.py</code> 构建。四份网格共 1,225,020 个三角形，浏览器随相应专题自动加载。核对程序逐部件解码面索引，计算网格水面的投影面积，验证全体 21 份楼房掩膜并离线加载到 WebGL。成品网格与来源多边形的水面面积差在秦淮区为 0.00447%，玄武湖为 0.00009%。[几何与离线验证](../web/waterheritage/validation.json) · [专题分层预览](../verification/河湖城墙专题.jpg)</p></details><details><summary>船舶、道路与水上游览</summary><h2>水面、航线与民用船模</h2>
+<p>江面和岸线来自工程所用的 OpenStreetMap 快照。长江干流、夹江和秦淮河沿已标注河道中心线生成演示路径，在实际水面内偏移并裁切。玄武湖取有实测边界、水域开阔且避开五洲与堤桥的四个湖湾，各布置一条封闭游览环线。地区范围、各桥的参考坐标、路径来源要素编号和计算结果随工程提供。<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap 数据许可</a> · [路径计算结果](../verification/vessel-geography.json)</p>
+<p>船模包括 65 米内河散货船、78 米内河集装箱船、29.2 米客渡、11.6 米秦淮画舫和 7.4 米湖面游船。船体的长度、上层建筑、航速、颜色和尾迹为游览动画参数。长江干流动画同时展示三类民用船舶。夹江使用散货船和客渡，秦淮和玄武湖分别使用画舫与小游船。船位和开行时间为程序模拟。</p>
+<p>制作时沿岸线向水域内部退让，为船体与尾波保留空间，并避开三座专题桥梁模型中足以影响船体的桥墩及低位结构。秦淮小河段在与实测道路、步道及铁路线相交的位置分段。运行时只绘制观察位置附近的船，地标局部场景按其世界坐标和建筑朝向转换，甲板随前进产生轻微摇动。逐帧空间验证包含船壳、尾波和原位河面。[运行验证](../verification/vessel-audit.json) · [船景实测图](../verification/vessel-views.jpg)</p></details><details><summary>836 个独立场景的地理数据</summary><h2>836 处独立景点模型</h2>
+<p>地点编号与 <code>web/places.js</code> 一一对应。836 处包括 358 个地图面、4 条线和 474 个登记点，覆盖南京 11 区。每处都有独立三角网、地表影像、浏览器近景以及全市视图使用的简化模型。17 条记录与项目已有的精细地标对应，同一地标的不同登记点可以引用同一份精模。</p>
+<h3>哪些数据可以核对</h3>
+<p>每处登记来源、周围引用的 OSM 对象、补充建筑的 GERS 标识、建筑高度来源和专题资料链接写入 [provenance.json](../web/poi3d/provenance.json)。几何层逐项保留测绘建筑外轮廓、实际步道和道路、水岸、园界和登记点。OSM 快照日期为 2026-12-01，数据库使用 ODbL。遥感提取建筑、高程来源、年份与适用许可见[全市矢量来源](basemap.md)。<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap 署名与许可</a></p>
+<p>地面使用全市 96 米工程地形格网，山景以原始 Copernicus GLO-30 的局部起伏作补充。每块地表从 2021 Sentinel-2 真彩年度合成按真实投影裁取。12 米影像采样看不清立面、墓碑铭文或独立亭柱。单株地图树木与 10 米 WorldCover 树冠范围内的代表植被分层保存。树种和代表树位经过推定。[地形与影像依据](terrain.md) · <a href="https://esa-worldcover.org/en/data-access" rel="noopener">ESA WorldCover 数据</a></p>
+<p>194 处同时含河渠线和水面数据的景点统一裁去宽水面内部的中心线。113 处仍同时绘有水面和水面范围之外的小河。核对程序将保留河渠的全部三角形中心与实绘水面三角形求交，最终重叠数为零。[水面逐面检验](../web/poi3d/water-validation.json)</p>
+<p>建筑造型与高程采用米。已知建筑轮廓优先使用原形，缺乏完整图纸的柱、檐、台基、石体和游具按公开类型构建。自然景观保留真实地形、林地和水岸。每处模型的 <code>basis</code> 和 <code>disclosure</code> 在 [index.js](../web/poi3d/index.js) 中分别说明依据和推定。中山陵音乐台的已建看台范围内抑制了地表模型的树冠回波，避免座席埋入地面。</p>
+<h3>几处容易混淆的登记</h3>
+<p>大胜关铁路桥原游览点在岸上，距离最近京沪高铁桥梁约 2.4 公里。模型保留原点，桥体落在京沪高铁 w828459539 与长江水面 r2538928 的实际交叉段。主桥长度按 108＋192＋336＋336＋192＋108 米的公开跨径建立。岸上落脚点与水面分开，主墩里程和构件细节为推定。<a href="https://www.nra.gov.cn/ztzl/hd/cxdh/cxcg/tkjj/201705/t20170502_146747.shtml" rel="noopener">国家铁路局</a></p>
+<p>朝天宫大成门、大成殿及崇圣殿分别对应地图建筑 w446638082、w446638080 及 w446638078。红照壁按登记点建造，泮池按水面数据保留。江宁府学位于东侧院落。<a href="https://dfz.nanjing.gov.cn/gzdt/202603/t20260317_5806832.html" rel="noopener">南京市地方志工作办公室</a></p>
+<p>瞻园的北假山、岁寒亭与观鱼亭各自采用已登记地图点，园池和庭院采用实绘边界。南、西假山及单石孔洞依据文字布局推定。<a href="https://www.jsfjyl.org.cn/news/49.html" rel="noopener">江苏省风景园林协会</a></p>
+<p>玄武区中山陵音乐台与栖霞区音乐台的两个地图面相距约 7.9 公里。前者重建扇形座席、廊架和舞台，后者保存普通公园边界，并采用小型演出平台示意。<a href="https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/zyjd/201808/t20180825_3860683.html" rel="noopener">中山陵园管理局</a></p>
+<p>欢乐谷掠食者使用飞翼过山车类型。天地双雄采用双列升降塔，玛雅海滩极速坠落则采用高位水滑道。彩虹赛道、碟影重重和加勒比海滩分别表达滑槽、碟盘和造浪池。轨迹与装饰按种类推定。<a href="https://nj.happyvalley.cn/about/aboutUs_nj.shtml" rel="noopener">南京欢乐谷</a> · <a href="https://www.njqxq.gov.cn/lydt/202211/t20221128_3767058.html" rel="noopener">栖霞区政府</a></p>
+<h3>重建与验证</h3>
+<p><code>scripts/poi3d_assets.py</code> 重建全部模型，<code>--ids 79 629</code> 支持定向重建，<code>--resume</code> 从此次构建的日志汇总全市索引。<code>scripts/poi3d_retexture.py</code> 只重新裁取源影像。<code>scripts/poi3d_verify.py</code> 对 836 份完整几何、贴图、简化网格和落脚点采样逐一解码。<code>scripts/poi3d_browser_verify.py</code> 断网后从 file:// 打开全部 836 处，核对实际渲染三角形与落脚点，并导出专题实渲图集。[几何核对](../web/poi3d/validation.json) · [浏览器核对](../web/poi3d/browser-validation.json) · [专题实渲图集](../verification/专题景点三维实景.jpg)</p></details><details><summary>独立景点与近景游览</summary><h2>独立景点的地理与外观依据</h2>
+<p>网页保留地点在 OpenStreetMap 中的名称、区属、坐标与登记形式。每条登记有单独的场景、链接和本地几何包。地面投影、可用的建筑轮廓、园径、邻屋和水岸共同确定场地。山、水、林、古建和游乐设施采用各自适用的表现方式。每处的数据索引存于 web/poi3d/provenance.json，含采用的 OSM 编号及可用的 Overture 建筑编号。</p>
+<h3>能从资料辨认的形制</h3>
+<p>中山陵音乐台采用扇形观众空间、弧形回廊、舞台背墙和月牙形水池。浏览时可以分别从看台和舞台观察。细部、座席数量与材料颜色按外观估计。<a href="https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/zyjd/201808/t20180825_3860683.html" rel="noopener">钟山风景名胜区</a></p>
+<p>四方当代美术馆呈现深色混凝土下部和上方折转的浅色画廊。上层外挑体量与尽端展窗参考建筑师项目说明。<a href="https://www.stevenholl.com/project/nanjing-sifang-museum/" rel="noopener">Steven Holl Architects</a></p>
+<p>阳山碑材保留三部分的采石状态。碑身模型取长约 49.4 米、厚约 4.4 米、高约 10.7 米，各段间相对位置与开凿痕迹作了简化。<a href="https://www.jiangning.gov.cn/zjjn/jngk/cyjn/202212/t20221206_3777983.html" rel="noopener">江宁区政府</a>　<a href="https://www.dpm.org.cn/Uploads/pdf/2211/T00043_00.pdf" rel="noopener">故宫博物院文献</a></p>
+<p>桂子山石柱林使用分列的玄武岩柱体表现柱状节理。岩柱数量、倾角与风化细节作近似处理。<a href="https://www.njlh.gov.cn/lhgln/lhly/jqjd/202107/t20210705_3026551.html" rel="noopener">六合区政府</a></p>
+<p>江南贡院模型表现明远楼的多层檐口及成排号舍。号舍排布用于呈现建筑类型和尺度感。<a href="https://en.njiemuseum.com/xuetang_1/6.html" rel="noopener">中国科举博物馆</a></p>
+<p>朝天宫参考棂星门、大成门、大成殿和崇圣殿的轴线关系。大胜关长江大桥参考国家铁路局记载的六跨和两个 336 米主跨。<a href="https://dfz.nanjing.gov.cn/gzdt/202603/t20260317_5806832.html" rel="noopener">南京市地方志工作办公室</a>　<a href="https://www.nra.gov.cn/ztzl/hd/cxdh/cxcg/tkjj/201705/t20170502_146747.shtml" rel="noopener">国家铁路局</a></p>
+<p>游乐设施的名称、位置与已公开的设备类型分别核对。例如南京欢乐谷将“掠食者”列为飞翼过山车。轨迹、座架、色彩和装饰均随建模比例作了简化。<a href="https://nj.happyvalley.cn/about/aboutUs_nj.shtml" rel="noopener">南京欢乐谷</a></p>
+<h3>如何理解近景</h3>
+<p>有明确建筑轮廓或实物资料的地点会在场景中注明。只有登记点或范围的地点以当地地形、道路、水岸及可用的建筑记录为基础。缺少图纸和现场测量时，亭廊、院落、展馆立面、铺地和装饰依类型制作。展示范围为室外与场地，历史状态、树形和颜色也会受资料年代及近景表现影响。</p>
+<p>行人和汽车是沿公共道路、步道和人行道生成的动画角色。树木包括地图上定位的单株，以及按遥感覆盖模拟的植被。野猪用于第三人称游览。</p></details><details><summary>地形、卫星影像与市域范围</summary><h2>南京地表与影像</h2>
+<p>水平坐标采用 WGS 84 / UTM 50N（EPSG:32650），局部原点为东坐标 670000 米、北坐标 3547000 米。Blender 的 X 朝格网东，Y 朝格网北，Z 朝上。地标入场时额外校正真北与格网北的收敛角，网页换算为 Y 朝上、负 Z 朝北。经纬度与场景通过同一套投影联系。</p>
+<h3>高程</h3>
+<p>四幅 Copernicus DEM GLO-30 COG 覆盖 N31E118、N31E119、N32E118、N32E119。源产品约 30 米，垂直参考为 EGM2008。城市地形在投影网格上重采样至 96 米，主要建筑区对屋顶回波作了局部形态学抑制。网页远景采用 384 米网格，靠近后切换至 96 米。南京山体、水面和谷地沿用来源高程，模型使用真实米制比例。佛顶宫人工台地局部细分与交接见地理质检。地形输入属于地表模型，植被和高楼会影响高程。<a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf" rel="noopener">Copernicus 产品手册</a> · <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf" rel="noopener">GLO-30 许可</a></p>
+<p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 数据检索日期为 2026-12-02。</p>
+<h3>地表颜色</h3>
+<p>自然色使用四幅 ESA WorldCover 2021 Sentinel-2 地表反射率全年中值合成产品。原生网格约 10 米。根据产品 TIFF 标签，前三波段依次为 B04 红、B03 绿、B02 蓝。本次按市域覆盖范围下载 156 个原生 COG 块，合计 482,292,881 字节，双线性重投影到 12 米网格。233 张地块图各覆盖 6,144 × 6,144 米。61,079,552 个输出像元中有 2,585 个三波段均为空值的像元使用地类颜色补缺。历史影像的观测年份早于 OSM 快照。<a href="https://esa-worldcover.org/en/data-access" rel="noopener">ESA 数据入口</a> · <a href="https://remotesensing.vito.be/news/simplify-your-processing-worldcover-annual-composites" rel="noopener">VITO 合成方法与数值缩放</a> · <a href="https://doi.org/10.5281/zenodo.7254221" rel="noopener">WorldCover 2021 DOI</a></p>
+<p>显示变换在全市统一。按红、绿、蓝顺序将反射率整数值分别减去 55、70、68，小于零取零，乘以 1.000、1.010、1.075 后除以共同白点 2,900，再施加标准 sRGB 传递函数。以 Rec.709 亮度为轴，饱和度系数取 1.09。WorldCover 分类补充 2.5% 的色度向量，保留反射率所产生的亮度和局部细节。近景建筑颜色、岸线叠加与树种样式另按各自来源处理。完整参数和各 COG 的 ETag 见 [影像审计](../verification/natural-color-audit.json)，可用 [四处原位对照图](../verification/natural-color-comparison.jpg) 比较。</p>
+<p>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0。工程对影像进行了裁切、重投影、色调变换、地类着色与压缩。<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">许可文本</a></p>
+<h3>行政区与参考面积</h3>
+<p>2024 年末统计口径为 6587.04 平方千米。场景采用本地 OSM 快照国土边界和 11 个市辖区，以便同一份坐标数据能与河网、路网、建筑对齐。OSM 矢量市界椭球面积为 6593.85 平方千米。贴图和显示网格沿边缘受采样影响，原始行政区矢量另行保留。<a href="https://tjj.nanjing.gov.cn/material/njnj_2025/zonghe/1-1.html" rel="noopener">南京市统计局</a> · <a href="https://www.openstreetmap.org/relation/2131524" rel="noopener">南京市 OSM 关系</a></p></details><details><summary>区界、道路和分区建筑</summary><h2>南京全域矢量底图与建筑分区</h2>
+<h3>全市边界与地物</h3>
+<p>地图使用 OpenStreetMap 的南京市行政关系 2131524，以及该关系引用的 11 个区级子关系。下载自 OpenStreetMap France 的江苏省提取文件，数据头时间为 2026-12-01 00:42:07 UTC。市界位于东经 118.3345905° 至 119.2395068°、北纬 31.2267477° 至 32.6157780°。按 WGS84 椭球计算，多边形面积约为 6,593.85 平方千米；它表示本次开放地图的边界。行政面积与法定界址请以主管部门为准。<a href="https://www.openstreetmap.org/relation/2131524" rel="noopener">南京市 OSM 关系</a> · <a href="https://download.openstreetmap.fr/extracts/asia/china/jiangsu.osm.pbf" rel="noopener">江苏省提取文件</a></p>
+<table>
+<tr><td>市界内要素</td><td>GeoJSON 记录</td><td>几何</td></tr>
+<tr><td>市级、区级边界</td><td>1 + 11</td><td>含内环的面</td></tr>
+<tr><td>建筑轮廓</td><td>71,059</td><td>面</td></tr>
+<tr><td>车行路及步行街</td><td>46,286</td><td>道路中心线分段</td></tr>
+<tr><td>步道、自行车道、台阶和田间道路</td><td>11,045</td><td>线段</td></tr>
+<tr><td>铁路、地铁及其他轨道</td><td>4,226</td><td>轨道中心线分段</td></tr>
+<tr><td>河流、运河、溪流、排水渠</td><td>2,535</td><td>水道中心线分段</td></tr>
+<tr><td>水体</td><td>5,750</td><td>湖、江、池塘、水库等水面</td></tr>
+<tr><td>林地、草地、公园等</td><td>3,945</td><td>面</td></tr>
+<tr><td>农田、产业用地、住区等</td><td>6,253</td><td>面</td></tr>
+</table>
+<p>这些数字按数据库记录计数。一条道路经过交叉口或标签变化时可能拆成多段；水面与河流中心线可以同时存在。建筑轮廓中有 15,720 条标注高度，另有 2,524 条仅标注楼层数。主场景还会按照地标遮罩、施工状态及隧道标签决定渲染哪些记录。建筑高度、用途与图形精细程度随道路和街区变化。</p>
+<p>所有矢量图层按南京市边界裁剪，保留内环与多部件。建筑完整保留原始折点。道路、轨道和步道采用 0.000009° 的保拓扑简化，河渠 0.000012°，水面 0.000020°，绿地和用地 0.000023°。输出保留七位经纬度；面与线经几何验证，十份 GeoJSON 均无空几何或无效几何。数据层中的坐标使用 WGS84，经纬度顺序为经度、纬度。工程内部投影为 UTM 50N，减去东坐标 670000 m、北坐标 3547000 m。</p>
+<p><code>data/basemap_statistics.json</code> 提供原始文件的 SHA-256、各类要素数量及省级提取中遇到的不完整几何计数。<code>scripts/fetch_basemap.py</code> 可使用同一 PBF 复建。署名 © OpenStreetMap contributors。项目随附的 OSM 衍生数据库按 Open Database License 1.0 提供。<a href="https://www.openstreetmap.org/copyright" rel="noopener">OSM 版权说明</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a></p>
+<h3>补充建筑的轮廓与高度</h3>
+<p>Overture Maps 2026-11-18.0 建筑主题整合了东亚建筑轮廓。此次筛选采用数据源标为 Qian Shi 等人东亚建筑数据的记录。首先裁到市界，排除 Overture 内原本来自 OSM 的重复来源。接着用空间索引比较两个库的建筑面；若相交面积达到较小轮廓面积的 22%，去除补充记录，共去除 455 条。最后将面内代表点与 25 份自建地标投影遮罩对照，去除 17 条。剩余 954,527 条轮廓分入所属行政区。遥感提取可能将相邻楼宇合并、将同一屋顶分割，或遗漏较新建筑。<a href="https://stac.overturemaps.org/2026-11-18.0/buildings/building/collection.json" rel="noopener">Overture 建筑发布目录</a> · <a href="https://doi.org/10.5281/zenodo.8174931" rel="noopener">东亚建筑轮廓原始数据</a></p>
+<p>其中 925,041 栋采用欧盟联合研究中心 GHSL GHS-BUILT-H R2023A 的 2018 年平均净建筑高度 ANBH，以建筑面内代表点查询 100 米像元。该量表示像元内建成部分的平均高度，单栋建筑之间的高度差可能被平滑。另有 29,486 栋缺少范围内有效估高，统一显示为 6 米。保留原始楼层与高度标签的 OSM 建筑另见主场景。屋面按轮廓做平顶体量，几何保留凹形外轮廓与庭院内孔，底部逐顶点贴合主场景地形。<a href="https://human-settlement.emergency.copernicus.eu/ghs_buH2023.php" rel="noopener">数据产品与定义</a> · <a href="https://registry.opendata.aws/ghs-built-h/" rel="noopener">AWS 开放数据登记页</a></p>
+<table>
+<tr><td>分区</td><td>补充轮廓</td><td>分区</td><td>补充轮廓</td></tr>
+<tr><td>玄武区</td><td>17,441</td><td>秦淮区</td><td>20,913</td></tr>
+<tr><td>建邺区</td><td>13,599</td><td>鼓楼区</td><td>22,035</td></tr>
+<tr><td>浦口区</td><td>102,518</td><td>栖霞区</td><td>58,959</td></tr>
+<tr><td>雨花台区</td><td>31,869</td><td>江宁区</td><td>243,304</td></tr>
+<tr><td>六合区</td><td>184,257</td><td>溧水区</td><td>126,863</td></tr>
+<tr><td>高淳区</td><td>132,769</td><td><b>合计</b></td><td><b>954,527</b></td></tr>
+</table>
+<h3>使用与复查</h3>
+<p>在 Blender 中打开 <code>建筑分区/区名.blend</code> 可编辑分块网格；在主地图选择「文件 → 追加」，进入对应文件的 <code>Collection</code>，追加「区名 · 补充建筑」，两者即按同一坐标原点对齐。每栋属于独立的连通体，编辑模式下可在建筑上按 L 选取。分区文件保存了用于全市分层加载的体量。</p>
+<p><code>data/basemap_detail/建筑轮廓与高度.parquet</code> 是 WGS84 GeoParquet，含各轮廓的 Overture GERS 标识、完整建筑面、区名、采用高度及高度来源。<code>ghsl_anbh_2018.tif</code> 为使用范围的原始高度像元。</p>
+<p>网页使用 1,536 米格网，共 2,897 块；<code>tiles</code> 里的 JavaScript 包装包含 gzip 压缩的标准 glTF 2.0 二进制模型。浏览器可直接从本地磁盘加载。Blender 分区库从同一组切片构建，二者使用同一套几何。</p>
+<p><code>scripts/fetch_basemap_detail.py --prepare</code> 重新建立空间索引和裁剪后的建筑表。<code>--mesh</code> 使用当前地形与遮罩生成建筑层。通过 Blender 后台运行 <code>scripts/fetch_basemap_blend.py</code> 可重建 11 份分区文件。随项目提供的几何和栅格可离线使用。</p>
+<h3>数据署名</h3>
+<p>© OpenStreetMap contributors, Overture Maps Foundation。Overture 建筑主题及本项目的衍生建筑数据库使用 ODbL 1.0。东亚轮廓来自 Qian Shi 等人（2023），*A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework*，使用 CC BY 4.0。项目对轮廓作了上述裁剪、筛选、投影与拉伸。<a href="https://docs.overturemaps.org/attribution/#buildings" rel="noopener">Overture 署名说明</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></p>
+<p>建筑高度栅格由 Martino Pesaresi、Panagiotis Politis（2023）发布，© European Union, European Commission, Joint Research Centre。项目获取日期为 2026-12-02，按 CC BY 4.0 裁剪并采样用于建筑体量。<a href="https://doi.org/10.2905/85005901-3A49-48DD-9D19-6261354F56FE" rel="noopener">GHS-BUILT-H R2023A 数据 DOI</a> · <a href="https://registry.opendata.aws/ghs-built-h/" rel="noopener">登记与授权</a></p></details><details><summary>陵寝、寺塔与城门</summary><h2>历史文化地标的建模依据</h2>
+<p>模型使用米制尺寸。物体按建筑部位和材质分组，檐线、瓦垄、栏杆、斗拱简形、石阶和网壳均为可编辑几何。坐标来自公开建筑轮廓或地点记录；小数位用于重建同一位置，现场精度取决于原始资料。</p>
+<h3>位置与主轴</h3>
+<table>
+<tr><td>地标</td><td>WGS 84 经度、纬度</td><td>平面依据</td></tr>
+<tr><td>中山陵祭堂</td><td>118.8482884, 32.0643828</td><td><a href="https://www.openstreetmap.org/way/483693967" rel="noopener">祭堂</a>、<a href="https://www.openstreetmap.org/way/1334432182" rel="noopener">碑亭</a>、<a href="https://www.openstreetmap.org/way/1334432181" rel="noopener">陵门</a>、<a href="https://www.openstreetmap.org/node/12345226894" rel="noopener">博爱坊</a>共同定轴。南北建筑间距取自这些坐标。</td></tr>
+<tr><td>明孝陵明楼</td><td>118.8346250, 32.0606073</td><td><a href="https://www.openstreetmap.org/way/380923042" rel="noopener">明楼轮廓</a>，长边为近东西向。</td></tr>
+<tr><td>夫子庙大成殿</td><td>118.7839704, 32.0223853</td><td><a href="https://www.openstreetmap.org/way/371535526" rel="noopener">大成殿轮廓</a>长边相对正东逆时针约 41°，大成门、配殿按文庙布局安排。</td></tr>
+<tr><td>中华门城堡</td><td>118.7765435, 32.0146589</td><td><a href="https://www.openstreetmap.org/way/318052307" rel="noopener">城堡边界</a>与<a href="https://www.openstreetmap.org/node/1532713438" rel="noopener">南侧入口</a>共同校定朝向。</td></tr>
+<tr><td>鸡鸣寺药师佛塔</td><td>118.7899101, 32.0632284</td><td><a href="https://www.openstreetmap.org/way/957807762" rel="noopener">寺内八角形建筑</a>与<a href="https://www.openstreetmap.org/way/1076471073" rel="noopener">西北侧配殿</a>，身份据八面塔形和院内相对位置判断。</td></tr>
+<tr><td>阅江楼</td><td>118.7413236, 32.0961448</td><td><a href="https://www.openstreetmap.org/way/461035531" rel="noopener">主楼轮廓</a>，翼楼转折与狮子山上的建筑长边定向。</td></tr>
+<tr><td>灵谷塔</td><td>118.8620937, 32.0606334</td><td><a href="https://www.openstreetmap.org/way/704448441" rel="noopener">八角塔身轮廓</a>。</td></tr>
+<tr><td>栖霞寺舍利塔</td><td>118.9546800, 32.1539000</td><td><a href="https://zh.wikipedia.org/wiki/栖霞寺舍利塔" rel="noopener">塔址坐标</a>；以藏经楼南侧和毗卢宝殿东南的公开方位复核。</td></tr>
+<tr><td>佛顶塔</td><td>118.7357143, 31.9132774</td><td><a href="https://www.openstreetmap.org/way/1160624651" rel="noopener">方塔轮廓</a>，主轴依正方形轮廓定向。</td></tr>
+<tr><td>佛顶宫</td><td>118.7363694, 31.9151841</td><td><a href="https://www.openstreetmap.org/way/1160624650" rel="noopener">小穹顶附近建筑轮廓</a>定位，大网壳在其西侧。</td></tr>
+</table>
+<p>OSM 点位及轮廓 © OpenStreetMap 贡献者，遵循 <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL 1.0</a>。佛顶宫参考设计方公开的鸟瞰、地面外观图和 <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" rel="noopener">Esri World Imagery</a> 核对大小穹顶的左右位置。项目文件不包含这些参考照片。</p>
+<h3>尺度与形制</h3>
+<p><b>中山陵</b>。中轴通过牌坊、陵门、碑亭和祭堂，以 392 级石阶连接平台，陵园管理局给出的总体平距约 700 米、高差约 70 米。模型从博爱坊前石阶起至祭堂、墓室，陵门和碑亭分别位于祭堂以南约 238 米、196 米。台阶依分段顺序建模，长墓道坡度结合项目地形，接坡、树列及栏杆间距为近似。祭堂外墙取公开轮廓约 27 × 23 米，以两重蓝瓦檐、三门与石构表达外观。<a href="https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/" rel="noopener">南京市中山陵园管理局</a> · <a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517585259435810.pdf#page=129" rel="noopener">南京市地方志资料</a></p>
+<p><b>明孝陵方城明楼</b>。方城宽 75.26 米、进深 30.9 米，南面高度取 16.25 米。条石城台的中券、南立面三道明楼券门及上部黄瓦重檐分别建模。当前屋面表现当代保护修缮后的外观。<a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517585259435810.pdf#page=38" rel="noopener">南京市地方志资料</a> · <a href="https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/zyjd_73297/201808/t20180825_3860153.html" rel="noopener">方城明楼景点资料</a> · <a href="https://zschina.nanjing.gov.cn/lyzx/202607/t20260703_5871077.html" rel="noopener">修缮记载</a></p>
+<p><b>夫子庙大成殿</b>。台基宽 27.3 米、深 20.9 米、高约 1.5 米，殿前平台取 21.8 × 12.9 米。殿体以正面七开间、灰瓦重檐、格扇门和柱廊表现。主要脊线接近 17.2 米，吻兽和脊饰另计。两庑、大成门为比例复原。<a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517585259435810.pdf#page=97" rel="noopener">南京市地方志资料</a> · <a href="https://www.tctcc.taipei/MultiMedia/Resources/File/340_2_26_20110402155617.pdf#page=15" rel="noopener">孔庙建筑资料</a></p>
+<p><b>中华门</b>。城堡东西宽 118.5 米、南北长 128 米，主体城台高度取 20.45 米，墙顶垛口另计。三道院落、四道轴线券门、南端双层主城台、北向并列七券与东西马道构成外观。券门尺寸和马道梯距除已列数据外均近似。<a href="https://wlj.nanjing.gov.cn/ztzl/mcq/gzqk/202302/t20230228_3838766.html" rel="noopener">南京市文化和旅游局</a> · <a href="https://dfz.nanjing.gov.cn/gzdt/202404/t20240416_4209910.html" rel="noopener">南京市地方志工作办公室</a></p>
+<p><b>鸡鸣寺药师佛塔</b>。参照维护施工单位的说明取七层、八面、通高 44.8 米。立面包含逐层外廊、檐口、悬铃和塔刹，配殿使用实地图形定址。各层檐口、开间、彩绘色与塔刹的分部尺寸为近似。<a href="https://www.chooshine.cn/image_view_343_207.html" rel="noopener">施工单位项目资料</a> · <a href="https://www.zgs.org.tw/ebook/book15-4/book15-4.pdf#page=99" rel="noopener">佛塔外观记录</a></p>
+<p><b>阅江楼</b>。按约 52 米通高、四层外观建模。曲尺形平面包括北向长翼、西向短翼与转角主楼，屋面采用黄琉璃瓦配绿剪边。访谈与建筑外观资料共同确定主要屋面组合；各层构件与回廊栏杆依照片比例重建。<a href="https://www.cntv.cn/lm/783/41/59143.html" rel="noopener">中央电视台对设计者的访谈</a> · <a href="https://szb.njxzc.edu.cn/aa/00/c4488a109056/page.htm" rel="noopener">南京晓庄学院建筑介绍</a> · <a href="https://www.jllib.cn/hdym/hdbd/202505/t20250523_72527.html" rel="noopener">金陵图书馆</a></p>
+<p><b>灵谷塔</b>。通高 60 米，九层八面。塔基直径 30.4 米，底层和顶层直径分别取 14 米、9 米。各层可见石栏、外廊与绿色琉璃披檐，塔顶置金色相轮。<a href="https://zschina.nanjing.gov.cn/fjms/jqjd/lgjq/zyjd_73300/201808/t20180825_3860169.html" rel="noopener">南京市中山陵园管理局</a></p>
+<p><b>栖霞寺舍利塔</b>。参照南京地方志记录的通高 18.04 米，以八角台基、莲瓣、八面石龛、五级密檐和石质塔刹塑造轮廓。原塔龛像与佛传浮雕的表现采用概括形体。<a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517585259435810.pdf#page=35" rel="noopener">南京市地方志资料</a> · <a href="https://wlj.nanjing.gov.cn/zwgk/wwbhml/202501/P020251127641809511607.pdf#page=2" rel="noopener">南京市文物保护名录及位置</a></p>
+<p><b>佛顶塔</b>。官方给出的高度为 88 米，九级四面，平面朝向取自公开建筑轮廓。方形屋顶、朱色柱廊、各层收分和金属塔刹为仿唐建筑外观的主要构件。<a href="https://www.niushoushan.net/BuddhaTower.html" rel="noopener">牛首山景区佛顶塔介绍</a></p>
+<p><b>佛顶宫</b>。景区公布的 220 × 160 米为整体建筑规模，89.3 米为含深坑部分的总体高度。模型表现地上环廊和大小穹顶，大穹顶表皮由开放的三角杆件构成，小穹顶分别生成合十状几何瓣片。公开资料未给出所有杆件节点、穹顶线型与地上标高，依外观照片和公开轮廓估算。<a href="https://tchinese.niushoushan.net/TheTempleOfTheBuddha.html" rel="noopener">牛首山景区佛顶宫介绍</a> · <a href="https://www.credaward.com/project/佛顶宫/" rel="noopener">华东建筑设计研究院项目申报与图集</a></p>
+<p>以上均为面向城市漫游的建筑外观重建。纹饰、材质颜色和重复构件经过概括，无逐构件实测或现场摄影测量。</p></details><details><summary>现代建筑与桥梁</summary><h2>现代地标的资料与复现范围</h2>
+<p>六组模型以公开资料重建可见外形。所有经纬度均为 WGS84，经度在前。地标原点是模型组的定位点，双塔、剧院群、两座桥的各个组成部分另有局部偏移。原点附近的米制经纬差按纬度换算，真实建筑朝向保留在平面中。另有说明的角度按从东向北逆时针计算。</p>
+<table>
+<tr><td>模型组</td><td>定位原点</td><td>尺度约束与造型</td><td>近似或省略内容</td></tr>
+<tr><td>紫峰大厦</td><td>118.77800, 32.06265</td><td>主塔、相邻裙楼与次塔按 15 段 OSM 建筑构件轮廓建模。主塔保留逐级收分的不规则三角形体、偏心塔冠、错缝玻璃和金属桅杆。最高点 450 米。</td><td>玻璃板宽、层间留缝、百叶颜色和桅杆截面经过概化。</td></tr>
+<tr><td>国际青年文化中心</td><td>118.70345, 31.99333</td><td>河西青奥双塔和会议中心、保利剧院同属一组。用实地位置上的多高度截面重建弧形立面与不对称塔冠。屋面高点分别取 314.5 和 255 米。低层包括外廊下的开口、屋面和庭院。</td><td>各合作设计单位将高塔取整作 314 或 315 米。幕墙分格及低层曲面的离散台阶是表现近似。</td></tr>
+<tr><td>奥体中心主体育场</td><td>118.71974, 32.01054</td><td>场馆公开直径 284 米。双红拱沿南北向展开近 400 米。按鞍形标高建模罩棚，内部有分层看台、径向走道、田径跑道与足球场。</td><td>主场单体。拱断面、拉杆、座席分区和场线采用参数化几何，附属场馆由全市底图覆盖程度决定。</td></tr>
+<tr><td>江苏大剧院</td><td>118.70840, 32.01450</td><td>四座厅堂分别保留各自的 OSM 外轮廓和位置，带中庭的荷叶形高架平台保留外伸端部。外壳表现钛合金与玻璃飘带，檐口约 27 米，最高处约 47 米。</td><td>四馆各自顶部曲率、非最高馆的精确高度、面板拼缝、平台沿程高度按公开外观估算。</td></tr>
+<tr><td>南京长江大桥</td><td>118.73805, 32.11596</td><td>单建 1576 米江面正桥，局部轴向 −30.52°。十跨、九个江中桥墩、128 米与 160 米标准跨、双层外轮廓、大小桥头堡、三面红旗与白玉兰灯可分别辨认。</td><td>两岸引桥由市级交通图层表示。杆件截面、纹饰、层间相对高程以及附属装饰为展示尺度，江面相对高度随地图高程基准变化。</td></tr>
+<tr><td>南京眼</td><td>118.69779, 31.99717</td><td>基于三条地图路径重建双塔步行桥和弯曲引桥。主塔之间沿线相距 240 米，竖向高约 85 米，椭圆环向两岸倾斜 35°。保留双索面与分叉引桥。工程公布全长 827.5 米。</td><td>用地图轴线拟合引桥几何，模型轴线与公布的设计全长采用不同端点；环宽、成组拉索、桥面高程和横断面为视觉复原。</td></tr>
+</table>
+<h3>原始建筑资料</h3>
+<p>紫峰大厦的设计者说明了三角形平面和错列式玻璃幕墙。建筑高度按项目资料 450 米校准。<a href="https://global.ctbuh.org/resources/papers/download/1012-from-jin-mao-to-kingdom-search-for-an-asian-supertall-vernacular.pdf" rel="noopener">设计者提交 CTBUH 的论文</a> · <a href="https://www.skyscrapercenter.com/nanjing/zifeng-tower/165" rel="noopener">CTBUH 项目档案</a></p>
+<p>青奥中心的双塔与低层体块关系、空中连接与菱形立面系统，来自两家合作设计单位公开说明。剧院名称同时核对南京市文旅局场馆介绍。<a href="https://cadg.com.cn/en/works/600/" rel="noopener">中国建筑设计研究院</a> · <a href="https://www.huasen.com.cn/project/projectInner.aspx?Id=10000199&amp;page=1" rel="noopener">华森设计</a> · <a href="https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/Theaters/202405/t20240511_4663661.html" rel="noopener">南京市文化和旅游局</a></p>
+<p>体育场直径、红色双拱、近 400 米跨度、双曲面屋顶、天然草坪及 400 米跑道来自场馆介绍。<a href="https://www.njaoti.com/fit/venue/?id=4&amp;type=detail" rel="noopener">南京奥体中心</a></p>
+<p>江苏大剧院四厅功能与荷叶水滴造型来自建设单位、文旅部门公开资料。项目设计团队回访提供了檐口、完成高度、材质和飘带设计说明。<a href="https://newtown.nanjing.gov.cn/xcyx/pzxc/wtpt/201703/t20170320_2110460.html" rel="noopener">河西新城管委会</a> · <a href="https://www.gooood.cn/for-the-public-aesthetics-a-return-visit-to-the-jian.htm" rel="noopener">华东建筑设计研究总院项目回访</a></p>
+<p>长江大桥的江面正桥尺度及跨径布置来自南京地方志；桥头堡、旗面形态与尺寸来自南京市档案馆。<a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/201003/P020210517531284843988.pdf" rel="noopener">南京地方志《城市桥梁》</a> · <a href="https://dag.nanjing.gov.cn/dawh/dags/202404/t20240418_4211846.html" rel="noopener">南京市档案馆</a></p>
+<p>南京眼的尺寸遵循建设与施工方资料。<a href="https://gjzx.nanjing.gov.cn/xmqk/qabxq/202509/t20250903_5641986.html" rel="noopener">南京市公共工程建设中心</a> · <a href="https://www.sneb.com.cn/ehjsi/col823/36552" rel="noopener">中交二航局施工项目记录</a> · <a href="https://www.sneb.com.cn/jszx/col1201/85941" rel="noopener">中交二航局技术中心</a></p>
+<h3>地图几何与许可</h3>
+<p>位置、建筑分段轮廓、江苏大剧院平台及步行桥轴线的数据版权归 © OpenStreetMap contributors，按 ODbL 1.0 使用。附属数据文件 modern_geometry.json.gz 是该数据集的局部米制衍生数据，继续按 ODbL 1.0 提供。解压即得到 UTF-8 JSON。缩减容差约 0.2–0.6 米，双塔及水滴馆截面再进行角向重采样。坐标小数位是计算保留精度。模型未使用卫星照片作为纹理。<a href="https://www.openstreetmap.org/copyright" rel="noopener">地图署名与许可</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a></p>
+<p>紫峰大厦与青奥中心采用地图中具有不同起止高度的构件。<a href="https://www.openstreetmap.org/relation/21635107" rel="noopener">紫峰大厦构件集合</a> · <a href="https://www.openstreetmap.org/relation/21635288" rel="noopener">青奥中心构件集合</a></p>
+<p>奥体中心采用场馆与球场的中心和朝向。<a href="https://www.openstreetmap.org/relation/21641066" rel="noopener">奥体中心主场</a> · <a href="https://www.openstreetmap.org/way/617135406" rel="noopener">足球场</a></p>
+<p>江苏大剧院采用各厅及平台外环、内环。<a href="https://www.openstreetmap.org/way/780201168" rel="noopener">综艺厅</a> · <a href="https://www.openstreetmap.org/way/780201169" rel="noopener">戏剧厅</a> · <a href="https://www.openstreetmap.org/way/1490674335" rel="noopener">歌剧厅</a> · <a href="https://www.openstreetmap.org/way/1490674336" rel="noopener">音乐厅</a> · <a href="https://www.openstreetmap.org/relation/20742411" rel="noopener">高架平台</a></p>
+<p>桥梁轴线来自公开道路和步行路径，桥上部构造按建筑资料重新生成。<a href="https://www.openstreetmap.org/way/313911853" rel="noopener">长江大桥</a> · <a href="https://www.openstreetmap.org/way/321392362" rel="noopener">南京眼主路径</a> · <a href="https://www.openstreetmap.org/way/445886857" rel="noopener">步行分支一</a> · <a href="https://www.openstreetmap.org/way/445886858" rel="noopener">步行分支二</a></p>
+<h3>模型核验</h3>
+<p>在 Blender 4.5.9 LTS 后台独立重建、检查六组模型，并渲染每组近景核对轮廓。Blender 对所有自定义网格运行 Mesh.validate，均未触发修复。单体在集成前为 135 个网格对象，按建筑组、外壳、幕墙、金属构件或材料拆分；合并重复几何后的对象数由最终场景集成流程决定。另检测了坐标有限性、索引范围和三角面面积，校准了双塔立面共面闪烁、体育场南北看台与罩棚的高差及江苏大剧院的平台边界。</p></details><details><summary>博物馆、门楼与遗址</summary><h2>四处公共文化地标的外观建模资料</h2>
+<p>坐标采用 WGS 84。建筑平面从项目随附的江苏 OSM 快照提取，按经纬度换算局部米制坐标，再与公开的建筑尺度对照。以下建筑均为外观重建，檐瓦、构件间距、玻璃板分格和装饰纹理依照片概括，模型题字采用通用字形表现。建筑照片与设计图仅用于观察。</p>
+<table>
+<tr><td>模型</td><td>定位原点，经度、纬度</td><td>外观依据及范围</td></tr>
+<tr><td>南京总统府门楼与大堂</td><td>118.7923523, 32.0448446</td><td>门楼位于长江路，大堂位于其以北约 90.5 米处。模型包括门楼、铜门花格、八根圆柱、题额、中轴参道和大堂。余下院区由城市底图概化。<a href="https://www.openstreetmap.org/way/321096461" rel="noopener">门楼轮廓</a> · <a href="https://www.openstreetmap.org/way/321096460" rel="noopener">大堂轮廓</a></td></tr>
+<tr><td>南京博物院老大殿</td><td>118.8204970, 32.0435068</td><td>公开主殿轮廓的矩形长边约 48.8 米、短边约 25.4 米，长边较正东向南偏约 4.8°。两厢位置参照相邻建筑轮廓。模型保留主殿、两侧厢房、月台、台阶与栏杆。<a href="https://www.openstreetmap.org/way/319998729" rel="noopener">老大殿</a> · <a href="https://www.openstreetmap.org/way/319999662" rel="noopener">东侧厢房</a> · <a href="https://www.openstreetmap.org/way/1517447676" rel="noopener">西侧厢房</a></td></tr>
+<tr><td>大报恩寺报恩新塔</td><td>118.7786158, 32.0109786</td><td>塔身中心和八角形方向参考地图。该 OSM 建筑的高度标签为 78.2 米，与设计单位介绍的明代古塔高度相符；当前模型依据公园开放时公布的新塔高度取 93.157 米。采用方形塔底、钢结构、玻璃面板和八面九层的形制。<a href="https://www.openstreetmap.org/way/859565691" rel="noopener">塔身轮廓</a></td></tr>
+<tr><td>玄武湖玄武门</td><td>118.7823851, 32.0726186</td><td>玄武湖西侧城门及相邻一段城墙。以地图门楼长边定轴，轴向约为从正东逆时针 101.7°；门洞尺度、城墙取段长与城楼细部按公开外观估算。<a href="https://www.openstreetmap.org/way/940335843" rel="noopener">玄武门轮廓</a></td></tr>
+</table>
+<h3>建筑尺度与识别特征</h3>
+<p><b>总统府门楼与大堂</b>。南京地方志记录门楼高 14 米、宽 26.8 米、进深 5.5 米，有三孔拱券、铜制通花门与八根圆柱浮雕。大堂前宽 25 米、后宽 32 米、进深 18.5 米，主脊高约 11 米，七开间硬山顶。门楼采用浅色水泥饰面，横额表现现存金色「總統府」三字。大堂另设「天下為公」题额。<a href="https://dfz.nanjing.gov.cn/gzdt/202511/t20251117_5691522.html" rel="noopener">南京市地方志工作办公室</a> · <a href="https://www.jszx.gov.cn/organconstruction/jghd/202205/t20220519_48664.html" rel="noopener">江苏省政协关于门楼题字的记录</a></p>
+<p><b>南京博物院老大殿</b>。旧国立中央博物院人文馆仿辽式庑殿主立面分九开间，三层石台、月台和东西厢房共同形成完整的正立面。模型单独表现宽檐、斗栱、瓦垄和正脊鸱吻。老大殿曾整体顶升约 3 米，模型台阶和基座按现状外观估算。<a href="https://dsb.nanjing.gov.cn/yzyj/201311/t20131106_2083918.html" rel="noopener">南京党史方志馆旧址介绍</a> · <a href="https://www.seu.edu.cn/2010/1118/c124a50126/page.htm" rel="noopener">东南大学记载的顶升工程</a> · <a href="https://tour.jschina.com.cn/lyzx/202307/t20230727_3255980.shtml" rel="noopener">2023 年修缮竣工报道</a></p>
+<p><b>大报恩寺报恩新塔</b>。东南大学建筑设计研究院公布的现场照片、侧立面和剖面显示正方覆钵形基座向八边形钢框塔身过渡，逐级向上收分，玻璃与钢构成主要可见表皮。模型以层板、钢框、开放板缝、不同色调的玻璃及金属顶刹表达当代建筑，九层分部标高与杆件尺寸近似。<a href="https://www.archiposition.com/items/20201120115613" rel="noopener">设计单位提供的项目图集与剖面</a> · <a href="https://culture.people.com.cn/n1/2015/1216/c22219-27937839.html" rel="noopener">2015 年开放时的新塔材料与高度记录</a></p>
+<p><b>玄武门</b>。玄武门有三个砖券门洞，上方为歇山式仿古城楼。2025 年城墙管理机构完成了城门、门楼、垛口和墙顶的修缮。模型保留朱柱、绿色屋面、浅色栏杆及湖岸向的三孔门楼，青砖错缝作概括表现。<a href="https://castjournals.cast.org.cn/joweb/gyjz/CN/1276896896715190616" rel="noopener">《工业建筑》城门形制记录</a> · <a href="https://www.nanjing.gov.cn/zgnjsjb/jrtt/202508/t20250826_5635731.html" rel="noopener">南京市政府修缮记录</a></p>
+<p>地图几何 © OpenStreetMap 贡献者，遵循 ODbL 1.0。<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap 署名与许可</a></p></details><details><summary>各区代表建筑</summary><h2>五处外围地标的建模依据</h2>
+<h3>定位与可读精度</h3>
+<p>经纬度采用 WGS84。原点位于单体中心或院落的代表建筑，局部 +Y 对应院落北向或建筑后方。表内方位角是局部 +X 从正东向正北逆时针旋转的角度，导入主城时另加 UTM 网格收敛角。坐标小数位保留数据计算精度；卫星影像中的屋顶会受透视、树冠和拍摄时期影响。</p>
+<table>
+<tr><td>模型</td><td>经度</td><td>纬度</td><td>方位角</td><td>定位与覆盖</td></tr>
+<tr><td>高淳老街 · 吴氏宗祠</td><td>118.8639500</td><td>31.3211500</td><td>−26.5°</td><td>采用公开文物点的坐标，结合老街南侧、官溪河北侧成组平行屋脊核对。三进院落的落点和转角约有十余米、数度的读图误差。</td></tr>
+<tr><td>溧水 · 永寿寺塔</td><td>119.0173400</td><td>31.6623900</td><td>0°</td><td>宝塔公园一干河东岸。按塔刹、塔身投影与八角塔基分辨塔位，取塔基中心；影像定位约 ±5–10 米。八角塔身的精确旋转未经测绘核实。</td></tr>
+<tr><td>六合文庙 · 大成殿与泮池</td><td>118.8284051</td><td>32.3468690</td><td>−10.3°</td><td>在 OSM 文庙园区内以北部较宽的主体殿顶为原点，用戟门、半月池校正轴线。精模包括主体殿、戟门及泮池，中间院地为示意铺设。</td></tr>
+<tr><td>浦口火车站旧址 · 候车主楼</td><td>118.7157761</td><td>32.0984958</td><td>65.8°</td><td>OSM 站房面的形心，与影像中红瓦主楼吻合。主楼实际长轴沿东北—西南，较长边约 78 米、较短边约 20 米。精模包括主楼和临江雨廊的一段。</td></tr>
+<tr><td>雨花台 · 烈士纪念碑</td><td>118.7742428</td><td>32.0033237</td><td>12.1°</td><td>取 OSM 碑身建筑面形心，用南侧纪念广场确认正面方向。范围包括纪念碑、碑前铜像和紧邻平台。</td></tr>
+</table>
+<p>地物定位与轮廓参考 © OpenStreetMap contributors（ODbL 1.0）。未把网络照片或卫星图作为本组模型纹理。公共影像仅用于目视核对地标中心、屋脊与入口的相对方位。<a href="https://zh.wikipedia.org/wiki/高淳吴氏宗祠" rel="noopener">高淳文物点坐标</a> · <a href="https://www.openstreetmap.org/way/606897902" rel="noopener">六合文庙园区</a> · <a href="https://www.openstreetmap.org/way/93414710" rel="noopener">浦口站房</a> · <a href="https://www.openstreetmap.org/way/1046376641" rel="noopener">雨花台碑身</a> · <a href="https://www.openstreetmap.org/way/1046376642" rel="noopener">纪念碑台座</a> · <a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" rel="noopener">Esri World Imagery 服务说明与署名</a> · <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap 署名与许可</a></p>
+<h3>建筑与造型</h3>
+<p><b>高淳吴氏宗祠。</b> 南京市纪念设施资料记载吴氏祠堂南临官溪河、北靠高淳老街，前中后三进依次为戏楼、享堂和祭堂，每进三开间。模型按这一顺序分出两处天井，表现戏台、檐柱、白粉山墙、三层压顶及深色木扇。各进精确柱距、竖向尺度及木雕未见公开测绘图，采用外观估算。公布的 2700 平方米占地涵盖保护场地，本模型只表现中轴建筑。<a href="https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583532.html" rel="noopener">南京市红色在线地图</a> · <a href="https://www.njgc.gov.cn/gjmc/gjmc4706/202511/t20251118_5692277.html" rel="noopener">高淳区政府高淳老街介绍</a></p>
+<p><b>溧水永寿寺塔。</b> 溧水区政府记载该塔始建于明万历三十四年（1606），高约 40 米，七级八面，砖砌仿木楼阁式，底置白石台、每层辟四券门。模型以这些尺度为准表现红色角柱、白色砖壁涂层、灰瓦翘檐、各角垂铃与塔刹。楼层高度分配、八角檐径、相轮和栏板尺寸按外观估算。<a href="https://www.njls.gov.cn/zjls/qqjj/201806/t20180614_1173572.html" rel="noopener">溧水区政府区情简介</a> · <a href="https://www.njls.gov.cn/zjls/yzls/msgj/" rel="noopener">溧水区政府名胜古迹图录</a> · <a href="https://wlj.nanjing.gov.cn/zwgk/wwbhml/202501/P020251127642219469696.pdf" rel="noopener">南京市文旅局文保名录</a></p>
+<p><b>六合文庙。</b> 南京文旅介绍了半月泮池、三开间戟门与大成殿前的十八扇木门，记载大殿占地 414 平方米。模型依次表现池岸石栏、戟门和较高台基上的五开间正殿；真实的复杂庙群还包括魁星阁、门坊、两庑等。门扇雕刻以格栅示意，门、殿间距和檐口高度按外观估算。<a href="https://m.thepaper.cn/baijiahao_5446077" rel="noopener">南京文旅现场图文</a> · <a href="https://www.njlh.gov.cn/lhqrmzf/202109/t20210915_3132226.html" rel="noopener">六合区政府关于大成殿保养与片区保护的答复</a></p>
+<p><b>浦口火车站旧址。</b> 江北新区管理委员会记述英式主楼的浅米色外墙及红瓦屋面；历史铁路旅行指南记述候车大楼三层，江苏省资料记述月台单柱伞形廊、站前连往码头的拱形廊。建模保留长条三层窗列、浅色层间装饰带、四坡红瓦、铸铁廊柱和短段拱形雨廊。立面开窗精确数量、窗格、檐柱间距、雨廊长度为表现性估算。站房以外的车站片区由全市底图呈现。<a href="https://njna.nanjing.gov.cn/jd/tsjd/tpxw/202608/t20260807_5890579.html" rel="noopener">江北新区主楼介绍</a> · <a href="https://www.jsxc.gov.cn/llsk/xcpp/dzxt/202506/P020250717544383554688.pdf#page=45" rel="noopener">江苏省委宣传部刊物，第 45 页</a> · <a href="https://www.seu.edu.cn/2026/0723/c124a578038/page.htm" rel="noopener">改造设计方东南大学现场介绍</a></p>
+<p><b>雨花台烈士纪念碑。</b> 陵园官方资料给出纪念碑高 42.3 米，碑额象征红旗和火炬，正面题有八字碑名。模型保留石座、略收分的碑身、旗形碑额、八字竖排和《宁死不屈》铜像的站姿。铜像为手工简化的姿态复原，石缝、细部尺寸和台座分层为外观估算。碑名使用常规字体表示题字内容，无书法拓片与原作笔迹的授权或精度承诺。<a href="https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583622.html" rel="noopener">雨花台烈士陵园</a> · <a href="https://yht.nanjing.gov.cn/yhtenglish/" rel="noopener">陵园英文介绍及碑前铜像</a></p>
+<p>题字形面从 Noto Serif SC（思源宋体系列）的字符轮廓生成，已烘焙为三角网格。五组模型可离线重建，字体文件无需安装或另外分发。<a href="https://github.com/notofonts/noto-cjk" rel="noopener">Noto CJK 字体工程及 SIL Open Font License</a></p>
+<h3>本轮验证</h3>
+<p>五组外观模型由 Blender 4.5.9 LTS 后台分别建立与渲染，逐网格运行 Mesh.validate。确认三进宗祠、七层塔、大成殿木扇、车站连续竖窗及竖排碑名的轮廓均可识别。模型组的主城实放位置、窗口初始取景和文件纹理另见 verification/blender-audit.json。</p></details><details><summary>公开游览点</summary><h2>景点导览与市域游览点</h2>
+<h3>25 处独立建筑模型</h3>
+<p>中文标题、区属、观察说明与三个近看细节存于 <code>web/guide.js</code>、<code>web/guide-civic.js</code> 与 <code>web/guide-regional.js</code>。其中「古建」用于传统建筑形制展示，含修复和重建的建筑。中山陵与灵谷塔按其民国建筑背景归入「现代」，牛首山两处对应当代工程。桥梁按地点单独标记。</p>
+<p>十处历史文化地标的坐标与逐项建筑依据见[历史文化地标的建模依据](heritage.md)。其中包括地方志原卷、市级管理机构、景区官网、施工单位与设计方图集。</p>
+<p>紫峰大厦、国际青年文化中心、南京奥体中心主体育场、江苏大剧院、南京长江大桥及南京眼步行桥的建筑资料见[现代地标的资料与复现范围](modern.md)。</p>
+<p>南京总统府、南京博物院老大殿、报恩新塔和玄武门的建筑资料见[四处公共文化地标的外观建模资料](civic.md)。</p>
+<p>高淳吴氏宗祠、溧水永寿寺塔、六合文庙、浦口火车站旧址与雨花台烈士纪念碑的取址与外观依据见[各区代表建筑](regional.md)。</p>
+<h3>836 个具名地图游览点</h3>
+<p>数据取自与城市底图相同的江苏省 OSM PBF，复制时间戳为 2026-12-01 00:42:07 UTC。可用 <code>scripts/extract_places.py --pbf &lt;jiangsu.osm.pbf&gt;</code> 从同一版数据复现 <code>web/places.js</code>。输出包括名称、类型、所属市辖区、WGS 84 经纬度和城市坐标相对原点的平面米数。© OpenStreetMap 贡献者，数据及该衍生地点表均遵循 ODbL 1.0。<a href="https://download.openstreetmap.fr/extracts/asia/china/jiangsu.osm.pbf" rel="noopener">原始数据下载</a> · <a href="https://www.openstreetmap.org/copyright" rel="noopener">地图署名及许可</a></p>
+<p>采集范围包括已有名称的公园、园林、博物馆、美术馆、游览园区、风景名胜、观景点、历史遗迹及山水景观。点保留原坐标，面选取裁切至市界后的面内代表点，线状要素取沿线中点。程序按市界与 11 个区界做空间匹配；相同 OSM 对象的多种表达优先保留面，同一规范名在相交位置或 200 米内出现时取一次。剔除住宿、餐饮、学校、明确限制进入的地点、泛称设施及部分明显的编辑占位名称。</p>
+<table>
+<tr><td>分类</td><td>地点数</td><td>分类</td><td>地点数</td></tr>
+<tr><td>公园与园林</td><td>247</td><td>风景名胜</td><td>153</td></tr>
+<tr><td>山水景观</td><td>141</td><td>历史遗迹</td><td>134</td></tr>
+<tr><td>观景点</td><td>80</td><td>博物馆</td><td>54</td></tr>
+<tr><td>游览园区</td><td>21</td><td>美术馆</td><td>6</td></tr>
+</table>
+<table>
+<tr><td>区</td><td>地点数</td><td>区</td><td>地点数</td></tr>
+<tr><td>玄武区</td><td>112</td><td>秦淮区</td><td>95</td></tr>
+<tr><td>建邺区</td><td>41</td><td>鼓楼区</td><td>66</td></tr>
+<tr><td>浦口区</td><td>69</td><td>栖霞区</td><td>141</td></tr>
+<tr><td>雨花台区</td><td>52</td><td>江宁区</td><td>176</td></tr>
+<tr><td>六合区</td><td>41</td><td>溧水区</td><td>35</td></tr>
+<tr><td>高淳区</td><td>8</td><td>全市合计</td><td>836</td></tr>
+</table>
+<p>地点数量反映本次 OSM 快照的标注覆盖。部分地点位于大型景区内部，指向独立展馆、院落或园中景点。区属依所用地点代表点计算；跨区的长线或大范围景区以取景点所在区列出。数据未逐点核验现实开放时间；少量地点与独立建筑模型同址，在界面中可优先展示精模。</p>
+<h4>普通游览点的初始取景</h4>
+<p>836 个地点沿用原来的代表点、区属和固定链接。358 个面和 4 条线使用市界内的 OSM 几何，将轮廓或线路的所有顶点投影至 UTM 50N，取既有代表点至最远顶点的水平距离。取景半径按米向上取整，小于 35 米的 61 个要素按 35 米取景。大于 1,800 米的 11 个景区按 1,800 米打开，可以继续拉远。原始量距与限幅标记保存在 <code>web/place-extent.js</code>，例如钟山风景名胜区为 7,230.2 米，固城罗城墙遗址为 1,220.7 米。面采用原有面内代表点，单段线路以半程位置为中心。</p>
+<p>474 个点状记录仅提供位置，默认取景半径按类别设置。历史遗迹为 65 米、观景点 70 米、美术馆 75 米、博物馆 85 米、风景名胜 100 米、山水景观 160 米、游览园区 170 米、公园与园林 180 米。这些数值用于构图，实际占地范围仍以有边界数据的要素为据。</p></details><details><summary>地理精度检查</summary><h2>南京全域三维地图 · 坐标与高程复核</h2>
+<p>复核日期为 2026-12-02。检查使用交付目录中的行政面、96 米地形格网、瓦片与地标三角网，并重新读取制作时下载的原始 Copernicus GLO-30 高程 GeoTIFF。</p>
+<h3>坐标与接地</h3>
+<p>将 11 区的 WGS84 边界分别投影到 UTM 50N 后做并集，与市界多边形的对称差面积为 0。各区面积和与并集之差小于 0.001 平方米。25 处地标的经纬度分别以 PROJ 重算 UTM 坐标并扣除工程平移量，水平差均小于 0.0001 米。这反映投影实现的一致性；地标本身的选点精度还取决于各自的资料与人工配准。</p>
+<p>在各锚点所属的地形瓦片上，独立读取三个角点求三角平面并代入锚点坐标。25 个锚点的场景 Z 高与该平面高差绝对值均小于 0.000004 米。下表列出全部结果，单位为米。原始 DSM 列为同经纬度包含该点的约 30 米像元值，工程列为 96 米三角面插值并按城市地类适度减弱屋顶回波后的值。单个地物的原始 DSM 像元可能覆盖屋顶或树冠，不能直接作建筑台基标高。</p>
+<table>
+<tr><td>地标锚点</td><td>工程地面</td><td>原始 DSM</td><td>地标锚点</td><td>工程地面</td><td>原始 DSM</td></tr>
+<tr><td>紫峰大厦</td><td>19.7</td><td>21.4</td><td>中山陵</td><td>157.0</td><td>160.2</td></tr>
+<tr><td>国际青年文化中心</td><td>4.5</td><td>5.7</td><td>明孝陵</td><td>82.3</td><td>82.0</td></tr>
+<tr><td>奥体中心体育场</td><td>5.5</td><td>4.3</td><td>夫子庙</td><td>11.7</td><td>12.1</td></tr>
+<tr><td>江苏大剧院</td><td>6.0</td><td>7.1</td><td>中华门</td><td>8.5</td><td>13.0</td></tr>
+<tr><td>长江大桥江面基准</td><td>1.5</td><td>1.5</td><td>鸡鸣寺</td><td>19.8</td><td>40.6</td></tr>
+<tr><td>南京眼江面基准</td><td>2.0</td><td>2.0</td><td>阅江楼</td><td>37.4</td><td>73.9</td></tr>
+<tr><td>灵谷塔</td><td>94.1</td><td>93.4</td><td>栖霞舍利塔</td><td>42.4</td><td>31.5</td></tr>
+<tr><td>佛顶塔</td><td>150.0</td><td>160.8</td><td>佛顶宫</td><td>134.5</td><td>118.5</td></tr>
+<tr><td>总统府</td><td>11.7</td><td>10.7</td><td>南京博物院老大殿</td><td>14.6</td><td>22.9</td></tr>
+<tr><td>大报恩寺报恩新塔</td><td>15.2</td><td>18.6</td><td>玄武门</td><td>11.1</td><td>13.3</td></tr>
+<tr><td>高淳吴氏宗祠</td><td>10.2</td><td>14.4</td><td>溧水永寿寺塔</td><td>10.8</td><td>11.1</td></tr>
+<tr><td>六合文庙</td><td>14.5</td><td>16.9</td><td>浦口火车站旧址</td><td>9.1</td><td>18.1</td></tr>
+<tr><td>雨花台烈士纪念碑</td><td>35.7</td><td>51.7</td><td></td><td></td><td></td></tr>
+</table>
+<h3>负高程核查</h3>
+<p>全栅格外包矩形最低点为 −192.2 米，位于南京市界外。在原始市界内，对低于 −15 米的全部工程格点做八邻域分组，得到两簇，共 18 个格点。</p>
+<table>
+<tr><td>最低格点经纬度</td><td>格点数</td><td>工程最低</td><td>同点原始 DSM</td><td>地理证据</td></tr>
+<tr><td>118.705106°E，31.942109°N</td><td>8</td><td>−58.7 m</td><td>−66.7 m</td><td>雨花台西善桥梅山矿区，最低格点位于 OSM 标注的采掘用地 1475999374 内</td></tr>
+<tr><td>118.744327°E，31.867973°N</td><td>10</td><td>−26.0 m</td><td>−26.0 m</td><td>江宁吉山花园西南约 1 km，位于有露采历史的吉山一带；尚无同点水准复测</td></tr>
+</table>
+<p>两个低区均见于原始 DSM。南京市政府和现场地质评估均记载梅山矿区多处采空塌陷，支持第一簇所处环境。南京地方志记载吉山为露天铁矿，第二簇与该区域历史环境相符，具体坑体与现状深度仍待核实。工程保留历史来源表面，负值不作统一截零。原始影像的获取年代与当前土地修复状态可能有差异。<a href="https://www.nanjing.gov.cn/xxgkn/jytabljggk/2020njytabl/shirddbjy/202012/t20201223_2766064.html" rel="noopener">梅山矿区治理记录</a> · <a href="https://www.njkcsj.com/index.php?a=show&amp;c=index&amp;catid=13&amp;id=149&amp;m=content" rel="noopener">南京工勘院现场评估</a> · <a href="https://dfz.nanjing.gov.cn/ztzl/njzj/szcs/200806/P020210517624376684413.pdf" rel="noopener">南京地方志《矿藏与开发》</a> · <a href="https://www.openstreetmap.org/way/1475999374" rel="noopener">采掘用地轮廓</a></p>
+<h3>紫金山峰高</h3>
+<p>2025 年江苏省自然资源厅、省民政厅联合公布资料中，南京玄武区北高峰的高程为 <b>448.2 米</b>。在覆盖紫金山的经纬范围 118.800–118.885°E、32.045–32.100°N 中，原始约 30 米 DSM 的最高像元为 446.0 米（118.841111°E、32.072500°N）；96 米工程格网的最高顶点为 426.8 米（118.841761°E、32.072683°N），分别较公布山峰值低约 2.2 米和 21.4 米。后者是采样和平滑高地形的分辨率效应。保留公开峰高属性与工程表面的区别，不能将某个格点人为升到 448.2 米后视为实测。<a href="https://www.zgjssw.gov.cn/yaowen/202508/t20250828_8516381.shtml" rel="noopener">省级数据公布记录</a> · <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" rel="noopener">Copernicus DEM 产品与技术说明</a></p>
+<h3>坡地地标的局部遮挡</h3>
+<p>对 25 处精模的全部顶点实施局部坐标旋转和平移，逐点与工程地形比较。桥的水下基础与陵寝的台基、嵌坡部分在地面以下符合其建模方式。佛顶宫坐落于矿坑内，景区资料记载其地上三层、地下六层，建筑双穹顶可见。原 96 米表面的检查中，大穹顶铝合金网壳 13,100 个顶点有 11.8% 比表面低逾 2 米，最低约 −13.0 米；鎏金网壳 1,008 个顶点有 60.3% 低逾 2 米，最低约 −13.3 米。这里的冲突也涉及地上构件，需要局部展示地面与院坪衔接。真实基坑边坡、基座及可见构件的竣工标高尚无测量资料。<a href="https://www.niushoushan.net/Notify/3172.html" rel="noopener">牛首山景区资料</a></p>
+<p>交付的 Blender 主场景和网页采用 <code>scripts/terrain_patch.py</code> 生成的局部院坪展示地面。院坪以模型锚点 134.5404 米为基准，基座底部嵌入坪面，穹顶外 8 至 32 米间平滑接回原地形。96 米细节档替换 16 个格子，384 米远景档替换 4 个格子。逐点检查双穹顶 25,604 个顶点，两个档位的最小表面净距均为 6.18 米。两个地形网格都只在瓦片边缘有开边，内部无裂缝和反面；Blender 与网页精细档三角形索引一致，坐标量化差最大 0.00051 米。院坪是为还原室外可见轮廓所做的展示估计，原 DSM 保存在地形源数据中。</p>
+<p>高度查询也使用当前显示档位的三角面。每档随机抽取 400 个三角面内点，比对 Blender 补丁顶点与网页 JavaScript 的插值，误差均小于 0.0005 米。在 Chrome 里直接通过本地文件打开地图并飞到佛顶宫，显示网格的向下射线在锚点交于 134.539993 米，导航高度查询为 134.540 米。远离院坪的位置继续读取原地形。</p>
+<h3>精度适用范围</h3>
+<p>GLO-30 来源描述的是包括植被与建筑物的地表模型，垂向参考为 EGM2008；其产品精度指标适用于原始数据。工程另有 96 米采样、局部地类滤波及 0.1 米量化。在单体立面、山尖、窄山脊、滨水驳岸、人工修坡等位置，工程表面与真实地面会有更明显的差异。底图的 12 米纹理采样、建筑平面七位经纬度、局部模型厘米级数值精度都是存储或显示尺度。建筑高程、平面与地标造型的适用精度应分别参见原数据产品和地标笔记。<a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf" rel="noopener">Copernicus 产品手册</a></p></details><p>浏览器引擎 Three.js r180，MIT License。<a href="three-LICENSE.txt">许可原文</a>。老鹰与地标建模脚本见工程 scripts 与 web 文件夹。</p><p><a href="南京地铁.html">南京地铁线网、出站街区与实拍照片署名</a></p></html>
