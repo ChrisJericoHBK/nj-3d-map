@@ -66,27 +66,20 @@
     for(const [i,e] of unfixed.entries())select.add(new Option(e.ref+' 号口 · 导向资料，点位待核',-2-i));
     select.value=String(gate);const show=tag('button','m-action','进入站区'),walk=tag('button','m-walk','野猪落地');
     show.onclick=()=>enter();walk.onclick=()=>enter(true);pick.append(select,show,walk);
-    const note=tag('p'),photos=s.photos||[],details=tag('details'),summary=tag('summary','','站口导向与实拍');
-    const figure=tag('figure','m-photo');details.append(summary,figure);
+    const note=tag('p'),photos=s.photos||[],details=tag('details');
+    details.append(tag('summary','','站口导向与资料来源'));
     function detail(){
       const e=all[gate],reference=gate<-1?unfixed[-2-gate]:null,entry=e||reference;
-      const matches=entry?photos.filter(p=>p.ref===entry.ref):photos,photo=matches.find(p=>p.local)||matches[0];
-      show.textContent=reference?'看本站街区':'进入站区';note.replaceChildren();figure.replaceChildren();figure.hidden=true;
+      show.textContent=reference?'看本站街区':'进入站区';note.replaceChildren();
       if(reference){
         note.textContent=reference.ref+' 号口　'+(reference.signTo||reference.dest.join('、')||'已登记编号')+'　·　街口坐标待核，进入时显示本站周边。';
       }else{
         note.textContent=e?[M.gateNote(e),e.designNote||e.form,e.signTo||e.note||(e.dest||[]).join('、')||e.street].filter(Boolean).join('　·　'):
           [s.exits.length+' 处实绘站口',s.zones.length?s.zones.length+' 处参考位置':'',unfixed.length?unfixed.length+' 个仅有导向资料的站口':''].filter(Boolean).join('　·　');
       }
-      if(!photo)return;
-      const title=label(s)+' '+photo.ref+' 号口实拍';
-      if(photo.local){
-        const img=tag('img'),a=tag('a'),cap=tag('figcaption','',title+' · '+photo.author+' · '),lic=tag('a','',photo.license);
-        img.src=photo.local;img.alt=title;img.loading='lazy';a.href=photo.url;a.target='_blank';a.rel='noopener';a.append(img);
-        lic.href=photo.licenseUrl||photo.url;lic.target='_blank';lic.rel='noopener';cap.append(lic);figure.append(a,cap);figure.hidden=false;
-        if(entry){const button=tag('button','m-show-photo','看这个站口的实拍');button.onclick=()=>{details.open=true;figure.scrollIntoView({block:'nearest'})};note.append('　',button)}
-      }else if(entry){
-        const a=tag('a','','查看该口实拍 ↗');a.href=photo.url;a.rel='noopener';a.target='_blank';note.append('　',a);
+      const photo=entry&&photos.find(p=>p.ref===entry.ref);
+      if(photo){
+        const a=tag('a','','查看站口原始资料 ↗');a.href=photo.url;a.rel='noopener';a.target='_blank';note.append('　',a);
       }
     }
     select.onchange=()=>{gate=Number(select.value);detail();if(gate>=0&&!planMode)openPlan();else schedule()};detail();

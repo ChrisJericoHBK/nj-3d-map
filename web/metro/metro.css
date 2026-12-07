@@ -29,12 +29,6 @@
 @media(max-width:460px){header .head-en{display:none}header .top-actions{gap:1px}header .top-actions button{font-size:11px;padding-inline:4px}header .brand{gap:4px}header .top-actions .ic{display:none}}
 @media(max-height:510px) and (orientation:landscape){#metroPanel{height:100dvh;width:100vw;border:0}.m-layout{display:grid;grid-template-columns:35% 65%}.m-side{height:auto}.m-head{padding:3px 12px}.m-head h2{font-size:16px}.m-head p{display:none}.m-station{max-height:53%;padding:5px 10px}.m-station p{font-size:10px;margin:2px 0}.m-heading h3{font-size:14px}.m-foot{display:none}}
 
-.m-photo{display:flex;align-items:center;gap:10px;margin:7px 0}.m-photo img{display:block;max-width:150px;max-height:100px;object-fit:contain;border-radius:3px}.m-photo figcaption{font-size:11px;color:#4b6154}
-
-
-#metroPanel .m-photo[hidden]{display:none}
-#metroPanel .m-show-photo{font:inherit;font-weight:650;border:0;padding:.1em .3em;border-radius:.3em;background:#e4e9d6;color:#254935;cursor:pointer}
-
 #metroPanel .m-mapcaption{position:absolute;left:10px;top:10px;pointer-events:none;padding:5px 8px;color:#365345;background:rgba(250,249,239,.93);font-size:11px;border:1px solid #b9c4b5;border-radius:3px}
 #metroPanel .m-local[aria-pressed=true]{background:#365345;color:#fffbed}
 @media(max-width:650px){#metroPanel .m-mapcaption{left:7px;top:auto;bottom:7px;max-width:55%;transform:translateX(52px);font-size:10px;padding:3px 5px}}
